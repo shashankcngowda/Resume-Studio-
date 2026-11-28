@@ -1,0 +1,158 @@
+<template>
+    <div class="rg-form-section animate-fade">
+        <div class="rg-section-top">
+            <h3 class="rg-section-heading">Work Experience</h3>
+            <button class="rg-add-btn" onclick={addEmploymentEntry}>+ Add Experience</button>
+        </div>
+        <template if:true={hasEmploymentEntries}>
+            <div class="rg-record-list">
+                <template for:each={enrichedEmploymentEntries} for:item="emp">
+                    <div key={emp.id} class="rg-record-card" draggable="true" data-id={emp.id}
+                         ondragstart={handleDragStartEmployment} ondragover={handleDragOverEmployment} ondrop={handleDropEmployment}>
+                        <div class="rg-drag-handle" title="Drag to reorder"><lightning-icon icon-name="utility:drag_and_drop" size="xx-small"></lightning-icon></div>
+                        <div class="rg-record-info">
+                            <div class="rg-record-primary">{emp.positionTitle}</div>
+                            <div class="rg-record-secondary">{emp.organizationName} &nbsp;|&nbsp; {emp.dateRange}</div>
+                            <!-- Display responsibilities in collapsed view -->
+                            <template if:true={emp.descriptionPreview}>
+                                <div class="rg-record-responsibilities">{emp.descriptionPreview}</div>
+                            </template>
+                            <!-- Display custom fields in collapsed view -->
+                            <template if:true={emp.hasCustomFields}>
+                                <div class="rg-record-custom-fields-preview">
+                                    <template for:each={emp.customFieldsList} for:item="field">
+                                        <div key={field.id} class="rg-custom-field-preview-item">
+                                            <span class="rg-custom-field-label">{field.label}:</span>
+                                            <span class="rg-custom-field-value">{field.value}</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="rg-record-actions">
+                            <button class="rg-icon-btn" onclick={editEmploymentEntry} data-id={emp.id} title="Edit"><lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon></button>
+                            <button class="rg-icon-btn rg-icon-delete" onclick={removeEmploymentEntry} data-id={emp.id} title="Delete"><lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon></button>
+                        </div>
+
+                        <!-- â”€â”€ Inline edit form â”€â”€ -->
+                        <template if:true={emp.isEditing}>
+                            <div class="rg-inline-form animate-fade">
+                                <div class="rg-grid">
+                                    <div class="rg-field"><label>Job Title</label><input type="text" value={editEmployment.positionTitle} data-group="editEmployment" data-field="positionTitle" oninput={handleInputChange} class="rg-input" /></div>
+                                    <div class="rg-field"><label>Organization</label><input type="text" value={editEmployment.organizationName} data-group="editEmployment" data-field="organizationName" oninput={handleInputChange} class="rg-input" /></div>
+                                    <div class="rg-field"><label>Start Date</label><input type="text" value={editEmployment.startDate} data-group="editEmployment" data-field="startDate" oninput={handleInputChange} class="rg-input" placeholder="MM/YYYY, YYYY or Text" /></div>
+                                    <div class="rg-field"><label>End Date</label><input type="text" value={editEmployment.endDate} data-group="editEmployment" data-field="endDate" oninput={handleInputChange} class="rg-input" placeholder="MM/YYYY, YYYY or Text" /></div>
+                                    <div class="rg-field"><label>City</label><input type="text" value={editEmployment.city} data-group="editEmployment" data-field="city" oninput={handleInputChange} class="rg-input" pattern="^[a-zA-Z\s\.,\-']+$" title="City name cannot contain numbers." /></div>
+                                    <div class="rg-field"><label>State</label><input type="text" value={editEmployment.state} data-group="editEmployment" data-field="state" oninput={handleInputChange} class="rg-input" /></div>
+                                    <div class="rg-field rg-span2">
+                                        <label>Responsibilities</label>
+                                        <lightning-input-rich-text
+                                            value={editEmployment.description}
+                                            placeholder="Enter responsibilities..."
+                                            data-group="editEmployment"
+                                            data-field="description"
+                                            onchange={handleRichTextChange}>
+                                        </lightning-input-rich-text>
+                                    </div>
+                                </div>
+
+                                <!-- Per-Record Custom Fields -->
+                                <template if:true={editEmployment.hasCustomFields}>
+                                    <div class="rg-record-custom-fields">
+                                        <h5 class="rg-record-custom-fields-heading">Custom Fields</h5>
+                                        <div class="rg-grid">
+                                            <template for:each={editEmployment.customFieldsList} for:item="field">
+                                                <div key={field.id} class="rg-field">
+                                                    <label>{field.label}</label>
+                                                    <template if:true={field.isText}>
+                                                        <input type="text" value={field.value}
+                                                               data-record-id={editEmployment.id}
+                                                               data-field-id={field.id}
+                                                               oninput={handleRecordCustomFieldChange}
+                                                               class="rg-input" />
+                                                    </template>
+                                                    <template if:true={field.isTextarea}>
+                                                        <textarea rows="2"
+                                                                  data-record-id={editEmployment.id}
+                                                                  data-field-id={field.id}
+                                                                  oninput={handleRecordCustomFieldChange}
+                                                                  class="rg-textarea">{field.value}</textarea>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+
+
+
+                                <div class="rg-form-footer">
+                                    <button class="rg-text-btn" onclick={cancelEditEmployment}>Cancel</button>
+                                    <button class="rg-save-btn" onclick={saveEditedEmployment}>Save Changes</button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Add new employment form -->
+        <template if:true={showAddEmployment}>
+            <div class="rg-standalone-form animate-fade">
+                <h4 class="rg-form-heading">New Work Experience</h4>
+                <div class="rg-grid">
+                    <div class="rg-field"><label>Job Title</label><input type="text" data-group="newEmployment" data-field="positionTitle" oninput={handleInputChange} class="rg-input" /></div>
+                    <div class="rg-field"><label>Organization</label><input type="text" data-group="newEmployment" data-field="organizationName" oninput={handleInputChange} class="rg-input" /></div>
+                    <div class="rg-field"><label>Start Date</label><input type="text" placeholder="MM/YYYY, YYYY or Text" data-group="newEmployment" data-field="startDate" oninput={handleInputChange} class="rg-input" /></div>
+                    <div class="rg-field"><label>End Date</label><input type="text" placeholder="MM/YYYY, YYYY or Text" data-group="newEmployment" data-field="endDate" oninput={handleInputChange} class="rg-input" /></div>
+                    <div class="rg-field"><label>City</label><input type="text" data-group="newEmployment" data-field="city" oninput={handleInputChange} class="rg-input" pattern="^[a-zA-Z\s\.,\-']+$" title="City name cannot contain numbers." /></div>
+                    <div class="rg-field"><label>State</label><input type="text" data-group="newEmployment" data-field="state" oninput={handleInputChange} class="rg-input" /></div>
+                    <div class="rg-field rg-span2">
+                        <label>Description / Responsibilities</label>
+                        <lightning-input-rich-text
+                            value={newEmployment.description}
+                            placeholder="Enter responsibilities..."
+                            data-group="newEmployment"
+                            data-field="description"
+                            onchange={handleRichTextChange}>
+                        </lightning-input-rich-text>
+                    </div>
+                </div>
+                <div class="rg-form-footer">
+                    <button class="rg-text-btn" onclick={cancelEmploymentEntry}>Discard</button>
+                    <button class="rg-save-btn" onclick={saveEmploymentEntry}>Save</button>
+                </div>
+            </div>
+        </template>
+
+        <!-- Tab-level Custom Fields -->
+        <template if:true={hasCustomFields}>
+            <div class="rg-custom-fields-section">
+                <h4 class="rg-custom-fields-heading">Custom Fields</h4>
+                <div class="rg-custom-fields-list">
+                    <template for:each={customFields} for:item="field">
+                        <div key={field.id} class="rg-custom-field-card" draggable="true" data-id={field.id}
+                             ondragstart={handleCustomFieldDragStart} ondragover={handleCustomFieldDragOver} ondrop={handleCustomFieldDrop}>
+                            <div class="rg-drag-handle" title="Drag to reorder"><lightning-icon icon-name="utility:drag_and_drop" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-indicator"><lightning-icon icon-name="utility:custom_apps" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-input">
+                                <template if:true={field.isText}><lightning-input label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isNumber}><lightning-input label={field.label} type="number" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isDate}><lightning-input label={field.label} type="date" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isCheckbox}><lightning-input label={field.label} type="checkbox" checked={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isTextarea}><lightning-textarea label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-textarea></template>
+                                <template if:true={field.isPicklist}><lightning-combobox label={field.label} value={field.value} options={field.picklistOptions} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-combobox></template>
+                            </div>
+                            <div class="rg-custom-field-actions">
+                                <button class="rg-icon-btn" onclick={openFieldManagerForEdit} data-id={field.id} title="Edit Field"><lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon></button>
+                                <button class="rg-icon-btn rg-icon-delete" onclick={deleteCustomFieldConfirm} data-id={field.id} title="Delete Field"><lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon></button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

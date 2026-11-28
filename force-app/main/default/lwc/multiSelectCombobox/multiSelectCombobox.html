@@ -1,0 +1,39 @@
+<template>
+    <div class={formElementClass}>
+        <label class="slds-form-element__label" if:true={label}>
+            <abbr if:true={required} class="slds-required" title="required">*</abbr>
+            {label}
+        </label>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div class={comboboxClass} aria-expanded={dropdownOpen} aria-haspopup="listbox" role="combobox">
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <input type="text" class="slds-input slds-combobox__input" aria-controls="listbox-id-1" 
+                            autocomplete="off" role="textbox" placeholder={placeholder} readonly 
+                            value={selectedValuesString} title={selectedValuesString} disabled={disabled} required={required}
+                            onclick={toggleDropdown} onblur={handleBlur}/>
+                        <lightning-icon icon-name="utility:down" size="x-small" class="slds-input__icon slds-input__icon_right text-color"></lightning-icon>
+                    </div>
+                    <!-- Dropdown -->
+                    <div if:true={dropdownOpen} id="listbox-id-1" class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" style="z-index: 9999; position: absolute;">
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template for:each={processedOptions} for:item="option">
+                                <li role="presentation" class="slds-listbox__item" key={option.value} data-value={option.value} onmousedown={handleOptionSelect}>
+                                    <div class={option.optionClass} role="option" aria-selected={option.selected}>
+                                        <span class="slds-media__figure slds-listbox__option-icon">
+                                            <lightning-icon if:true={option.selected} icon-name="utility:check" size="x-small" class="slds-listbox__icon-selected"></lightning-icon>
+                                        </span>
+                                        <span class="slds-media__body">
+                                            <span class="slds-truncate" title={option.label}>{option.label}</span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div if:true={showError} class="slds-form-element__help" style="color: #ea001e;">Complete this field.</div>
+    </div>
+</template>

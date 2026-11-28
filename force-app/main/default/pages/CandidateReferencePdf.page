@@ -1,0 +1,126 @@
+<apex:page controller="CandidateReferencePdfController"
+           renderAs="pdf"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           applyBodyTag="false"
+           docType="html-5.0">
+    <head>
+        <style type="text/css">
+            @page {
+                size: A4 portrait;
+                margin: 0.5in;
+                @bottom-center {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 9px;
+                    color: #94a3b8;
+                }
+            }
+            body {
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                color: #1e293b;
+                background-color: #ffffff;
+                font-size: 11px;
+                margin: 0;
+                padding: 0;
+            }
+            .reference-card {
+                page-break-inside: avoid;
+                margin-bottom: 25px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                overflow: hidden;
+            }
+            .header-banner {
+                background-color: #0f172a;
+                color: #ffffff;
+                padding: 10px 15px;
+                text-align: left;
+            }
+            .header-title {
+                font-size: 14px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 3px;
+            }
+            .header-subtitle {
+                font-size: 10px;
+                color: #cbd5e1;
+            }
+            .info-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .info-td {
+                width: 50%;
+                vertical-align: top;
+                padding: 12px 15px;
+            }
+            .info-td.left-col {
+                border-right: 1px solid #e2e8f0;
+            }
+            .field-label {
+                font-size: 9px;
+                font-weight: bold;
+                color: #64748b;
+                margin-bottom: 2px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .field-value {
+                margin-bottom: 10px;
+                color: #0f172a;
+                font-size: 11px;
+            }
+        </style>
+    </head>
+    <body>
+        <apex:repeat value="{!refs}" var="r">
+        <div class="reference-card">
+            <div class="header-banner">
+                <div class="header-title">
+                    {!r['Reference_First_Name__c']} {!r['Reference_Last_Name__c']}
+                </div>
+                <div class="header-subtitle">Candidate Reference Record &bull; Candidate: {!candidateName}</div>
+            </div>
+            
+            <table class="info-table">
+                <tr>
+                    <td class="info-td left-col">
+                        <apex:repeat value="{!leftColFields}" var="f">
+                             <div class="field-label">{!f.label}</div>
+                             <div class="field-value">
+                                 <apex:outputText value="{!r[f.apiName]}" escape="{!NOT(f.isRichText)}" />
+                             </div>
+                        </apex:repeat>
+                    </td>
+                    <td class="info-td">
+                        <apex:repeat value="{!rightColFields}" var="f">
+                             <div class="field-label">{!f.label}</div>
+                             <div class="field-value">
+                                 <apex:outputText value="{!r[f.apiName]}" escape="{!NOT(f.isRichText)}" />
+                             </div>
+                        </apex:repeat>
+                    </td>
+                </tr>
+                
+                <apex:repeat value="{!fullWidthFields}" var="f">
+                    <apex:outputPanel rendered="{!NOT(ISBLANK(r[f.apiName]))}" layout="none">
+                        <tr>
+                            <td colspan="2" class="info-td" style="border-top: 1px solid #e2e8f0;">
+                                <div class="field-label">{!f.label}</div>
+                                <div class="field-value" style="margin-bottom: 0;">
+                                    <apex:outputText value="{!r[f.apiName]}" escape="{!NOT(f.isRichText)}" />
+                                </div>
+                            </td>
+                        </tr>
+                    </apex:outputPanel>
+                </apex:repeat>
+            </table>
+        </div>
+        </apex:repeat>
+
+    </body>
+</apex:page>

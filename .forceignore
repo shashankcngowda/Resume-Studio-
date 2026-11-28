@@ -1,0 +1,47 @@
+# Resume Studio Standard (AppExchange) - force-app holds only packaged metadata.
+# These rules are guards: they keep org-specific metadata out of the package if a
+# future retrieve brings it back into force-app.
+
+# Tooling files
+package.xml
+**/jsconfig.json
+**/.eslintrc.json
+**/__tests__/**
+node_modules/
+**/appMenus/**
+
+# Custom metadata records are org configuration (seeded by the in-app setup), not package content
+force-app/main/default/customMetadata/**
+
+# Access is granted through permission sets only, never profiles
+**/*.profile-meta.xml
+
+# Customer ATS objects (Job, Job Applicant, Employment, Education, Credential, References)
+# are reached dynamically and must never be packaged
+force-app/main/default/objects/Credential__c/**
+force-app/main/default/objects/Education__c/**
+force-app/main/default/objects/Employment__c/**
+force-app/main/default/objects/Job_Applicant__c/**
+force-app/main/default/objects/Job__c/**
+force-app/main/default/objects/References__c/**
+force-app/main/default/objects/Candidate_Submission__c/fields/Job__c.field-meta.xml
+force-app/main/default/objects/Candidate_Submission__c/fields/Job_Applicant__c.field-meta.xml
+force-app/main/default/objects/Candidate_Submission__c/fields/Hiring_Manager__c.field-meta.xml
+
+# Standard objects: customers already have these layouts, list views and standard fields.
+# Only our own custom fields and buttons on Account / Contact are packaged.
+force-app/main/default/layouts/Account-*
+force-app/main/default/layouts/Contact-*
+force-app/main/default/objects/Account/listViews/**
+force-app/main/default/objects/Contact/listViews/**
+force-app/main/default/objects/Account/fields/**
+!force-app/main/default/objects/Account/fields/*__c.field-meta.xml
+force-app/main/default/objects/Contact/fields/**
+!force-app/main/default/objects/Contact/fields/Last_Resume_Template__c.field-meta.xml
+
+# Flows: only the bulk submission flow is packaged
+force-app/main/default/flows/**
+!force-app/main/default/flows/Account_Bulk_Submission_Template.flow-meta.xml
+
+# Unfiled email templates are org-specific
+force-app/main/default/email/unfiled$public/**

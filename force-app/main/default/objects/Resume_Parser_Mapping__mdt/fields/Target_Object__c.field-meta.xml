@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Object__c</fullName>
+    <description>The Salesforce object to write to: Contact, Candidate_Employment__c, or Candidate_Education__c.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Target Object</label>
+    <required>false</required>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

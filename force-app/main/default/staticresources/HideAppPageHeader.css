@@ -1,0 +1,14 @@
+/* Hides the standard tab header and removes padding to make the dashboard perfectly flush with the top */
+.flexipagePage > .flexipageHeader,
+.flexipagePage > .slds-page-header,
+.flexipageHeader {
+    display: none !important;
+}
+
+/* Remove default padding from the lightning brand band */
+.forceBrandBand {
+    padding: 0 !important;
+}
+.forceBrandBand > .slds-template_default {
+    padding: 0 !important;
+}

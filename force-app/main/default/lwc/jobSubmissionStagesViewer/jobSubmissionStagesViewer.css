@@ -1,0 +1,76 @@
+.st-loading-container {
+    padding: 2rem 0;
+    position: relative;
+    min-height: 80px;
+}
+
+.st-inheritance-notice {
+    display: flex;
+    align-items: center;
+    background-color: #f3f3f3;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    color: #3e3e3c;
+    font-size: 0.8125rem;
+}
+
+.st-override-notice {
+    display: flex;
+    align-items: center;
+    background-color: #e8f3fb;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    color: #0070d2;
+    font-size: 0.8125rem;
+}
+
+.st-stage-item {
+    padding: 0.75rem 0;
+}
+
+.st-stage-body {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.st-index-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #f3f3f3;
+    color: #3e3e3c;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.st-stage-name {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #080707;
+}
+
+.st-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.st-badge--required {
+    background-color: #ffe7e6;
+    color: #c23934;
+}
+
+.st-badge--optional {
+    background-color: #ecebea;
+    color: #3e3e3c;
+}

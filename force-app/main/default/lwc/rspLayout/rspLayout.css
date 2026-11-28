@@ -1,0 +1,241 @@
+/* ══════════════════════════════════════════════════════════════
+   rspLayout.css
+   Shell / orchestrator only.
+   Rules here apply ONLY to elements rendered directly in
+   rspLayout.html:  .rg-shell, .rg-split, .rg-loader,
+   .rg-error-banner, .rg-builder-overlay, @media print.
+   All other rg-* rules live in their owning component's CSS.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── HOST ── */
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 90vh;
+    width: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #0f172a;
+    position: relative;
+}
+
+/* ── SHELL WRAPPER ── */
+.rg-shell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f1f5f9;
+}
+
+/* ── SPLIT LAYOUT (hosts rspPreview or rspEditor) ── */
+.rg-split {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* ── EDITOR MODE CONTAINERS (rendered in rspLayout's own shadow) ── */
+/* These MUST be in rspLayout.css — LWC shadow scoping prevents rspEditor.css
+   from styling elements that are in rspLayout's template. */
+.rg-workspace {
+    flex: 1;
+    background: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.rg-canvas {
+    flex: 1;
+    padding: 32px 44px 48px;
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── SHARED UTILITIES (used in rspLayout's own shadow) ── */
+.scroll-y {
+    overflow-y: auto;
+}
+
+.scroll-y::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-y::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-y::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.scroll-y::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.animate-fade {
+    animation: rgFade 0.25s ease-out forwards;
+}
+
+@keyframes rgFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── LOADER OVERLAY ── */
+.rg-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+    gap: 16px;
+}
+
+.rg-loader-msg {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ── ERROR BANNER ── */
+.rg-error-banner {
+    background: #fef2f2;
+    color: #dc2626;
+    border-top: 2px solid #fca5a5;
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* ── RESUME BUILDER / SUBMISSION WIZARD OVERLAY ── */
+.rg-builder-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 9000;
+    background: #f4f6f9;
+    display: flex;
+    flex-direction: column;
+}
+
+.rg-builder-close {
+    position: absolute;
+    top: 24px;
+    right: 44px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 8px;
+    background: rgb(1 118 211);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9001;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 41%);
+    transition: all 0.2s ease;
+}
+
+.rg-builder-close:hover {
+    background: rgba(30, 64, 175, 1);
+    transform: translateY(-1px);
+}
+
+.rg-builder-close lightning-icon {
+    --sds-c-icon-color-foreground: #ffffff;
+}
+
+.rg-builder-body {
+    flex: 1;
+    overflow-y: auto;
+    background: #eef2f6;
+    padding-top: 8px;
+}
+
+/* ── PRINT ── */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body,
+    html,
+    :host {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+    }
+
+    .rg-topbar,
+    .rg-sidebar,
+    .rg-actions,
+    .rg-editor,
+    .rg-error-banner,
+    .rg-loader,
+    .rg-paper-footer,
+    .slds-spinner_container {
+        display: none !important;
+    }
+
+    .rg-split,
+    .rg-shell {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .rg-workspace {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+
+    .rg-canvas {
+        overflow: visible !important;
+        padding: 0 !important;
+        background: transparent !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rg-paper-wrap {
+        padding: 0 !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        display: block !important;
+    }
+
+    .rg-paper {
+        margin: 0 auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}

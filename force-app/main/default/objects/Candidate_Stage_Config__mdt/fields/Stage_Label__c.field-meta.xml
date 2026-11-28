@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Label__c</fullName>
+    <description>The user-friendly name displayed on the UI tabs and template builder (e.g., BLS Card, References).</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>The user-friendly name displayed on the UI tabs and template builder (e.g., BLS Card, References).</inlineHelpText>
+    <label>Stage Label</label>
+    <length>100</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

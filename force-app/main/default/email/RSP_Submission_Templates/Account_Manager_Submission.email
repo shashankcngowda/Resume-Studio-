@@ -1,0 +1,32 @@
+<p>Hi,</p>
+
+<p>
+    I am submitting <strong>{!Contact.Name}</strong> for your review.
+    Please find the candidate's professional details and AI-generated summary below.
+    The full resume is attached for your reference.
+</p>
+
+<p><strong>AI Candidate Summary</strong></p>
+
+<p>{!Contact.RSPB__Candidate_AI_Summary__c}</p>
+
+<p><strong>Candidate Details</strong></p>
+
+<p><strong>Name:</strong> {!Contact.Name}</p>
+
+<p><strong>Role / Title:</strong> {!Contact.Title}</p>
+
+<p><strong>Email:</strong> {!Contact.Email}</p>
+
+<p><strong>Phone:</strong> {!Contact.Phone}</p>
+
+<p>
+    Let me know if you need any additional information to proceed with this candidate.
+</p>
+
+<p>Best regards,</p>
+
+<p>
+    <strong>{!User.Name}</strong><br/>
+    {!User.Email} 
+</p>

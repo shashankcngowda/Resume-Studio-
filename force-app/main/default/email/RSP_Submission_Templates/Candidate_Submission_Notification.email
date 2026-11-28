@@ -1,0 +1,13 @@
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">Hi {!Contact.Name},</p>
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">A new Candidate Submission has been assigned to you.</p>
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+    <b>Candidate Details:</b> {!Candidate_Submission__c.Name}<br/>
+</p>
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+    Please find the generated documents attached to this email.
+</p>
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">
+    <a href="{!Candidate_Submission__c.Link}" style="color: #005fb2; text-decoration: none;">Click here to view the record in Salesforce</a>
+</p>
+<br>
+<p style="font-family: Arial, sans-serif; font-size: 14px; color: #333333;">Thank you.</p>

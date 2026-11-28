@@ -1,0 +1,807 @@
+/* ══════════════════════════════════════════════════════════════
+   rspEditor.css
+   Styles for elements rendered in rspEditor.html only:
+   .rg-editor, tabs, form fields, photo row, record cards,
+   employment/education CRUD forms, editor footer nav buttons.
+   ══════════════════════════════════════════════════════════════ */
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+/* ── FADE ANIMATION (inline form reveal) ── */
+.animate-fade { animation:rgFade 0.25s ease-out forwards; }
+@keyframes rgFade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SCROLLBAR (editor body) ── */
+.scroll-y                              { overflow-y:auto; }
+.scroll-y::-webkit-scrollbar           { width:6px; }
+.scroll-y::-webkit-scrollbar-track    { background:transparent; }
+.scroll-y::-webkit-scrollbar-thumb    { background:#cbd5e1; border-radius:10px; }
+.scroll-y::-webkit-scrollbar-thumb:hover { background:#94a3b8; }
+
+/* ── WORKSPACE + CANVAS WRAPPERS (editor is placed inside these by shell) ── */
+.rg-workspace  { flex:1; background:#f1f5f9; display:flex; flex-direction:column; overflow:hidden; min-width:0; }
+.rg-canvas     { flex:1; padding:32px 44px 48px; overflow-y:auto; width:100%; box-sizing:border-box; }
+
+/* ── EDITOR CONTAINER ── */
+.rg-editor-container {
+    max-width:860px; margin:0 auto; background:#fff; border-radius:12px;
+    overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.07);
+    border:1px solid #e2e8f0; display:flex; flex-direction:column;
+}
+
+/* ── EDITOR HEADER ── */
+.rg-editor-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px 14px; border-bottom:1px solid #e2e8f0; flex-shrink:0;
+}
+.rg-editor-title { font-size:18px; font-weight:700; color:#0f172a; margin:0; }
+.rg-close-btn {
+    width:34px; height:34px; border-radius:8px; border:1.5px solid #e2e8f0;
+    background:#fff; cursor:pointer; display:flex; align-items:center;
+    justify-content:center; transition:all 0.2s;
+}
+.rg-close-btn:hover { background:#fef2f2; border-color:#fca5a5; }
+
+/* ── SETTINGS GEAR BUTTON ── */
+.rg-settings-btn {
+    width:34px; height:34px; border:1.5px solid #e2e8f0;
+    border-radius:8px; background:#fff; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.2s ease; flex-shrink:0; margin-right:8px; align-self:center;
+}
+.rg-settings-btn:hover { background:#eff6ff; border-color:#1e3a8a; transform:rotate(30deg) scale(1.05); box-shadow:0 2px 8px rgba(30,58,138,0.2); }
+.rg-settings-btn lightning-icon { --sds-c-icon-color-foreground:#64748b; }
+.rg-settings-btn:hover lightning-icon { --sds-c-icon-color-foreground:#1e3a8a; }
+
+/* ── EDITOR CARD (legacy) ── */
+.rg-editor {
+    max-width:860px; margin:0 auto; background:#fff; border-radius:12px;
+    overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.07);
+    border:1px solid #e2e8f0; display:flex; flex-direction:column;
+}
+
+/* ── TABS ── */
+.rg-tabs { display:flex; background:#f8fafc; border-bottom:1px solid #e2e8f0; flex-shrink:0; overflow-x:auto; align-items:center; }
+.rg-tab-btn {
+    padding:14px 24px; font-size:13px; font-weight:600; color:#64748b;
+    border:none; background:transparent; border-bottom:3px solid transparent;
+    cursor:pointer; transition:all 0.2s ease; white-space:nowrap;
+    font-family:inherit; margin-bottom:-1px; line-height:1;
+}
+.rg-tab-btn:hover         { color:#1e3a8a; background:rgba(30,58,138,0.04); }
+.rg-tab-btn.active        { color:#1e3a8a; border-bottom-color:#1e3a8a; background:#fff; font-weight:700; }
+/* Legacy class - keep for backwards compat */
+.rg-tabs button.rg-tab-active { color:#1e3a8a; border-bottom-color:#1e3a8a; background:#fff; font-weight:700; }
+
+.rg-editor-body   { padding:28px 32px; overflow-y:auto; flex:1; max-height:calc(100vh - 220px); }
+.rg-editor-footer {
+    padding:16px 32px; background:#f8fafc; border-top:1px solid #e2e8f0;
+    display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
+}
+
+/* ── NAV BUTTONS (footer Prev / Next) ── */
+.rg-btn {
+    height:38px; padding:0 18px; border-radius:8px; font-weight:600; font-size:13px;
+    display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    transition:all 0.2s cubic-bezier(0.4,0,0.2,1); white-space:nowrap;
+    font-family:inherit; line-height:1; border:none; position:relative;
+}
+.rg-btn--ghost-dark         { background:transparent; color:#475569; border:1.5px solid #cbd5e1; }
+.rg-btn--ghost-dark:hover   { background:#f1f5f9; border-color:#94a3b8; color:#0f172a; transform:translateY(-1px); }
+.rg-btn--primary            { background:#60a5fa; color:#1e3a8a; border:none; font-weight:700; }
+.rg-btn--primary:hover      { background:#93c5fd; transform:translateY(-2px); box-shadow:0 6px 16px rgba(96,165,250,0.4); }
+.rg-btn--primary lightning-icon { --sds-c-icon-color-foreground:#1e3a8a; }
+
+/* ── FORM SECTION ── */
+.rg-form-section { width:100%; }
+.rg-grid         { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.rg-field        { display:flex; flex-direction:column; gap:6px; }
+.rg-span2        { grid-column:1/span 2; }
+.rg-field label  { font-size:11px; font-weight:700; color:#1e3a8a; text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ── INPUTS ── */
+.rg-input {
+    width:100%; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:8px;
+    font-size:13px; background:#f8fafc; color:#0f172a; transition:all 0.2s ease;
+    font-family:inherit; box-sizing:border-box; line-height:1.5;
+}
+.rg-input:focus    { border-color:#1e3a8a; background:#fff; box-shadow:0 0 0 3px rgba(30,58,138,0.1); outline:none; }
+
+.rg-textarea {
+    resize:vertical; min-height:90px; width:100%; border:1.5px solid #cbd5e1;
+    padding:10px 14px; border-radius:8px; font-size:13px; background:#f8fafc;
+    color:#0f172a; transition:all 0.2s ease; font-family:inherit; box-sizing:border-box; line-height:1.5;
+}
+.rg-textarea:focus { border-color:#1e3a8a; background:#fff; box-shadow:0 0 0 3px rgba(30,58,138,0.1); outline:none; }
+
+/* ── PHOTO SECTION WITH FORM FIELDS ── */
+.rg-grid-with-photo {
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap:24px;
+    margin-bottom:24px;
+    align-items:start;
+}
+
+.rg-photo-section {
+    position:relative;
+}
+
+.rg-photo-container {
+    position:relative;
+    display:inline-block;
+}
+
+.rg-photo-preview {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#e0e7ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:3px solid #93c5fd;
+    box-shadow:0 4px 12px rgba(30,58,138,0.15);
+}
+
+.rg-photo-img {
+    width:120px;
+    height:120px;
+    object-fit:cover;
+}
+
+.rg-photo-initials {
+    color:#6366f1;
+}
+
+/* ── CAMERA ICON OVERLAY ── */
+.rg-camera-icon-overlay {
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#1e3a8a;
+    border:3px solid #fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.2s;
+    box-shadow:0 2px 8px rgba(30,58,138,0.3);
+}
+
+.rg-camera-icon-overlay:hover {
+    background:#1e40af;
+    transform:scale(1.1);
+    box-shadow:0 4px 12px rgba(30,58,138,0.4);
+}
+
+.rg-camera-icon-overlay lightning-icon {
+    --sds-c-icon-color-foreground:#fff;
+}
+
+/* ── DROPDOWN MENU ── */
+.rg-photo-dropdown {
+    position:absolute;
+    top:130px;
+    left:0;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    z-index:1000;
+    min-width:180px;
+    overflow:hidden;
+}
+
+.rg-dropdown-item {
+    width:100%;
+    padding:12px 16px;
+    border:none;
+    background:#fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    font-weight:500;
+    color:#0f172a;
+    transition:all 0.2s;
+    text-align:left;
+    font-family:inherit;
+}
+
+.rg-dropdown-item:hover {
+    background:#f8fafc;
+}
+
+.rg-dropdown-item lightning-icon {
+    --sds-c-icon-color-foreground:#64748b;
+}
+
+.rg-dropdown-delete {
+    color:#dc2626;
+    border-top:1px solid #f1f5f9;
+}
+
+.rg-dropdown-delete:hover {
+    background:#fef2f2;
+}
+
+.rg-dropdown-delete lightning-icon {
+    --sds-c-icon-color-foreground:#dc2626;
+}
+
+/* ── FORM FIELDS GRID (Right side of photo) ── */
+.rg-form-fields {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+/* ── CROP MODAL ── */
+.rg-crop-container {
+    display:flex; justify-content:center; align-items:center;
+    background:#f8fafc; border-radius:12px; padding:20px;
+    border:2px solid #e2e8f0; min-height:400px;
+    overflow:auto;
+}
+.rg-crop-canvas {
+    max-width:100%; border-radius:8px; cursor:grab;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    touch-action:none; /* Prevent default touch behaviors */
+}
+.rg-crop-canvas:active {
+    cursor:grabbing;
+}
+
+/* ── CROP ZOOM CONTROLS ── */
+.rg-crop-controls {
+    display:flex; justify-content:center; align-items:center;
+    gap:12px; margin-top:16px;
+}
+.rg-zoom-btn {
+    width:40px; height:40px; border-radius:50%;
+    background:#fff; border:2px solid #cbd5e1;
+    cursor:pointer; display:flex; align-items:center;
+    justify-content:center; transition:all 0.2s;
+    font-family:inherit;
+}
+.rg-zoom-btn:hover {
+    background:#eff6ff; border-color:#60a5fa;
+    transform:scale(1.1);
+}
+.rg-zoom-btn lightning-icon {
+    --sds-c-icon-color-foreground:#1e3a8a;
+}
+
+/* ── CROP INSTRUCTIONS ── */
+.rg-crop-instructions {
+    text-align:center; margin-top:12px;
+    font-size:12px; color:#64748b;
+}
+.rg-crop-instructions p {
+    margin:0;
+}
+
+.rg-upload-btn {
+    display:inline-flex; align-items:center; gap:6px; padding:9px 16px;
+    background:#1e3a8a; color:#fff; border-radius:8px; font-size:13px;
+    font-weight:600; cursor:pointer; font-family:inherit; transition:all 0.2s;
+}
+.rg-upload-btn:hover { background:#1e40af; transform:translateY(-1px); }
+.rg-remove-photo-btn {
+    display:inline-flex; align-items:center; padding:7px 14px;
+    background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5;
+    border-radius:8px; font-size:12px; font-weight:600;
+    cursor:pointer; font-family:inherit; transition:all 0.2s;
+}
+.rg-remove-photo-btn:hover { background:#fee2e2; border-color:#f87171; }
+
+/* ── SECTION HEADER ── */
+.rg-section-top     { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.rg-section-heading { font-size:16px; font-weight:700; color:#0f172a; margin:0; }
+
+/* ── RECORD LIST & CARDS ── */
+.rg-record-list { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
+.rg-record-card {
+    background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:10px;
+    padding:14px 16px; display:flex; align-items:flex-start; gap:12px;
+    flex-wrap:wrap; transition:all 0.2s;
+}
+.rg-record-card:hover        { border-color:#60a5fa; box-shadow:0 2px 8px rgba(96,165,250,0.15); }
+.rg-record-info              { flex:1; min-width:0; }
+.rg-record-primary          { font-size:14px; font-weight:700; color:#0f172a; margin-bottom:3px; }
+.rg-record-secondary        { font-size:12px; color:#64748b; }
+.rg-record-responsibilities { font-size:12px; color:#475569; margin-top:6px; line-height:1.5; }
+.rg-record-actions          { display:flex; gap:6px; flex-shrink:0; margin-top:2px; }
+
+.rg-icon-btn {
+    width:30px; height:30px; border-radius:7px; border:1.5px solid #e2e8f0;
+    background:#fff; cursor:pointer; display:flex; align-items:center;
+    justify-content:center; transition:all 0.2s;
+}
+.rg-icon-btn:hover       { background:#eff6ff; border-color:#60a5fa; }
+.rg-icon-delete:hover    { background:#fef2f2; border-color:#fca5a5; }
+
+/* ── DRAG & DROP HANDLE ── */
+.rg-drag-handle {
+    width:30px; height:30px; border-radius:7px; border:1.5px solid #e2e8f0;
+    background:#f8fafc; cursor:grab; display:flex; align-items:center;
+    justify-content:center; transition:all 0.2s; color:#94a3b8;
+    order:-1; flex-shrink:0; margin-right:12px;
+}
+.rg-drag-handle:active { cursor:grabbing; background:#e2e8f0; }
+.rg-drag-handle:hover  { border-color:#60a5fa; color:#1e3a8a; background:#fff; }
+.rg-record-card[draggable="true"]:hover { border-color:#60a5fa; box-shadow:0 4px 12px rgba(96,165,250,0.15); }
+
+/* ── INLINE / STANDALONE FORMS ── */
+.rg-inline-form   { width:100%; margin-top:14px; padding-top:16px; border-top:1px solid #e2e8f0; }
+.rg-standalone-form {
+    background:linear-gradient(135deg,#f8fafc,#eff6ff);
+    border:2px dashed #cbd5e1; border-radius:12px;
+    padding:22px; margin-top:18px;
+}
+.rg-form-heading { font-size:14px; font-weight:700; color:#0f172a; margin:0 0 16px; }
+.rg-form-footer  { display:flex; gap:10px; margin-top:16px; justify-content:flex-end; align-items:center; }
+
+/* ── ACTION BUTTONS IN FORMS ── */
+.rg-add-btn {
+    display:inline-flex; align-items:center; background:#1e3a8a; color:#fff;
+    border:none; padding:8px 16px; border-radius:8px; font-size:13px;
+    font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.2s;
+}
+.rg-add-btn:hover   { background:#1e40af; transform:translateY(-2px); box-shadow:0 4px 12px rgba(30,58,138,0.3); }
+
+.rg-text-btn        { background:transparent; color:#64748b; border:none; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; padding:0; transition:color 0.2s; }
+.rg-text-btn:hover  { color:#0f172a; }
+
+.rg-save-btn        { background:#16a34a; color:#fff; border:none; padding:9px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; transition:all 0.2s; }
+.rg-save-btn:hover  { background:#15803d; transform:translateY(-1px); box-shadow:0 4px 12px rgba(22,163,74,0.3); }
+
+/* ══════════════════════════════════════════════════════════════
+   CUSTOM FIELDS STYLES
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Custom Fields Section ── */
+.rg-custom-fields-section {
+    margin-top: 32px;
+    padding-top: 24px;
+}
+
+.rg-custom-fields-heading {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rg-custom-fields-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ── Custom Field Card ── */
+.rg-custom-field-card {
+    display: grid;
+    grid-template-columns: 24px 24px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: move;
+}
+
+.rg-custom-field-card:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.rg-custom-field-card[draggable="true"]:active {
+    opacity: 0.6;
+    cursor: grabbing;
+}
+
+/* ── Drag Handle ── */
+.rg-drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    cursor: grab;
+    transition: color 0.2s ease;
+}
+
+.rg-drag-handle:hover {
+    color: #64748b;
+}
+
+.rg-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* ── Custom Field Indicator ── */
+.rg-custom-field-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+}
+
+/* ── Custom Field Input ── */
+.rg-custom-field-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Custom Field Actions ── */
+.rg-custom-field-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ── Add Custom Field Section ── */
+.rg-add-custom-field-section {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* ── Icon Buttons (Edit/Delete) ── */
+.rg-icon-btn {
+    padding: 6px;
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.rg-icon-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.rg-icon-btn.rg-icon-delete {
+    color: #dc2626;
+}
+
+.rg-icon-btn.rg-icon-delete:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* ── Storage Indicator ── */
+.rg-storage-indicator {
+    margin-top: 16px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+.rg-storage-indicator.rg-storage-warning {
+    background: #fef3c7;
+    border-color: #fbbf24;
+    color: #92400e;
+}
+
+.rg-storage-indicator.rg-storage-error {
+    background: #fee2e2;
+    border-color: #f87171;
+    color: #991b1b;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PER-RECORD CUSTOM FIELDS (Employment/Education)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.rg-record-custom-fields {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+
+.rg-record-custom-fields-heading {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+    margin: 0 0 0.75rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.rg-add-btn-small {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #3b82f6;
+    background: transparent;
+    border: 1px dashed #3b82f6;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1rem;
+}
+
+.rg-add-btn-small:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.rg-add-btn-small:active {
+    transform: scale(0.98);
+}
+
+/* ── Custom Fields Preview in Collapsed Record Cards ── */
+.rg-record-custom-fields-preview {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.rg-custom-field-preview-item {
+    display: inline;
+}
+
+.rg-custom-field-label {
+    font-weight: normal;
+    color: inherit;
+}
+
+.rg-custom-field-value {
+    color: inherit;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CONTACT FIELD SETTINGS — gear button + modal
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Settings Gear Button (inside tab bar) ── */
+.rg-settings-gear-btn {
+    margin-left: auto;
+    margin-right: 8px;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.rg-settings-gear-btn:hover {
+    background: #eff6ff;
+    border-color: #1e3a8a;
+    transform: rotate(30deg) scale(1.05);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.2);
+}
+
+.rg-settings-gear-btn lightning-icon {
+    --sds-c-icon-color-foreground: #64748b;
+}
+
+.rg-settings-gear-btn:hover lightning-icon {
+    --sds-c-icon-color-foreground: #1e3a8a;
+}
+
+/* ── Settings Modal Container ── */
+.rg-settings-modal-container {
+    max-width: 480px !important;
+    width: 90vw !important;
+}
+
+/* ── Settings Modal Header ── */
+.rg-settings-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb) !important;
+}
+
+.rg-settings-modal-header .slds-modal__title {
+    color: #fff;
+    flex: 1;
+}
+
+.rg-settings-modal-icon {
+    --sds-c-icon-color-foreground: #93c5fd;
+}
+
+/* ── Settings Description ── */
+.rg-settings-description {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 18px 0;
+    line-height: 1.5;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* ── Settings Field List ── */
+.rg-settings-field-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ── Section Header (groups General Info / Additional) ── */
+.rg-settings-section-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    padding: 6px 14px;
+    margin: 10px 0 4px;
+}
+
+/* ── Settings Field Row ── */
+.rg-settings-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+
+.rg-settings-field-row:hover {
+    background: #f8fafc;
+}
+
+.rg-settings-field-locked {
+    opacity: 0.65;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.rg-settings-field-locked:hover {
+    background: #fafafa;
+}
+
+/* ── Field Info (label + lock badge) ── */
+.rg-settings-field-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.rg-settings-field-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.rg-settings-lock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.rg-settings-lock-badge lightning-icon {
+    --sds-c-icon-color-foreground: #94a3b8;
+}
+
+/* ── Toggle Container ── */
+.rg-settings-toggle {
+    flex-shrink: 0;
+}
+
+.rg-settings-toggle--locked {
+    opacity: 0.5;
+}
+
+/* ── Disabled checkbox styling for locked rows ── */
+.rg-settings-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: not-allowed;
+    accent-color: #94a3b8;
+}
+
+/* ── iOS-style Toggle Switch ── */
+.rg-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.rg-toggle-input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.rg-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 34px;
+    transition: all 0.25s ease;
+}
+
+.rg-toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.rg-toggle-input:checked + .rg-toggle-slider {
+    background: #1e3a8a;
+}
+
+.rg-toggle-input:checked + .rg-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+.rg-toggle-switch:hover .rg-toggle-slider {
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+}
+
+/* ── Modal Footer ── */
+.rg-settings-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}

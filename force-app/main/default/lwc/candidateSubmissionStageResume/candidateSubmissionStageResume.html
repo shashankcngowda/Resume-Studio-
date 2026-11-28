@@ -1,0 +1,192 @@
+<template>
+    <c-candidate-submission-stage-base stage-key="Resume">
+        <div class="cs-preselected-layout">
+            <div class="cs-preselected-resume">
+                <div style="background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+                    <button onclick={toggleExistingResumeFiles}
+                            style="width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;padding:0;margin-bottom:6px;">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <lightning-icon icon-name="utility:attach" size="x-small" style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                            <span style="font-size:13px;font-weight:700;color:#16213a;">Existing Files</span>
+                            <template if:true={hasExistingResumeFiles}>
+                                <span style="font-size:11px;font-weight:700;color:#0176d3;background:#e8f4ff;border:1px solid #b3d4f5;border-radius:10px;padding:1px 8px;">
+                                    {existingResumeFilesCount}
+                                </span>
+                            </template>
+                        </div>
+                        <lightning-icon icon-name={existingFilesChevronIcon} size="x-small" style="--sds-c-icon-color-foreground-default:#6b7280;"></lightning-icon>
+                    </button>
+                    <p style="font-size:12px;color:#6b7280;margin:0 0 10px 0;">Select a resume already attached to this contact</p>
+
+                    <template if:true={isExistingResumeFilesOpen}>
+                        <template if:true={isLoadingExistingFiles}>
+                            <div style="display:flex;align-items:center;gap:10px;padding:12px 0;">
+                                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                                <span style="font-size:12px;color:#9ca3af;">Fetching files...</span>
+                            </div>
+                        </template>
+                        <template if:false={isLoadingExistingFiles}>
+                            <template if:true={hasExistingResumeFiles}>
+                                <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;">
+                                    <template for:each={existingResumeFiles} for:item="file">
+                                        <div key={file.contentDocumentId} style={file.cardStyle}>
+                                            <div style="width:36px;height:36px;border-radius:8px;background:#f0f7ff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                                <lightning-icon icon-name="doctype:pdf" size="small"></lightning-icon>
+                                            </div>
+                                            <div style="flex:1;min-width:0;">
+                                                <p style="font-size:13px;font-weight:600;color:#16213a;margin:0 0 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title={file.displayTitle}>{file.displayTitle}</p>
+                                                <p style="font-size:11px;color:#9ca3af;margin:0;">{file.formattedSize} &bull; {file.formattedDate}</p>
+                                            </div>
+
+                                            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                                                <button
+                                                    onclick={handleSelectExistingResumeFile}
+                                                    data-id={file.contentDocumentId}
+                                                    data-versionid={file.latestVersionId}
+                                                    data-title={file.displayTitle}
+                                                    title="Preview file"
+                                                    style="width:30px;height:30px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">
+                                                    <lightning-icon icon-name="utility:preview" size="x-small" style="--sds-c-icon-color-foreground-default:#6b7280;"></lightning-icon>
+                                                </button>
+
+                                                <button
+                                                    onclick={handleParseExistingResumeFromRow}
+                                                    data-id={file.contentDocumentId}
+                                                    data-versionid={file.latestVersionId}
+                                                    data-title={file.displayTitle}
+                                                    disabled={isParsingResume}
+                                                    title="Parse with AI"
+                                                    style="width:30px;height:30px;border-radius:7px;border:1px solid #b3d4f5;background:#e8f4ff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">
+                                                    <template if:false={isParsingResume}>
+                                                        <lightning-icon icon-name="utility:sparkles" size="x-small" style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                                                    </template>
+                                                    <template if:true={isParsingResume}>
+                                                        <lightning-spinner alternative-text="Parsing" size="x-small" style="position:relative;display:inline-block;width:14px;height:14px;"></lightning-spinner>
+                                                    </template>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={hasExistingResumeFiles}>
+                                <div style="display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:4px;">
+                                    <lightning-icon icon-name="utility:file" size="medium" style="--sds-c-icon-color-foreground-default:#d1d5db;margin-bottom:6px;"></lightning-icon>
+                                    <p style="font-size:13px;font-weight:600;color:#6b7280;margin:0;">No files attached</p>
+                                    <p style="font-size:12px;color:#9ca3af;margin:0;">Upload a new resume below</p>
+                                </div>
+                            </template>
+                        </template>
+                    </template>
+                </div>
+
+                <div style="background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:16px 18px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                        <lightning-icon icon-name="utility:upload" size="x-small" style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                        <span style="font-size:13px;font-weight:700;color:#16213a;">Upload New Resume</span>
+                    </div>
+
+                    <div class={resumeDropZoneStyle} ondragover={handleResumeDragOver} ondragleave={handleResumeDragLeave} ondrop={handleResumeDrop}>
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:7px;">
+                            <div style="width:48px;height:48px;border-radius:50%;background:#ddeeff;display:flex;align-items:center;justify-content:center;margin-bottom:4px;">
+                                <lightning-icon icon-name="utility:upload" size="medium" style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                            </div>
+                            <p style="font-size:13px;font-weight:700;color:#181818;margin:0;">Drag and drop your resume here</p>
+                            <p style="font-size:12px;color:#6b7280;margin:0;">Supported formats: PDF, DOC, DOCX, TXT, RTF, HTML</p>
+                            <label style="display:inline-block;margin-top:8px;padding:8px 22px;background:#0176d3;color:#fff;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;position:relative;">
+                                Browse Files
+                                <input type="file" accept=".pdf,.doc,.docx,.txt,.rtf,.html" onchange={handleResumeFileSelect} style="position:absolute;width:1px;height:1px;opacity:0;top:0;left:0;"/>
+                            </label>
+                        </div>
+                    </div>
+
+                    <template if:true={resumeUploadFileName}>
+                        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#e8f4ff;border:1px solid #b3d4f5;border-radius:7px;margin-top:10px;">
+                            <lightning-icon icon-name="utility:file" size="x-small" style="--sds-c-icon-color-foreground-default:#0176d3;flex-shrink:0;"></lightning-icon>
+                            <span style="flex:1;font-size:13px;font-weight:500;color:#0176d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{resumeUploadFileName}</span>
+                            <button onclick={clearResumeUpload} style="width:20px;height:20px;border:none;border-radius:4px;background:rgba(1,118,211,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;">
+                                <lightning-icon icon-name="utility:close" size="x-small" style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                            </button>
+                        </div>
+                    </template>
+
+                    <template if:true={resumeParseError}>
+                        <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff5f5;border:1px solid #fca5a5;border-radius:8px;margin-top:10px;">
+                            <lightning-icon icon-name="utility:error" size="x-small" style="--sds-c-icon-color-foreground-default:#dc2626;flex-shrink:0;margin-top:2px;"></lightning-icon>
+                            <p style="flex:1;font-size:13px;color:#dc2626;margin:0;">{resumeParseError}</p>
+                        </div>
+                    </template>
+
+                    <template if:true={showUploadParseButton}>
+                        <button onclick={handleParseResume} disabled={isParsingResume} style="width:100%;margin-top:12px;padding:10px 0;background:linear-gradient(135deg,#0176d3 0%,#014486 100%);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                            <template if:false={isParsingResume}>
+                                <lightning-icon icon-name="utility:sparkles" size="x-small" style="--sds-c-icon-color-foreground-default:#ffffff;"></lightning-icon>
+                                Parse Resume
+                            </template>
+                            <template if:true={isParsingResume}>
+                                <lightning-spinner alternative-text="Parsing" size="x-small" variant="inverse" style="position:relative;display:inline-block;width:16px;height:16px;"></lightning-spinner>
+                                Parsing with AI...
+                            </template>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <template if:true={isGeneratingPreview}>
+                        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#6b7280;">
+                            <lightning-spinner size="x-small" alternative-text="Generating"></lightning-spinner>
+                            Generating...
+                        </div>
+                    </template>
+                </div>
+
+                <div class="cs-preview-mock-page" style="padding:0;min-height:600px;height:100%;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;background:#fafafa;display:flex;flex-direction:column;position:relative;">
+                    <template if:true={isGeneratingPreview}>
+                        <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(244,246,249,0.88);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
+                            <lightning-spinner alternative-text="Generating" size="medium" variant="brand"></lightning-spinner>
+                            <div style="text-align:center;">
+                                <p style="font-size:14px;font-weight:700;color:#0176d3;margin:0 0 4px 0;">Generating Resume...</p>
+                                <p style="font-size:12px;color:#6b7280;margin:0;">Building from candidate data</p>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={showExistingFilePdfPreview}>
+                        <div style="flex:1;overflow:hidden;background:white;display:flex;flex-direction:column;">
+                            <template if:true={isExistingFilePreviewLoading}>
+                                <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+                                    <lightning-spinner alternative-text="Loading preview" size="medium" variant="brand"></lightning-spinner>
+                                </div>
+                            </template>
+                            <template if:true={existingFilePreviewUrl}>
+                                <iframe src={existingFilePreviewUrl} style="flex:1;width:100%;min-height:580px;border:none;" title="Resume Preview"></iframe>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={showTemplatePreview}>
+                        <template if:false={showExistingFilePdfPreview}>
+                            <div style="flex:1;overflow:hidden;background:white;display:flex;flex-direction:column;">
+                                <iframe src={templatePdfPreviewUrl} style="flex:1;width:100%;min-height:580px;border:none;" title="Resume Template PDF Preview"></iframe>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={showAnyResumePreview}>
+                        <template if:false={isGeneratingPreview}>
+                            <div style="flex:1;display:flex;align-items:center;justify-content:center;background:white;color:#9ca3af;">
+                                <div class="slds-text-align_center" style="padding:40px;">
+                                    <lightning-icon icon-name="utility:user" size="large" style="--sds-c-icon-color-foreground-default:#d1d5db;" class="slds-m-bottom_small"></lightning-icon>
+                                    <p style="font-size:14px;font-weight:600;color:#6b7280;margin:8px 0 4px 0;">Resume preview will appear here</p>
+                                    <p style="font-size:12px;color:#9ca3af;margin:0;">Select an existing file or upload a new resume</p>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </c-candidate-submission-stage-base>
+</template>

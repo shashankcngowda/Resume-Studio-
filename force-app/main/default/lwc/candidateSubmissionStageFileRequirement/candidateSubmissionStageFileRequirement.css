@@ -1,0 +1,553 @@
+.cs-stage-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.cs-stage-label-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-stage-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.cs-selected-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.cs-stage-meta-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cs-collapse-toggle {
+    flex-shrink: 0;
+}
+
+.cs-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.cs-two-col--expanded {
+    grid-template-columns: 1fr;
+}
+
+/* LEFT COLUMN */
+.cs-files-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Existing Files */
+.cs-existing-files-section {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cs-existing-files-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    background: #f9fafb;
+    user-select: none;
+}
+
+.cs-existing-files-header:hover {
+    background: #f3f4f6;
+}
+
+.cs-existing-files-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cs-existing-files-title-group :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #6b7280;
+}
+
+.cs-existing-files-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.cs-existing-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.cs-chevron-icon :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #9ca3af;
+}
+
+.cs-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 380px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px;
+}
+
+.cs-file-row {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.cs-file-row:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 3px 10px rgba(26, 115, 232, 0.07);
+    transform: translateY(-1px);
+}
+
+.cs-file-row--selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.cs-file-icon-wrap {
+    width: 34px;
+    height: 40px;
+    background: #fee2e2;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.cs-pdf-fold {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: #fca5a5;
+    border-radius: 0 6px 0 6px;
+}
+
+.cs-pdf-label {
+    font-size: 0.5rem;
+    font-weight: 800;
+    color: #dc2626;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+.cs-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cs-file-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.cs-file-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+}
+
+.cs-file-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 3px;
+}
+
+.cs-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    color: #9ca3af;
+}
+
+.cs-meta-item :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #d1d5db;
+}
+
+.cs-file-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Remove old .cs-select-checkbox rule and add these */
+
+.cs-checkmark {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    background: #ffffff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    pointer-events: none;
+}
+
+.cs-checkmark--checked {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.cs-checkmark--checked::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 9px;
+    border: 2px solid #ffffff;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+}
+
+/* Upload Panel */
+.cs-upload-panel {
+    background: #ffffff;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cs-upload-drop-zone {
+    cursor: pointer;
+    padding-bottom: 4px;
+}
+
+.cs-upload-icon-wrap {
+    width: 48px;
+    height: 48px;
+    background: #eff6ff;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-upload-icon-wrap :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #1a73e8;
+}
+
+.cs-upload-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 4px 0;
+}
+
+.cs-upload-sub {
+    font-size: 0.73rem;
+    color: #6b7280;
+    line-height: 1.55;
+    margin: 0 0 14px 0;
+}
+
+.cs-choose-files-btn {
+    width: 100%;
+    padding: 8px 0;
+    background: #1a73e8;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cs-choose-files-btn:hover {
+    background: #1558b0;
+}
+
+.cs-max-note {
+    font-size: 0.63rem;
+    color: #9ca3af;
+    margin: 8px 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cs-hidden-file-input {
+    display: none;
+}
+
+.cs-upload-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* RIGHT COLUMN */
+.cs-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    height: 560px;
+}
+
+/* Preview Panel */
+.cs-preview-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+    flex-shrink: 0;
+}
+
+.cs-preview-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.cs-preview-close {
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.cs-preview-filename {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #111827;
+    background: #f9fafb;
+    border-bottom: 1px solid #f3f4f6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.cs-preview-filename :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #dc2626;
+    flex-shrink: 0;
+}
+
+.cs-preview-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 12px;
+    background: #fafafa;
+}
+
+.cs-preview-loading {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-preview-iframe-wrap {
+    flex: 1;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    height: 100%;
+}
+
+.cs-preview-unavailable {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: 0.85rem;
+}
+
+/* No preview placeholder */
+.cs-no-preview-placeholder {
+    background: #f9fafb;
+    border: 1.5px dashed #e5e7eb;
+    border-radius: 12px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    color: #9ca3af;
+}
+
+.cs-no-preview-icon {
+    width: 64px;
+    height: 64px;
+    background: #f3f4f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.cs-no-preview-icon :global(.slds-icon) {
+    --sds-c-icon-color-foreground-default: #d1d5db;
+}
+
+.cs-no-preview-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin: 0 0 6px 0;
+}
+
+.cs-no-preview-body {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Non-previewable fallback (e.g. DOCX/DOC) */
+.cs-no-preview-fallback {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    width: 100%;
+    background: #f9fafb;
+}
+
+.cs-open-file-btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 9px 22px;
+    background: #1a73e8;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.cs-open-file-btn:hover {
+    background: #1558b0;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Empty state */
+.cs-empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: #9ca3af;
+}
+
+.cs-empty-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin: 12px 0 4px;
+}
+
+.cs-empty-body {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .cs-two-col {
+        grid-template-columns: 1fr;
+    }
+}

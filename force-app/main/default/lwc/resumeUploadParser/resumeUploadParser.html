@@ -1,0 +1,465 @@
+<template>
+    <template if:true={shouldRender}>
+
+        <template if:false={isInline}>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <div role="dialog" tabindex="-1" aria-modal="true" class={modalClasses}>
+            <div class={containerClasses} style={containerStyle}>
+
+                <!-- Header (modal only) -->
+                <template if:false={isInline}>
+                    <header class="slds-modal__header" style="background:linear-gradient(135deg,#0176d3 0%,#014486 100%); border-radius:12px 12px 0 0;padding:18px 24px; display:flex;align-items:center;justify-content:space-between;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <div style="width:38px;height:38px;background:rgba(255,255,255,0.18);border-radius:9px; display:flex;align-items:center;justify-content:center;">
+                                <lightning-icon icon-name="utility:file" size="x-small"
+                                    style="--sds-c-icon-color-foreground-default:#ffffff;"></lightning-icon>
+                            </div>
+                            <div>
+                                <p style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase; color:rgba(255,255,255,0.65);margin:0 0 2px 0;">Resume Parser</p>
+                                <h2 style="font-size:18px;font-weight:700;color:#fff;margin:0;">Upload Resume</h2>
+                            </div>
+                        </div>
+                        <button onclick={closeModal} style="width:32px;height:32px;border-radius:6px;border:none; background:rgba(255,255,255,0.15);cursor:pointer; display:flex;align-items:center;justify-content:center;">
+                            <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"
+                                style="--sds-c-icon-color-foreground-default:#ffffff;"></lightning-icon>
+                        </button>
+                    </header>
+                </template>
+
+                <!-- Body -->
+                <div class={contentClasses} style={contentStyle}>
+
+                    <!-- Parsing overlay -->
+                    <template if:true={showParsingOverlay}>
+                        <div
+                            style="position:absolute;top:0;left:0;right:0;bottom:0; background:rgba(244,246,249,0.88);z-index:10; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;">
+                            <lightning-spinner alternative-text="Parsing" size="medium"
+                                variant="brand"></lightning-spinner>
+                            <div style="text-align:center;">
+                                <p style="font-size:14px;font-weight:700;color:#0176d3;margin:0 0 4px 0;">Analyzing
+                                    resume…</p>
+                                <p style="font-size:12px;color:#6b7280;margin:0;">{parsingDetail}</p>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- ══ INLINE PREVIEW (PDF RIGHT SIDE) ══ -->
+                    <template if:true={showInlineResumePreview}>
+
+                        <!-- Confirming overlay -->
+                        <template if:true={isConfirming}>
+                            <div style="position:absolute;top:0;left:0;right:0;bottom:0; background:rgba(244,246,249,0.92);z-index:20; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px; border-radius:12px;">
+                                <lightning-spinner alternative-text="Generating PDF" size="medium"
+                                    variant="brand"></lightning-spinner>
+                                <div style="text-align:center;">
+                                    <p style="font-size:14px;font-weight:700;color:#0176d3;margin:0 0 4px 0;">Generating
+                                        Resume PDF…</p>
+                                    <p style="font-size:12px;color:#6b7280;margin:0;">Attaching to record, please wait
+                                    </p>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div style="display:flex; gap:16px;">
+                            <!-- Left: Parsed Details -->
+                            <div
+                                style="flex:1; background:#fff;border:1px solid #e2e5ea;border-radius:10px;overflow:hidden; display:flex; flex-direction:column;">
+                                <div style="padding:12px 14px;border-bottom:1px solid #e2e5ea;background:#f8f9fb;">
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <lightning-icon icon-name="utility:success" size="x-small"
+                                            style="--sds-c-icon-color-foreground-default:#16a34a;"></lightning-icon>
+                                        <span style="font-size:13px;font-weight:700;color:#16213a;">Resume Parsed
+                                            Successfully</span>
+                                    </div>
+                                </div>
+
+                                <div style="padding:12px 14px;background:#ffffff;flex:1;">
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                        <div
+                                            style="border:1px solid #e2e5ea;border-radius:7px;padding:8px 10px;background:#fbfdff;">
+                                            <p
+                                                style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.4px;margin:0 0 2px 0;">
+                                                Name</p>
+                                            <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                {parsedFullName}</p>
+                                        </div>
+                                        <div
+                                            style="border:1px solid #e2e5ea;border-radius:7px;padding:8px 10px;background:#fbfdff;">
+                                            <p
+                                                style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.4px;margin:0 0 2px 0;">
+                                                Email</p>
+                                            <p
+                                                style="font-size:13px;font-weight:700;color:#16213a;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                                {parsedEmail}</p>
+                                        </div>
+                                        <div
+                                            style="border:1px solid #e2e5ea;border-radius:7px;padding:8px 10px;background:#fbfdff;">
+                                            <p
+                                                style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.4px;margin:0 0 2px 0;">
+                                                Job Title</p>
+                                            <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                {parsedJobTitle}</p>
+                                        </div>
+                                        <div
+                                            style="border:1px solid #e2e5ea;border-radius:7px;padding:8px 10px;background:#fbfdff;">
+                                            <p
+                                                style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.4px;margin:0 0 2px 0;">
+                                                Experience</p>
+                                            <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                {parsedExperience}</p>
+                                        </div>
+                                    </div>
+
+                                    <template if:true={hasDuplicate}>
+                                        <div style="margin-top:12px;background:#fffbeb;border:1px solid #fef08a;border-radius:8px;padding:12px;">
+                                            <div style="display:flex;align-items:flex-start;gap:8px;">
+                                                <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                                                <div>
+                                                    <p style="font-size:12px;font-weight:700;color:#92400e;margin:0 0 4px 0;">Duplicate Candidate Found</p>
+                                                    <p style="font-size:12px;color:#92400e;margin:0;">
+                                                        A candidate with this Email/Phone already exists in your system.
+                                                    </p>
+                                                    <a onclick={handleViewDuplicate} style="font-size:12px;font-weight:600;color:#d97706;cursor:pointer;display:inline-block;margin-top:6px;">
+                                                        View Existing Candidate &rarr;
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <div
+                                    style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f8f9fb;border-top:1px solid #e2e5ea;gap:8px;">
+                                    <button onclick={closeInlinePreview}
+                                        style="padding:7px 14px;border:1px solid #d1d5db;background:#fff;border-radius:6px;font-size:12px;font-weight:600;color:#374151;cursor:pointer;">
+                                        Back to Upload
+                                    </button>
+
+                                    <template if:true={hasDuplicate}>
+                                        <div style="display:flex;gap:8px;">
+                                            <button onclick={handleSkipDuplicate} disabled={isConfirming} style="padding:7px 16px;background:#fff; border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-weight:700;color:#374151; cursor:pointer;">
+                                                Skip &amp; Continue
+                                            </button>
+                                            <button onclick={handleUpdateDuplicate} disabled={isConfirming} style="padding:7px 16px;background:linear-gradient(135deg,#eab308 0%,#ca8a04 100%); border:none;border-radius:6px;font-size:12px;font-weight:700;color:#fff; cursor:pointer;">
+                                                Update Existing
+                                            </button>
+                                        </div>
+                                    </template>
+
+                                    <template if:false={hasDuplicate}>
+                                        <button onclick={confirmAndAutoNext} disabled={isConfirming} style="padding:7px 16px;background:linear-gradient(135deg,#0176d3 0%,#014486 100%); border:none;border-radius:6px;font-size:12px;font-weight:700;color:#fff; cursor:pointer;display:flex;align-items:center;gap:6px;">
+                                            <template if:false={isConfirming}>
+                                                <lightning-icon icon-name="utility:forward" size="x-small"
+                                                    style="--sds-c-icon-color-foreground-default:#ffffff;"></lightning-icon>
+                                                Continue to Next Stage
+                                            </template>
+                                            <template if:true={isConfirming}>
+                                                <lightning-spinner alternative-text="wait" size="x-small" variant="inverse"
+                                                    style="position:relative;display:inline-block;width:16px;height:16px;"></lightning-spinner>
+                                                Generating.
+                                            </template>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- Right: Resume Preview -->
+                            <div
+                                style="flex:1; background:#fff;border:1px solid #e2e5ea;border-radius:10px;overflow:hidden; display:flex; flex-direction:column; min-height:400px;">
+                                <div style="padding:12px 14px;border-bottom:1px solid #e2e5ea;background:#f8f9fb;">
+                                    <div style="display:flex;align-items:center;gap:8px;">
+                                        <lightning-icon icon-name="utility:preview" size="x-small"
+                                            style="--sds-c-icon-color-foreground-default:#16213a;"></lightning-icon>
+                                        <span style="font-size:13px;font-weight:700;color:#16213a;">Resume
+                                            Preview</span>
+                                    </div>
+                                </div>
+                                <div
+                                    style="flex:1; padding:12px; background:#fafafa; display:flex; flex-direction:column;">
+                                    <template if:true={inlineFilePreviewUrl}>
+                                        <div
+                                            style="flex:1; border-radius:6px; border:1px solid #e5e7eb; overflow:hidden; position:relative; background:#fafafa;">
+                                            <iframe src={inlineFilePreviewUrl} style="width:100%;height:100%;border:none;" title="Resume Preview"></iframe>
+                                        </div>
+                                    </template>
+                                    <template if:false={inlineFilePreviewUrl}>
+                                        <div
+                                            style="flex:1; display:flex; align-items:center; justify-content:center; color:#9ca3af; border: 1px solid #e5e7eb; border-radius: 6px; background: white;">
+                                            <div class="slds-text-align_center">
+                                                <lightning-icon icon-name="doctype:pdf" size="large"
+                                                    class="slds-m-bottom_small"></lightning-icon>
+                                                <p>Preview unavailable</p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <!-- ══ END INLINE PREVIEW ══ -->
+
+                    <!-- ══ NORMAL UPLOAD / PARSE UI ══ -->
+                    <template if:false={showInlineResumePreview}>
+
+                        <!-- Existing Files Card -->
+                        <div style="background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:16px 18px;">
+                            <button onclick={toggleExistingFiles} style="width:100%;display:flex;align-items:center;justify-content:space-between; background:none;border:none;cursor:pointer;padding:0;margin-bottom:6px;">
+                                <div style="display:flex;align-items:center;gap:8px;">
+                                    <lightning-icon icon-name="utility:attach" size="x-small"
+                                        style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                                    <span style="font-size:13px;font-weight:700;color:#16213a;">Existing Files</span>
+                                    <template if:true={hasExistingFiles}>
+                                        <span style="font-size:11px;font-weight:700;color:#0176d3;background:#e8f4ff; border:1px solid #b3d4f5;border-radius:10px;padding:1px 8px;">
+                                            {existingFiles.length}
+                                        </span>
+                                    </template>
+                                </div>
+                                <lightning-icon icon-name={chevronIcon} size="x-small"
+                                    style="--sds-c-icon-color-foreground-default:#6b7280;"></lightning-icon>
+                            </button>
+                            <p style="font-size:12px;color:#6b7280;margin:0 0 10px 0;">
+                                Select a resume already attached to this contact
+                            </p>
+                            <template if:true={isExistingFilesOpen}>
+                                <template if:true={isLoadingFiles}>
+                                    <div style="display:flex;align-items:center;gap:10px;padding:12px 0;">
+                                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                                        <span style="font-size:12px;color:#9ca3af;">Fetching files…</span>
+                                    </div>
+                                </template>
+                                <template if:false={isLoadingFiles}>
+                                    <template if:true={hasExistingFiles}>
+                                        <div
+                                            style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;">
+                                            <template for:each={existingFiles} for:item="file">
+                                                <div key={file.Id} onclick={selectExistingFile} data-id={file.Id}
+                                                    data-title={file.Title} style={file.cardStyle}>
+                                                    <div
+                                                        style="width:36px;height:36px;border-radius:8px;background:#f0f7ff; display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                                        <lightning-icon icon-name={file.iconName}
+                                                            size="small"></lightning-icon>
+                                                    </div>
+                                                    <div style="flex:1;min-width:0;">
+                                                        <p style="font-size:13px;font-weight:600;color:#16213a;margin:0 0 2px 0; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
+                                                            title={file.Title}>{file.Title}</p>
+                                                        <p style="font-size:11px;color:#9ca3af;margin:0;">
+                                                            {file.FileType} &bull; {file.ContentSize}</p>
+                                                    </div>
+                                                    <template if:true={file.isSelected}>
+                                                        <div
+                                                            style="width:22px;height:22px;background:#0176d3;border-radius:50%; display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                                            <lightning-icon icon-name="utility:check" size="x-small"
+                                                                style="--sds-c-icon-color-foreground-default:#fff;"></lightning-icon>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasExistingFiles}>
+                                        <div
+                                            style="display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:4px;">
+                                            <lightning-icon icon-name="utility:file" size="medium"
+                                                style="--sds-c-icon-color-foreground-default:#d1d5db;margin-bottom:6px;"></lightning-icon>
+                                            <p style="font-size:13px;font-weight:600;color:#6b7280;margin:0;">No files
+                                                attached</p>
+                                            <p style="font-size:12px;color:#9ca3af;margin:0;">Upload a new resume below
+                                            </p>
+                                        </div>
+                                    </template>
+                                </template>
+                            </template>
+                        </div>
+
+                        <!-- Upload Card -->
+                        <div style="background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:16px 18px;">
+                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                                <lightning-icon icon-name="utility:upload" size="x-small"
+                                    style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                                <span style="font-size:13px;font-weight:700;color:#16213a;">Upload New Resume</span>
+                            </div>
+
+                            <div ondragover={handleDragOver} ondragleave={handleDragLeave} ondrop={handleDrop}
+                                style={dropZoneStyle}>
+                                <div style="display:flex;flex-direction:column;align-items:center;gap:7px;">
+                                    <div
+                                        style="width:52px;height:52px;border-radius:50%;background:#ddeeff; display:flex;align-items:center;justify-content:center;margin-bottom:4px;">
+                                        <lightning-icon icon-name="utility:upload" size="medium"
+                                            style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                                    </div>
+                                    <p style="font-size:14px;font-weight:700;color:#181818;margin:0;">Drag and drop your
+                                        resume here</p>
+                                    <p style="font-size:12px;color:#6b7280;margin:0;">Supported formats: PDF, DOCX, Images</p>
+                                    <label
+                                        style="display:inline-block;margin-top:8px;padding:8px 22px;background:#0176d3; color:#fff;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;position:relative;">
+                                        Browse Files
+                                        <input type="file" accept=".pdf,.doc,.docx,.txt,.rtf,.html,.png,.jpg,.jpeg"
+                                            onchange={handleFileSelect}
+                                            style="position:absolute;width:1px;height:1px;opacity:0;top:0;left:0;" />
+                                    </label>
+
+                                </div>
+                            </div>
+
+                            <!-- Selected file pill -->
+                            <template if:true={selectedFileName}>
+                                <div
+                                    style="display:flex;align-items:center;gap:8px;padding:8px 12px; background:#e8f4ff;border:1px solid #b3d4f5;border-radius:7px;margin-top:10px;">
+                                    <lightning-icon icon-name="utility:file" size="x-small"
+                                        style="--sds-c-icon-color-foreground-default:#0176d3;flex-shrink:0;"></lightning-icon>
+                                    <span style="flex:1;font-size:13px;font-weight:500;color:#0176d3; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"
+                                        title={selectedFileName}>{selectedFileName}</span>
+                                    <button onclick={clearSelectedFile} style="width:20px;height:20px;border:none;border-radius:4px; background:rgba(1,118,211,0.12);cursor:pointer; display:flex;align-items:center;justify-content:center;">
+                                        <lightning-icon icon-name="utility:close" size="x-small"
+                                            style="--sds-c-icon-color-foreground-default:#0176d3;"></lightning-icon>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Error -->
+                            <template if:true={parseError}>
+                                <div
+                                    style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px; background:#fff5f5;border:1px solid #fca5a5;border-radius:8px;margin-top:10px;">
+                                    <lightning-icon icon-name="utility:error" size="x-small"
+                                        style="--sds-c-icon-color-foreground-default:#dc2626;flex-shrink:0;margin-top:2px;"></lightning-icon>
+                                    <p style="flex:1;font-size:13px;color:#dc2626;margin:0;">{parseError}</p>
+                                    <button onclick={dismissError}
+                                        style="width:20px;height:20px;border:none;border-radius:4px; background:rgba(220,38,38,0.1);cursor:pointer; display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                        <lightning-icon icon-name="utility:close" size="x-small"
+                                            style="--sds-c-icon-color-foreground-default:#dc2626;"></lightning-icon>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <!-- Parsed result card -->
+                            <template if:true={showParsedResult}>
+                                <div data-id="parsed-result"
+                                    style="border:1px solid #bbf7d0;border-radius:10px;overflow:hidden;margin-top:10px;">
+                                    <div style="display:flex;align-items:center;justify-content:space-between; padding:10px 14px;background:#f0fdf4;border-bottom:1px solid #bbf7d0;">
+                                        <div
+                                            style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#166534;">
+                                            <lightning-icon icon-name="utility:success" size="x-small"
+                                                style="--sds-c-icon-color-foreground-default:#16a34a;"></lightning-icon>
+                                            Resume Generated Successfully
+                                        </div>
+                                        <button onclick={toggleJson} style="display:flex;align-items:center;gap:4px;padding:4px 10px; border:1px solid #d1fae5;background:#fff;border-radius:5px; font-size:12px;font-weight:600;color:#166534;cursor:pointer;">
+                                            <lightning-icon icon-name={jsonToggleIcon} size="x-small"
+                                                style="--sds-c-icon-color-foreground-default:#166534;"></lightning-icon>
+                                            {jsonToggleLabel}
+                                        </button>
+                                    </div>
+                                    <div style="padding:12px 14px;background:#f8fffe;">
+                                        <div
+                                            style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+                                            <div
+                                                style="background:#fff;border:1px solid #e2e5ea;border-radius:7px;padding:8px 12px;">
+                                                <p
+                                                    style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 2px 0;">
+                                                    Name</p>
+                                                <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                    {parsedFullName}</p>
+                                            </div>
+                                            <div
+                                                style="background:#fff;border:1px solid #e2e5ea;border-radius:7px;padding:8px 12px;">
+                                                <p
+                                                    style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 2px 0;">
+                                                    Email</p>
+                                                <p
+                                                    style="font-size:13px;font-weight:700;color:#16213a;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                                                    {parsedEmail}</p>
+                                            </div>
+                                            <div
+                                                style="background:#fff;border:1px solid #e2e5ea;border-radius:7px;padding:8px 12px;">
+                                                <p
+                                                    style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 2px 0;">
+                                                    Job Title</p>
+                                                <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                    {parsedJobTitle}</p>
+                                            </div>
+                                            <div
+                                                style="background:#fff;border:1px solid #e2e5ea;border-radius:7px;padding:8px 12px;">
+                                                <p
+                                                    style="font-size:10px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 2px 0;">
+                                                    Experience</p>
+                                                <p style="font-size:13px;font-weight:700;color:#16213a;margin:0;">
+                                                    {parsedExperience}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- DUPLICATE WARNING IN MODAL -->
+                                        <template if:true={hasDuplicate}>
+                                            <div style="margin-bottom:12px;background:#fffbeb;border:1px solid #fef08a;border-radius:8px;padding:12px;">
+                                                <div style="display:flex;align-items:flex-start;gap:8px;">
+                                                    <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                                                    <div>
+                                                        <p style="font-size:12px;font-weight:700;color:#92400e;margin:0 0 4px 0;">Duplicate Candidate Found</p>
+                                                        <p style="font-size:12px;color:#92400e;margin:0;">
+                                                            A candidate with this Email/Phone already exists in your system.
+                                                        </p>
+                                                        <a onclick={handleViewDuplicate} style="font-size:12px;font-weight:600;color:#d97706;cursor:pointer;display:inline-block;margin-top:6px;">
+                                                            View Existing Candidate &rarr;
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div style="display:flex;gap:8px;">
+                                                <button onclick={handleSkipDuplicateModal} style="flex:1;padding:11px 0; background:#fff; color:#374151;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-weight:700; cursor:pointer;">
+                                                    Skip &amp; Preview
+                                                </button>
+                                                <button onclick={handleUpdateDuplicateModal} style="flex:1;padding:11px 0; background:linear-gradient(135deg,#eab308 0%,#ca8a04 100%); color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700; cursor:pointer;box-shadow:0 2px 8px rgba(202,138,4,0.30);">
+                                                    Update Existing
+                                                </button>
+                                            </div>
+                                        </template>
+
+                                        <template if:false={hasDuplicate}>
+                                            <button onclick={generateResume}
+                                                style="width:100%;padding:11px 0; background:linear-gradient(135deg,#0176d3 0%,#014486 100%); color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700; cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px; letter-spacing:0.2px;box-shadow:0 2px 8px rgba(1,118,211,0.30);">
+                                                <lightning-icon icon-name="utility:preview" size="x-small"
+                                                    style="--sds-c-icon-color-foreground-default:#ffffff;"></lightning-icon>
+                                                Preview
+                                            </button>
+                                        </template>
+
+                                    </div>
+                                    <template if:true={isJsonVisible}>
+                                        <div
+                                            style="max-height:120px;overflow:auto;padding:10px 12px;background:#0f172a;">
+                                            <pre
+                                                style="font-family:'SF Mono','Consolas',monospace;font-size:11px;color:#a5f3fc;margin:0;white-space:pre;line-height:1.6;">{parsedResultString}</pre>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                    </template>
+                    <!-- ══ END NORMAL UI ══ -->
+
+                </div>
+
+                <!-- Footer -->
+                <template if:true={showFooter}>
+                    <footer class={footerClasses} style="display:flex;align-items:center;justify-content:space-between; padding:14px 20px;background:#f8f9fb; border-top:1px solid #e2e5ea;border-radius:0 0 12px 12px;">
+                        <p style="font-size:12px;color:#9ca3af;margin:0;">
+                            Select an existing file or upload a new one to parse
+                        </p>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <template if:false={isInline}>
+                                <lightning-button label="Cancel" variant="neutral"
+                                    onclick={closeModal}></lightning-button>
+                            </template>
+                            <lightning-button label={parseButtonLabel} variant="brand" icon-name="utility:sparkles"
+                                disabled={isParseDisabled} onclick={parseResume}>
+                            </lightning-button>
+                        </div>
+                    </footer>
+                </template>
+
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,19 @@
+<template>
+    <!-- ══ TOP BAR ══ -->
+    <div class="rg-topbar">
+        <div class="rg-brand">
+            <span class="rg-logo">●</span>
+            <span class="rg-title">Resume Studio</span>
+            <span class="rg-badge rg-badge--blue">{templateName}</span>
+        </div>
+
+        <div class="rg-actions">
+            <template for:each={buttons} for:item="btn">
+                <button key={btn.apiName} class={btn.cssClass} data-event={btn.event} onclick={handleDynamicClick}>
+                    <lightning-icon icon-name={btn.icon} size="xx-small"></lightning-icon>
+                    {btn.label}
+                </button>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,12 @@
+<aura:component implements="lightning:isUrlAddressable,force:appHostable">
+    <aura:attribute name="recordId" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}" />
+
+    <!-- Container with white background and full height -->
+    <div style="background: white; height: 100%; min-height: 800px; padding: 16px; border-radius: 8px;">
+        <aura:if isTrue="{!not(empty(v.recordId))}">
+            <c:contactFilesManager recordId="{!v.recordId}"></c:contactFilesManager>
+        </aura:if>
+    </div>
+</aura:component>

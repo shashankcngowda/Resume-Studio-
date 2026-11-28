@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Resume Studio Configuration" icon-name="custom:custom19">
+        <div class="slds-m-around_medium">
+            <lightning-button label="Setup" variant="brand" onclick={handleSetupMdt} disabled={isLoading}></lightning-button>
+        </div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,163 @@
+<template>
+    <div class="quick-action-container">
+        <template if:true={isLoading}>
+            <lightning-spinner size="medium" alternative-text="Parsing Resume..."></lightning-spinner>
+        </template>
+
+        <!-- HEADER -->
+        <header class="slds-modal__header premium-modal-header">
+            <h2 class="slds-text-heading_medium slds-hyphenate premium-modal-title">
+                <span class="modal-dot"></span>
+                Parse Resume
+            </h2>
+        </header>
+
+        <div class="slds-modal__content" style="position: relative; min-height: 250px; background: transparent;">
+            <!-- STATE 1: UPLOAD -->
+            <template if:false={isReviewing}>
+                <template if:false={fileSelected}>
+                    <lightning-layout multiple-rows vertical-align="stretch" class="upload-state-layout" style="align-items: stretch;">
+                        <!-- Left Column: Existing Files -->
+                        <lightning-layout-item size="12" small-device-size="6" padding="around-small" class="stretch-item">
+                            <div class="existing-files-container slds-p-around_medium">
+                                <h3 class="slds-text-heading_small slds-m-bottom_small" style="font-weight: 600; color: #181818;">Existing Files</h3>
+                                <p class="slds-text-body_small slds-m-bottom_medium" style="color: #666;">Drag a file to the right to parse it.</p>
+                                <div class="files-scroll-area">
+                                    <template if:true={existingFiles}>
+                                        <template for:each={existingFiles} for:item="ef">
+                                            <div key={ef.id} class="existing-file-card" draggable="true" ondragstart={handleInternalDragStart} data-id={ef.id} data-title={ef.title} data-type={ef.fileType}>
+                                                <lightning-icon icon-name={ef.icon} size="small" class="slds-m-right_small"></lightning-icon>
+                                                <div class="file-details slds-truncate">
+                                                    <div class="file-title slds-truncate" title={ef.title}>{ef.title}</div>
+                                                    <div class="file-meta">{ef.fileType} • {ef.formattedSize}</div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={hasExistingFiles}>
+                                        <div class="slds-text-align_center slds-p-around_medium" style="color: #999;">
+                                            No recent PDFs or documents found.
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+
+                        <!-- Right Column: Drop Zone -->
+                        <lightning-layout-item size="12" small-device-size="6" padding="around-small" class="stretch-item">
+                            <div class="upload-state" style="height: 100%;">
+                                <div class="drag-drop-zone slds-text-align_center" 
+                                     style="height: 100%; display: flex; flex-direction: column; justify-content: center;"
+                                     ondrop={handleDrop} 
+                                     ondragover={handleDragOver} 
+                                     ondragleave={handleDragLeave} 
+                                     onclick={triggerFileInput}>
+                                    <lightning-icon icon-name="utility:upload" size="large" class="upload-icon slds-m-bottom_medium"></lightning-icon>
+                                    <h2 class="slds-text-heading_small slds-m-bottom_x-small" style="font-weight: 600; color: #181818;">Click or drag resume here</h2>
+                                    <p class="slds-text-body_small" style="color: #666;">Supported formats: PDF, DOCX, Images</p>
+                                    <input type="file" accept=".pdf, .docx, .doc, .jpg, .jpeg, .png" onchange={handleFileSelected} class="file-input slds-hide" />
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+
+                <!-- STATE 1.5: FILE SELECTED & READY TO PARSE -->
+                <template if:true={fileSelected}>
+                    <div class="confirm-state-container">
+                        <div class="confirm-card">
+                            <div class="file-icon-wrapper">
+                                <lightning-icon icon-name="doctype:pdf" size="large"></lightning-icon>
+                            </div>
+                            <h2 class="confirm-filename slds-truncate" title={fileName}>{fileName}</h2>
+                            <p class="confirm-subtitle">The document is ready for processing. Please confirm to extract data and review proposed updates.</p>
+                            
+                            <div class="confirm-actions">
+                                <button class="btn-cancel" onclick={clearFile}>Cancel</button>
+                                <button class="btn-confirm" onclick={startParsing}>
+                                    <lightning-icon icon-name="utility:check" size="x-small" variant="inverse" class="slds-m-right_xx-small"></lightning-icon>
+                                    Confirm
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+        <!-- STATE 2: REVIEW -->
+        <template if:true={isReviewing}>
+            <div class="review-state slds-p-around_medium">
+                <template if:true={hasMappedFields}>
+                    <div class="slds-notify slds-notify_alert slds-alert_info slds-m-bottom_x-small" style="padding: 8px !important;">
+                        <lightning-icon icon-name="utility:info" size="small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                        <h2>Review the extracted fields below before applying updates to this record.</h2>
+                    </div>
+                    
+                    <div class="fields-list">
+                        <template for:each={mappedFields} for:item="f">
+                            <div key={f.fieldApi} class="field-row">
+                                <div class="field-label">{f.fieldLabel}</div>
+                                <div class="field-values">
+                                    <div class="old-value slds-truncate" title={f.displayOldValue}>
+                                        <span class="value-label">Current:</span> {f.displayOldValue}
+                                    </div>
+                                    <lightning-icon icon-name="utility:forward" size="xx-small" class="arrow-icon"></lightning-icon>
+                                    <div class="new-value slds-truncate" title={f.displayNewValue}>
+                                        <span class="value-label">New:</span> {f.displayNewValue}
+                                    </div>
+                                </div>
+                                <div class="update-reason custom-pill-dropdown-container" style="position: relative;">
+                                    <div class="custom-pill-dropdown" data-api={f.fieldApi} onclick={toggleDropdown} style="cursor: pointer; display: flex; align-items: center;">
+                                        <lightning-badge label={f.currentRule} class={f.badgeClass}></lightning-badge>
+                                        <lightning-icon icon-name="utility:down" size="xx-small" class="slds-m-left_xx-small dropdown-icon"></lightning-icon>
+                                    </div>
+                                    
+                                    <template if:true={f.isDropdownOpen}>
+                                        <div class={f.dropdownClass} style={f.dropdownStyle}>
+                                            <ul class="slds-dropdown__list" role="menu">
+                                                <li class="slds-dropdown__item" role="presentation">
+                                                    <a href="javascript:void(0);" role="menuitem" tabindex="0" data-api={f.fieldApi} data-rule="Always Update" onclick={selectRule}>
+                                                        <span class="slds-truncate" title="Always Update">Always Update</span>
+                                                    </a>
+                                                </li>
+                                                <li class="slds-dropdown__item" role="presentation">
+                                                    <a href="javascript:void(0);" role="menuitem" tabindex="0" data-api={f.fieldApi} data-rule="Update if Empty" onclick={selectRule}>
+                                                        <span class="slds-truncate" title="Update if Empty">Update if Empty</span>
+                                                    </a>
+                                                </li>
+                                                <li class="slds-dropdown__item slds-has-divider_top-space" role="presentation">
+                                                    <a href="javascript:void(0);" role="menuitem" tabindex="0" data-api={f.fieldApi} data-rule="Skip" onclick={selectRule}>
+                                                        <span class="slds-truncate" title="Skip" style="color: #c23934;">Skip</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:true={hasNoMappedFields}>
+                    <div class="slds-p-around_medium slds-text-align_center" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fdfdfd; border: 1px dashed #d8dde6; border-radius: 8px; margin-bottom: 16px;">
+                        <lightning-icon icon-name="utility:success" size="large" style="--slds-c-icon-color-foreground-default: #028048;" class="slds-m-bottom_medium"></lightning-icon>
+                        <h3 class="slds-text-heading_medium slds-m-bottom_x-small" style="color: #181818; font-weight: 600;">No Changes Needed</h3>
+                        <p style="color: #666; font-size: 15px;">The extracted data exactly matches the existing fields on this contact.</p>
+                    </div>
+                </template>
+
+                <div class="slds-m-top_medium slds-text-align_right action-buttons" style="margin-top: auto; padding-top: 16px; border-top: 1px solid #e5e5e5;">
+                    <template if:true={hasMappedFields}>
+                        <lightning-button label="Cancel" onclick={closeAction} class="slds-m-right_small"></lightning-button>
+                        <lightning-button variant="brand" label="Update" onclick={handleUpdateContact}></lightning-button>
+                    </template>
+                    <template if:true={hasNoMappedFields}>
+                        <lightning-button label="Close" onclick={closeAction}></lightning-button>
+                    </template>
+                </div>
+            </div>
+        </template>
+        </div>
+    </div>
+</template>

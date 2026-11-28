@@ -1,0 +1,87 @@
+<template>
+    <div class="cs-stage-content">
+        <!-- Left Column: Form -->
+        <div class="cs-stage-left">
+            <h2 class="cs-stage-title">Confidential Info Form</h2>
+            
+            <template if:true={isLoading}>
+                <div class="cs-spinner-container">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+            
+            <template if:false={isLoading}>
+                <div class="cs-form-container" style="padding-top: 1rem; max-width: 400px;">
+                    <template for:each={fields} for:item="f">
+                        <div key={f.apiName} class="slds-m-bottom_small">
+                            <template if:true={f.isTextArea}>
+                                <lightning-textarea
+                                    label={f.label}
+                                    name={f.apiName}
+                                    value={f.value}
+                                    onchange={handleChange}
+                                    class="cs-input-field">
+                                </lightning-textarea>
+                            </template>
+                            <template if:false={f.isTextArea}>
+                                <lightning-input
+                                    type={f.type}
+                                    label={f.label}
+                                    name={f.apiName}
+                                    value={f.value}
+                                    onchange={handleChange}
+                                    class="cs-input-field">
+                                </lightning-input>
+                            </template>
+                        </div>
+                    </template>
+                    
+                    <div class="slds-m-top_medium">
+                        <lightning-button variant="brand" label="Preview" onclick={handlePreview} disabled={isGenerating}></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Right Column: Preview -->
+        <div class={rightPanelClass}>
+            <div class="cs-stage-right-header">
+                <div class="cs-stage-right-title-container">
+                    <lightning-icon icon-name="doctype:pdf" size="medium" class="slds-m-right_small"></lightning-icon>
+                    <h3 class="cs-stage-right-title">Confidential Info Preview</h3>
+                </div>
+                
+                <lightning-button-icon
+                    icon-name={stageFilesCollapseButtonIcon}
+                    alternative-text={stageFilesCollapseButtonTitle}
+                    title={stageFilesCollapseButtonTitle}
+                    onclick={toggleStageFilesPanel}
+                    class="cs-collapse-toggle"
+                    variant="border-filled"
+                    size="small">
+                </lightning-button-icon>
+            </div>
+            
+            <div class="cs-stage-right-content">
+                <template if:true={isGenerating}>
+                    <div class="cs-spinner-container">
+                        <lightning-spinner alternative-text="Generating PDF" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+                <template if:false={isGenerating}>
+                    <template if:true={previewUrl}>
+                        <div class="cs-pdf-preview-container">
+                            <iframe src={previewUrl} class="cs-pdf-iframe" title="Confidential Info PDF Preview" style="width: 100%; height: 100%; border: none; border-radius: 4px;"></iframe>
+                        </div>
+                    </template>
+                    <template if:false={previewUrl}>
+                        <div class="cs-empty-state">
+                            <lightning-icon icon-name="utility:preview" size="large" class="cs-empty-state-icon slds-m-bottom_small"></lightning-icon>
+                            <p class="cs-empty-state-text">Click "Preview" to generate the confidential info document.</p>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

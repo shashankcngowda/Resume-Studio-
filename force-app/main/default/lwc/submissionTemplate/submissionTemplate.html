@@ -1,0 +1,52 @@
+<template>
+    <lightning-card title={templateName} icon-name="custom:custom83">
+        <div class="slds-p-around_medium">
+            <template lwc:if={hasStages}>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={stages} for:item="stage">
+                        <li class="slds-item slds-p-vertical_small" key={stage.id}>
+                            <div class="slds-media slds-media_center">
+                                <div class="slds-media__figure">
+                                    <span class="slds-icon_container slds-icon-standard-task" title="Stage">
+                                        <lightning-icon icon-name="standard:task" size="small"></lightning-icon>
+                                    </span>
+                                </div>
+                                <div class="slds-media__body">
+                                    <div class="slds-grid slds-grid_align-spread slds-has-flexi-truncate">
+                                        <h3 class="slds-truncate" title={stage.stageKey}>
+                                            <strong>{stage.stageIndex}. {stage.stageKey}</strong>
+                                        </h3>
+                                        <div class="slds-shrink-none">
+                                            <template lwc:if={stage.isRequired}>
+                                                <lightning-badge label="Mandatory"></lightning-badge>
+                                            </template>
+                                            <template lwc:else>
+                                                <lightning-badge label="Optional"></lightning-badge>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="slds-text-body_small slds-text-color_weak slds-m-top_xxx-small">
+                                        <template lwc:if={stage.isActive}>
+                                            <span class="slds-text-color_success">Active</span>
+                                        </template>
+                                        <template lwc:else>
+                                            <span>Inactive</span>
+                                        </template>
+                                        <span class="slds-p-horizontal_x-small">|</span>
+                                        <span>Required Documents: {stage.documentCount}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template lwc:elseif={error}>
+                <div class="slds-text-color_error">Error loading stages.</div>
+            </template>
+            <template lwc:else>
+                <div class="slds-text-color_weak">No stages configured for this submission.</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

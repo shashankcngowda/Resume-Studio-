@@ -1,0 +1,5 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" access="global">
+    
+    <c:jobSubmissionTemplate recordId="{!v.recordId}" />
+    
+</aura:component>

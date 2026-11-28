@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Store_Parsed_JSON__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If checked, parsed resume data will be stored as JSON in Resume_Data__c instead of updating standard objects.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>If checked, parsed resume data will be stored as JSON in Resume_Data__c instead of updating standard objects.</inlineHelpText>
+    <label>Store Parsed JSON</label>
+    <type>Checkbox</type>
+</CustomField>

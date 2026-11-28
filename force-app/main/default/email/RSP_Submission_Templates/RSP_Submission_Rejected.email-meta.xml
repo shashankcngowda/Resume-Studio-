@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>RSP - Submission Rejected</name>
+    <style>none</style>
+    <subject>Submission Decision: Candidate Not Selected - {{{Candidate_Submission__c.Name}}}</subject>
+    <textOnly>Hello {{{Contact.FirstName}}},
+
+After careful consideration, we are unable to move forward with this candidate submission at this time.
+
+Reason for Rejection:
+{{{Candidate_Submission__c.Reviewer_Comments__c}}}
+
+Candidate: {{{Candidate_Submission__c.Candidate__r.Name}}}
+Job: {{{Candidate_Submission__c.Job__r.Name}}}
+Submission #: {{{Candidate_Submission__c.Name}}}
+Final Status: {{{Candidate_Submission__c.Approval_Status__c}}}
+
+We encourage you to review the notes and consider other suitable opportunities. Your account manager is happy to discuss next steps.
+
+This is an automated notification from Resume Studio Pro.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

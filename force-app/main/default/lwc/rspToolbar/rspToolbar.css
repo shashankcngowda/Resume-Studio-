@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════════════
+   rspToolbar.css
+   Styles for elements rendered in rspToolbar.html only:
+   .rg-topbar, .rg-brand, .rg-logo, .rg-title, .rg-badge,
+   .rg-actions, .rg-btn and all button modifiers.
+   ══════════════════════════════════════════════════════════════ */
+
+:host {
+    display: block;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* ── TOP BAR ── */
+.rg-topbar {
+    height: 64px;
+    min-height: 64px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 4px 12px rgba(30,58,138,0.3);
+    z-index: 200;
+    flex-shrink: 0;
+}
+
+/* ── BRAND ── */
+.rg-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ── LOGO DOT — Live Status Pulse Animation ── */
+.rg-logo {
+    font-size: 14px;
+    color: #4ade80;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: rg-logo-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    flex-shrink: 0;
+}
+.rg-logo::before {
+    content: '';
+}
+@keyframes rg-logo-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); background: #4ade80; }
+    50%  { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);  background: #22c55e; }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);    background: #4ade80; }
+}
+
+.rg-title             { font-size:18px; font-weight:500; color:#fff; letter-spacing:-0.3px; }
+.rg-title strong      { font-weight:700; }
+
+.rg-badge {
+    font-size:11px; font-weight:600; padding:4px 12px; border-radius:20px;
+    background:rgba(96,165,250,0.2); color:#bfdbfe;
+    border:1px solid rgba(191,219,254,0.3); letter-spacing:0.3px;
+}
+
+.rg-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+/* ── BUTTONS (base + all variants used in toolbar) ── */
+.rg-btn {
+    height:38px; padding:0 18px; border-radius:8px; font-weight:600; font-size:13px;
+    display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    transition:all 0.2s cubic-bezier(0.4,0,0.2,1); white-space:nowrap;
+    font-family:inherit; line-height:1; border:none; position:relative;
+}
+
+/* Ghost (white outline — default toolbar button) */
+.rg-btn--ghost                   { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.3); }
+.rg-btn--ghost:hover             { background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.5); transform:translateY(-2px); }
+.rg-btn--ghost lightning-icon   { --sds-c-icon-color-foreground:#ffffff; }
+
+/* Primary solid (active Edit state) */
+.rg-btn--primary-solid                   { background:#60a5fa; color:#1e3a8a; border:none; font-weight:700; }
+.rg-btn--primary-solid:hover             { background:#93c5fd; transform:translateY(-2px); box-shadow:0 6px 16px rgba(96,165,250,0.4); }
+.rg-btn--primary-solid lightning-icon   { --sds-c-icon-color-foreground:#1e3a8a; }
+
+/* Submit Candidate */
+.rg-btn--submit                   { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.3); }
+.rg-btn--submit:hover             { background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.5); transform:translateY(-2px); }
+.rg-btn--submit lightning-icon   { --sds-c-icon-color-foreground:#ffffff; }
+
+/* Exit */
+.rg-btn--exit                   { background:rgba(248,113,113,0.15); color:#fecaca; border:1.5px solid rgba(254,202,202,0.3); }
+.rg-btn--exit:hover             { background:rgba(248,113,113,0.25); border-color:rgba(254,202,202,0.5); color:#fff; }
+.rg-btn--exit lightning-icon   { --sds-c-icon-color-foreground:#fecaca; }

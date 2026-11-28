@@ -1,0 +1,4 @@
+.slds-modal__content {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}

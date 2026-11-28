@@ -1,0 +1,4984 @@
+[
+    {
+        "label": "Date of Birth",
+        "values": [
+            {
+                "field": "RSPB__Contact_Field_API_Name__c",
+                "value": "Birthdate"
+            },
+            {
+                "field": "RSPB__Field_Label__c",
+                "value": "Date of Birth"
+            },
+            {
+                "field": "RSPB__Input_Type__c",
+                "value": "date"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 30
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "DOB"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Confidential_Field.Date_of_Birth"
+    },
+    {
+        "label": "Email Address",
+        "values": [
+            {
+                "field": "RSPB__Contact_Field_API_Name__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__Field_Label__c",
+                "value": "Email Address"
+            },
+            {
+                "field": "RSPB__Input_Type__c",
+                "value": "email"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Confidential_Info"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Confidential_Field.Email_Address"
+    },
+    {
+        "label": "Full Home Address",
+        "values": [
+            {
+                "field": "RSPB__Contact_Field_API_Name__c",
+                "value": "MailingStreet"
+            },
+            {
+                "field": "RSPB__Field_Label__c",
+                "value": "Full Home Address"
+            },
+            {
+                "field": "RSPB__Input_Type__c",
+                "value": "textarea"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 30
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Confidential_Info"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Confidential_Field.Full_Home_Address"
+    },
+    {
+        "label": "Phone Number",
+        "values": [
+            {
+                "field": "RSPB__Contact_Field_API_Name__c",
+                "value": "Phone"
+            },
+            {
+                "field": "RSPB__Field_Label__c",
+                "value": "Phone Number"
+            },
+            {
+                "field": "RSPB__Input_Type__c",
+                "value": "tel"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 20
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Confidential_Info"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Confidential_Field.Phone_Number"
+    },
+    {
+        "label": "SSN",
+        "values": [
+            {
+                "field": "RSPB__Contact_Field_API_Name__c",
+                "value": "AVTRRT__SSN__c"
+            },
+            {
+                "field": "RSPB__Field_Label__c",
+                "value": "SSN"
+            },
+            {
+                "field": "RSPB__Input_Type__c",
+                "value": "text"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "SSN_Stage"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Confidential_Field.SSN"
+    },
+    {
+        "label": "ACLS Card",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:favorite"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "ACLS_Card"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "ACLS Card"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 6
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "ACLS_Card__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.ACLS_Card"
+    },
+    {
+        "label": "BLS Card",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "BLS_Card"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "BLS Card"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 2
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "BLS_Card__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.BLS_Card"
+    },
+    {
+        "label": "Confidential Info",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:shield"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionConfidential"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Confidential_Info"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Address_Email_Phone"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": "Require_Confidential_Info__c"
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": "Confidential_Info_Order__c"
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 14
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "Confidential_Info_Doc_Id__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Confidential_Info"
+    },
+    {
+        "label": "COVID Vaccination Card",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "COVID_Vaccination_Card"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "COVID Vaccination Card"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "COVID_Vaccination_Card__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.COVID_Vaccination_Card"
+    },
+    {
+        "label": "Credentials",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:task"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageCredentials"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Credentials"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Credentials"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 5
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "Credentials__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Credentials"
+    },
+    {
+        "label": "Direct Client Cover Page",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Direct_Client_Cover_Page"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Direct Client Cover Page"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 13
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "Direct_Client_Cover_Page__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Direct_Client_Cover_Page"
+    },
+    {
+        "label": "DOB",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:event"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionConfidential"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "DOB_Stage"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Date of Birth"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 102
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.DOB"
+    },
+    {
+        "label": "HHS/OIG or GSA query",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "HHS_OIG_or_GSA_query"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "HHS/OIG or GSA query"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 12
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "HHS_OIG_or_GSA_query__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.HHS_OIG_or_GSA_query"
+    },
+    {
+        "label": "Last 4 SSN",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:lock"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionConfidential"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Last_4_SSN_Stage"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Last 4 SSN"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 101
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Last_4_SSN"
+    },
+    {
+        "label": "PEL Certification",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "PEL_Certification"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "PEL Certification"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 14
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "PEL_Certification__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.PEL_Certification"
+    },
+    {
+        "label": "References",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:people"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageReferences"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "References"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "References"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 4
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "References__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.References"
+    },
+    {
+        "label": "Resume",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:user"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageResume"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Resume"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Resume"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 1
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "Has_Resume__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Resume"
+    },
+    {
+        "label": "Review",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:preview"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionReview"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "Review"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "Review"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 99
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.Review"
+    },
+    {
+        "label": "SSN",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:lock"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionConfidential"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "SSN_Stage"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "SSN"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 100
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.SSN"
+    },
+    {
+        "label": "TSSLD",
+        "values": [
+            {
+                "field": "RSPB__Flow_API_Name__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:note"
+            },
+            {
+                "field": "RSPB__Is_Default_Required__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__LWC_Component_Name__c",
+                "value": "candidateSubmissionStageFileRequirement"
+            },
+            {
+                "field": "RSPB__Stage_Key__c",
+                "value": "TSSLD"
+            },
+            {
+                "field": "RSPB__Stage_Label__c",
+                "value": "TSSLD"
+            },
+            {
+                "field": "RSPB__Stage_Mandatory_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Stage_Order__c",
+                "value": 15
+            },
+            {
+                "field": "RSPB__Submission_Field_API_Name__c",
+                "value": "TSSLD__c"
+            }
+        ],
+        "fullName": "RSPB__Candidate_Stage_Config.TSSLD"
+    },
+    {
+        "label": "Cred_Candidate",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Candidate__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Contact__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Candidate"
+    },
+    {
+        "label": "Cred_Comments",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Comments__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Comments__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Comments"
+    },
+    {
+        "label": "Cred_Contact",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Contact__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Contact__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Contact"
+    },
+    {
+        "label": "Cred_DocId",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Document_Id__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Attachment_ID__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_DocId"
+    },
+    {
+        "label": "Cred_DocURL",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Document_URL__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Attachment_URL__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_DocURL"
+    },
+    {
+        "label": "Cred_Eff_Date",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Issued_Date__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Effective_Date__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Eff_Date"
+    },
+    {
+        "label": "Cred_ExpDate",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Expiration_Date__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Expiration_Date__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_ExpDate"
+    },
+    {
+        "label": "Cred_Expiry",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Expiration_Date__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Expiration_Date__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Expiry"
+    },
+    {
+        "label": "Cred_Exp_Date",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Expiration_Date__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Expiration_Date__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Exp_Date"
+    },
+    {
+        "label": "Cred_IssuedBy",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Issued_By__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Issuing_Agency__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_IssuedBy"
+    },
+    {
+        "label": "Cred_IssuedDate",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Issued_Date__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Effective_Date__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_IssuedDate"
+    },
+    {
+        "label": "Cred_Issuer",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Issued_By__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Issuing_Agency__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Issuer"
+    },
+    {
+        "label": "Cred_Name",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Credential_Name__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Question__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Name"
+    },
+    {
+        "label": "Cred_Status",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Status__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Status__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Status"
+    },
+    {
+        "label": "Cred_Type",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Type__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Type__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_Type"
+    },
+    {
+        "label": "Cred_VerifMethod",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Verification_Method__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "CRDNTLS__Verification_Method__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Cred_VerifMethod"
+    },
+    {
+        "label": "Ref_Candidate",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Candidate__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__Candidate__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Candidate"
+    },
+    {
+        "label": "Ref_CandidatePosition",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Candidate_Position_Title__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Candidate_Position_Title__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_CandidatePosition"
+    },
+    {
+        "label": "Ref_Challenges",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Challenges__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Challenges__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Challenges"
+    },
+    {
+        "label": "Ref_CompetenceRating",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Competence_Rating__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Competence_Rating__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_CompetenceRating"
+    },
+    {
+        "label": "Ref_Email",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Reference_Email__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__Email__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Email"
+    },
+    {
+        "label": "Ref_FirstName",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Reference_First_Name__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__First_Name__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_FirstName"
+    },
+    {
+        "label": "Ref_First_Name",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Reference_First_Name__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__First_Name__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_First_Name"
+    },
+    {
+        "label": "Ref_GeneratedFileId",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Generated_Reference_File_Id__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Generated_Reference_File_Id__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_GeneratedFileId"
+    },
+    {
+        "label": "Ref_LastName",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Reference_Last_Name__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__Last_Name__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_LastName"
+    },
+    {
+        "label": "Ref_Last_Name",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Reference_Last_Name__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__Last_Name__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Last_Name"
+    },
+    {
+        "label": "Ref_LengthSupervision",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Length_Under_Supervision__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Length_Under_Supervision__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_LengthSupervision"
+    },
+    {
+        "label": "Ref_Notes",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Notes__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "AVTRRT__Notes__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Notes"
+    },
+    {
+        "label": "Ref_Position",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Candidate_Position_Title__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Reference_Title__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Position"
+    },
+    {
+        "label": "Ref_Strengths",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Strengths__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Strengths__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_Strengths"
+    },
+    {
+        "label": "Ref_UnderSupCurr",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Under_Supervision_Current__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "I_attest_Provided_information_is_True__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_UnderSupCurr"
+    },
+    {
+        "label": "Ref_WouldRehire",
+        "values": [
+            {
+                "field": "RSPB__Internal_Field_Name__c",
+                "value": "Would_Rehire__c"
+            },
+            {
+                "field": "RSPB__Object_Context__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Target_Field_API_Name__c",
+                "value": "Would_Rehire__c"
+            }
+        ],
+        "fullName": "RSPB__Object_Field_Mapping.Ref_WouldRehire"
+    },
+    {
+        "label": "Generate Template",
+        "values": [
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Action.Generate_Template"
+    },
+    {
+        "label": "Attach",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Attach"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--ghost"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 5
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspattach"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:attach"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Attach"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Attach"
+    },
+    {
+        "label": "Download PDF",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Download_PDF"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--ghost"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 3
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspdownload"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:download"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Download PDF"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Download_PDF"
+    },
+    {
+        "label": "Edit",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Edit"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--ghost"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 2
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rsptoggleedit"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:edit"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Edit"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Edit"
+    },
+    {
+        "label": "Email",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--ghost"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 4
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspemail"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:groups"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Market Candidate"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Email"
+    },
+    {
+        "label": "Exit",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Exit"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--exit"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 7
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspclose"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:close"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Exit"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Exit"
+    },
+    {
+        "label": "Save",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Submit"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "neutral"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 3
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "submit"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:save"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Save"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Save"
+    },
+    {
+        "label": "Submit Candidate",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Submit_Candidate"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--submit"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 6
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspsubmit"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:send"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Submit Candidate"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Submit_Candidate"
+    },
+    {
+        "label": "Submit to Account Manager",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Submit_to_AM"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "brand"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 1
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "submitToAM"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:send"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Submit to Account Manager"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Submit_to_AM"
+    },
+    {
+        "label": "Submit to Client Recruiter",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Submit_to_Client_Recruiter"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "brand"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 2
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "submitToClientRecruiter"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:send"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Submit to Client Recruiter"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Submit_to_Client_Recruiter"
+    },
+    {
+        "label": "Submit to Client",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Submit_to_Client"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "brand"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "submitToClient"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:send"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Submit to Client"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Submit_to_Client"
+    },
+    {
+        "label": "Upload Resume",
+        "values": [
+            {
+                "field": "RSPB__Button_API_Name__c",
+                "value": "Upload_Resume"
+            },
+            {
+                "field": "RSPB__CSS_Class__c",
+                "value": "rg-btn rg-btn--ghost"
+            },
+            {
+                "field": "RSPB__Display_Order__c",
+                "value": 1
+            },
+            {
+                "field": "RSPB__Event_Name__c",
+                "value": "rspuploadresume"
+            },
+            {
+                "field": "RSPB__Icon_Name__c",
+                "value": "utility:upload"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Label__c",
+                "value": "Upload Resume"
+            },
+            {
+                "field": "RSPB__Location__c",
+                "value": null
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Button_Config.Upload_Resume"
+    },
+    {
+        "label": "Default",
+        "values": [
+            {
+                "field": "RSPB__Candidate_Reference_Object_API_Name__c",
+                "value": "AVTRRT__References__c"
+            },
+            {
+                "field": "RSPB__Credential_Object_API_Name__c",
+                "value": "CRDNTLS__Credentials_Answers__c"
+            },
+            {
+                "field": "RSPB__Department_Object_API_Name__c",
+                "value": "Department__c"
+            },
+            {
+                "field": "RSPB__Job_Account_Lookup_API_Name__c",
+                "value": "AVTRRT__Account_Job__c"
+            },
+            {
+                "field": "RSPB__Job_App_Account_Manager_Field__c",
+                "value": "AVTRRT__Account_Manager__c"
+            },
+            {
+                "field": "RSPB__Job_App_Hiring_Manager_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Job_Applicant_Lookup_API_Name__c",
+                "value": "Job_Applicant__c"
+            },
+            {
+                "field": "RSPB__Job_Applicant_Object_API_Name__c",
+                "value": "AVTRRT__Job_Applicant__c"
+            },
+            {
+                "field": "RSPB__Job_Object_API_Name__c",
+                "value": "AVTRRT__Job__c"
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Object_Config.Default"
+    },
+    {
+        "label": "Default",
+        "values": [
+            {
+                "field": "RSPB__Attach_Label__c",
+                "value": "Attach"
+            },
+            {
+                "field": "RSPB__Download_PDF__c",
+                "value": "Download PDF"
+            },
+            {
+                "field": "RSPB__Edit_Content__c",
+                "value": "Edit"
+            },
+            {
+                "field": "RSPB__Email_Label__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__Exit_Label__c",
+                "value": "Exit"
+            },
+            {
+                "field": "RSPB__Test__c",
+                "value": "Test"
+            },
+            {
+                "field": "RSPB__Upload_Resume__c",
+                "value": "Upload Resume"
+            }
+        ],
+        "fullName": "RSPB__Resume_Studio_Setting.Default"
+    },
+    {
+        "label": "All Templates",
+        "values": [
+            {
+                "field": "RSPB__Accent_Color__c",
+                "value": "blue"
+            },
+            {
+                "field": "RSPB__Icon__c",
+                "value": "◈"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Sort_Order__c",
+                "value": 1
+            },
+            {
+                "field": "RSPB__Subtitle__c",
+                "value": "Browse everything"
+            }
+        ],
+        "fullName": "RSPB__Resume_Template_Category.All_Templates"
+    },
+    {
+        "label": "Standard Templates",
+        "values": [
+            {
+                "field": "RSPB__Accent_Color__c",
+                "value": "navy"
+            },
+            {
+                "field": "RSPB__Icon__c",
+                "value": "◆"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Sort_Order__c",
+                "value": 2
+            },
+            {
+                "field": "RSPB__Subtitle__c",
+                "value": "Formal & corporate styles"
+            }
+        ],
+        "fullName": "RSPB__Resume_Template_Category.Standard_Templates"
+    },
+    {
+        "label": "Additional",
+        "values": [
+            {
+                "field": "RSPB__Component_Name__c",
+                "value": "rspTabAdditional"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 40
+            }
+        ],
+        "fullName": "RSPB__RSP_Editor_Tab.Additional"
+    },
+    {
+        "label": "Education",
+        "values": [
+            {
+                "field": "RSPB__Component_Name__c",
+                "value": "rspTabEducation"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 30
+            }
+        ],
+        "fullName": "RSPB__RSP_Editor_Tab.Education"
+    },
+    {
+        "label": "General Info",
+        "values": [
+            {
+                "field": "RSPB__Component_Name__c",
+                "value": "rspTabGeneralInfo"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 10
+            }
+        ],
+        "fullName": "RSPB__RSP_Editor_Tab.General_Info"
+    },
+    {
+        "label": "Job History",
+        "values": [
+            {
+                "field": "RSPB__Component_Name__c",
+                "value": "rspTabJobHistory"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 20
+            }
+        ],
+        "fullName": "RSPB__RSP_Editor_Tab.Job_History"
+    },
+    {
+        "label": "Default",
+        "values": [
+            {
+                "field": "RSPB__Accomplishment_Field__c",
+                "value": "Most_Proud_Accomplishment__c"
+            },
+            {
+                "field": "RSPB__Availability_Status_Field__c",
+                "value": "Availability_Status__c"
+            },
+            {
+                "field": "RSPB__Available_To_Start_Field__c",
+                "value": "Available_to_Start__c"
+            },
+            {
+                "field": "RSPB__Candidate_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Certs_Field__c",
+                "value": "Certifications__c"
+            },
+            {
+                "field": "RSPB__Desired_Pay_Field__c",
+                "value": "AVTRRT__Desired_Pay_Range_From__c"
+            },
+            {
+                "field": "RSPB__Education_Field__c",
+                "value": "AVTRRT__Education_Details__c"
+            },
+            {
+                "field": "RSPB__Education_Lookup__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Education_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Email_Field__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__Employment_Field__c",
+                "value": "AVTRRT__Employment_History_Org_Name__c"
+            },
+            {
+                "field": "RSPB__Employment_Lookup__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Employment_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Employment_Type_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Experience_Years_Field__c",
+                "value": "AVTRRT__Total_Experience_Years__"
+            },
+            {
+                "field": "RSPB__FirstName_Field__c",
+                "value": "FirstName"
+            },
+            {
+                "field": "RSPB__Job_Applicant_Candidate_Field__c",
+                "value": "AVTRRT__Contact_Candidate__c"
+            },
+            {
+                "field": "RSPB__Job_Applicant_Object__c",
+                "value": "AVTRRT__Job_Applicant__c"
+            },
+            {
+                "field": "RSPB__Languages_Field__c",
+                "value": "AVTRRT__Languages__c"
+            },
+            {
+                "field": "RSPB__LastName_Field__c",
+                "value": "LastName"
+            },
+            {
+                "field": "RSPB__License_Number_Field__c",
+                "value": "License_Number__c"
+            },
+            {
+                "field": "RSPB__License_State_Field__c",
+                "value": "License_Issuing_State__c"
+            },
+            {
+                "field": "RSPB__LinkedIn_Field__c",
+                "value": "texcellency__DefHC_LinkedInProfile__c"
+            },
+            {
+                "field": "RSPB__Location_Field__c",
+                "value": "MailingCity"
+            },
+            {
+                "field": "RSPB__Mobile_Field__c",
+                "value": "MobilePhone"
+            },
+            {
+                "field": "RSPB__Phone_Field__c",
+                "value": "Phone"
+            },
+            {
+                "field": "RSPB__Recommendation_Field__c",
+                "value": "Candidate_AI_Summary__c"
+            },
+            {
+                "field": "RSPB__Skills_Field__c",
+                "value": "Skills__c"
+            },
+            {
+                "field": "RSPB__States_Will_Work_Field__c",
+                "value": "States_will_work__c"
+            },
+            {
+                "field": "RSPB__Summary_Field__c",
+                "value": "Description"
+            },
+            {
+                "field": "RSPB__Title_Field__c",
+                "value": "Title"
+            }
+        ],
+        "fullName": "RSPB__RSP_Field_Mapping.Default"
+    },
+    {
+        "label": "Availability Status",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 220
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "ember_availability__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "availabilityStatus"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Availability_Status"
+    },
+    {
+        "label": "Available to Start",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Available_to_Start__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "available_to_start"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Available_to_Start"
+    },
+    {
+        "label": "Board Certifications",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 11
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Certifications__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "board_certifications"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Board_Certifications"
+    },
+    {
+        "label": "Candidate AI Summary",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 210
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Candidate_AI_summary__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "candidateAiSummary"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Candidate_AI_Summary"
+    },
+    {
+        "label": "Current Location",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 7
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "RSPB__Current_Location__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "currentLocation"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Current_Location"
+    },
+    {
+        "label": "Desired Pay",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 200
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Desired_Pay_Range_From__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "desiredPay"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Desired_pay"
+    },
+    {
+        "label": "DHC LinkedIn Profile",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 13
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Online_Profile_Link__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "dhc_linkedin_profile"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.DHC_LinkedIn_Profile"
+    },
+    {
+        "label": "Education History",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 14
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Education_Details__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "education_history"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Education_History"
+    },
+    {
+        "label": "Email",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 50
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "email"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Email"
+    },
+    {
+        "label": "Employment History",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 15
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Employment_History_Org_Name__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "employment_history"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Employment_History"
+    },
+    {
+        "label": "Employment Type",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 210
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Employment_History_Org_Name__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "employmentType"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Employment_Type"
+    },
+    {
+        "label": "Experience Years",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 11
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Experience__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "yearsOfExperience"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Experience_Years"
+    },
+    {
+        "label": "First Name",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 10
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "FirstName"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "firstName"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.First_Name"
+    },
+    {
+        "label": "Languages",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 18
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Languages__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "languages"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Languages"
+    },
+    {
+        "label": "Languages Spoken",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 17
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Languages__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "languages_spoken"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Languages_Spoken"
+    },
+    {
+        "label": "Last Name",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 20
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "LastName"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "lastName"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Last_Name"
+    },
+    {
+        "label": "License Issuing State",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 19
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "License_Issuing_State__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "license_issuing_state"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.License_Issuing_State"
+    },
+    {
+        "label": "License Number",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 20
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "License_Number__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "license_number"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.License_Number"
+    },
+    {
+        "label": "LinkedIn",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 90
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Online_Profile_Link__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "linkedInUrl"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.LinkedIn"
+    },
+    {
+        "label": "Location",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 80
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "RSPB__Current_Location__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "currentLocation"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Location"
+    },
+    {
+        "label": "Mobile",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 70
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "MobilePhone"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "mobile"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Mobile"
+    },
+    {
+        "label": "Most Proud Accomplishment",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 21
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Most_Proud_Accomplishment__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "most_proud_accomplishment"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Most_Proud_Accomplishment"
+    },
+    {
+        "label": "Phone",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 60
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Phone"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "phone"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Phone"
+    },
+    {
+        "label": "Primary Specialty",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 100
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "primary_specialty__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "primarySpecialty"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Primary_Specialty"
+    },
+    {
+        "label": "Professional Discipline",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 22
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Professional_Discipline__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "professional_discipline"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Professional_Discipline"
+    },
+    {
+        "label": "PROFESSIONAL EXPERIENCE",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 23
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Employment_History_Org_Name__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "professional_experience"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.PROFESSIONAL_EXPERIENCE"
+    },
+    {
+        "label": "PROFESSIONAL SUMMARY",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 24
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Candidate_Summary__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "professional_summary"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.PROFESSIONAL_SUMMARY"
+    },
+    {
+        "label": "Proud Accomplishment",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 190
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Most_proud_accomplishment__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "mostProudAccomplishment"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Proud_Accomplishment"
+    },
+    {
+        "label": "Candidate AI Summary",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 26
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Candidate_AI_Summary__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "recommendation"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Recommendation"
+    },
+    {
+        "label": "Candidate_AI_Summary__c",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 25
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Candidate_AI_Summary__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "recommendations"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Recommendations"
+    },
+    {
+        "label": "Resume",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 27
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Resume__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "resume"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Resume"
+    },
+    {
+        "label": "Skills",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 8
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Skills__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "skills"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Skills"
+    },
+    {
+        "label": "Specialization",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 28
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Specialization__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "specialization"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Specialization"
+    },
+    {
+        "label": "States will work",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 29
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "States_will_work__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "states_will_work"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.States_will_work"
+    },
+    {
+        "label": "Summary",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 40
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Candidate_Summary__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "summary"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Summary"
+    },
+    {
+        "label": "Title",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "general"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 30
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "Title"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "title"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Title"
+    },
+    {
+        "label": "Years of Experience",
+        "values": [
+            {
+                "field": "RSPB__Group__c",
+                "value": "additional"
+            },
+            {
+                "field": "RSPB__Order__c",
+                "value": 120
+            },
+            {
+                "field": "RSPB__Salesforce_Field_API_Name__c",
+                "value": "AVTRRT__Experience__c"
+            },
+            {
+                "field": "RSPB__UI_Key__c",
+                "value": "yearsOfExperience"
+            }
+        ],
+        "fullName": "RSPB__RSP_Resume_Field.Years_of_Experience"
+    },
+    {
+        "label": "Additional Notes",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Additional_Notes__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "additionalNotes"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "additionalNotes"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Additional_Notes"
+    },
+    {
+        "label": "Candidate AI Summary",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Candidate_AI_Summary__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "candidateAiSummary"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "recommendation"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Candidate_AI_Summary"
+    },
+    {
+        "label": "Certifications",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Certifications__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "certificationsList"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "certificationsList"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Certifications"
+    },
+    {
+        "label": "Certifications and Licenses",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Certifications_and_Licenses_Summary__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "certificationsAndLicensesSummary"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "certificationsAndLicensesSummary"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Certifications_and_Licenses"
+    },
+    {
+        "label": "Discipline",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Discipline__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "discipline"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "discipline"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Discipline"
+    },
+    {
+        "label": "Education_History",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__SchoolName__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "institution"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduInstitution"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Education_History"
+    },
+    {
+        "label": "Education Summary Text",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Education_Details__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "educationSummaryText"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "education_history"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Education_Summary_Text"
+    },
+    {
+        "label": "Education Address",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Address__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "eduAddress"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduAddress"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Address"
+    },
+    {
+        "label": "Edu_City",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__City__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "eduCity"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduCity"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_City"
+    },
+    {
+        "label": "Education Country",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Country__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "eduCountry"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduCountry"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Country"
+    },
+    {
+        "label": "Edu_Degree",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__DegreeName__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "degree"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduDegree"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Degree"
+    },
+    {
+        "label": "Education Degree Date",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__DegreeDate__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "degreeDate"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduDegreeDate"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_DegreeDate"
+    },
+    {
+        "label": "Edu_End",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__GraduationDate__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "endYear"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduEndYear"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_End"
+    },
+    {
+        "label": "Education End Date 2",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__EndDate__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "eduEndDate"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduEndDate"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_EndDate"
+    },
+    {
+        "label": "Edu_GPA",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__GPA__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "grade"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduGPA"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_GPA"
+    },
+    {
+        "label": "Education Graduated",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Graduated__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "graduated"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduGraduated"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Graduated"
+    },
+    {
+        "label": "Edu_Major",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Major__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "field"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduMajor"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Major"
+    },
+    {
+        "label": "Edu_Start",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__StartDate__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "startYear"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduStartYear"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_Start"
+    },
+    {
+        "label": "Education State",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__StateProvince__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "education"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "eduState"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Educational_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "eduState"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Edu_State"
+    },
+    {
+        "label": "Email",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Email"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.email"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "email"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Email"
+    },
+    {
+        "label": "Employment_History",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__EmployerOrgName__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "company"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empCompany"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Employment_History"
+    },
+    {
+        "label": "Employment Summary Text",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Employment_History_Org_Name__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "employmentSummaryText"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "employment_history"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Employment_Summary_Text"
+    },
+    {
+        "label": "Employment Address",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Address__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "empAddress"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empAddress"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Address"
+    },
+    {
+        "label": "Emp_City",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__City__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "location"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empCity"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_City"
+    },
+    {
+        "label": "Employment Country",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Country__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "empCountry"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empCountry"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Country"
+    },
+    {
+        "label": "Emp_Description",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Detailed_Description__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "responsibilities"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empResponsibilities"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Description"
+    },
+    {
+        "label": "Emp_End",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__End_Date__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "endDate"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empEndDate"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_End"
+    },
+    {
+        "label": "Employment Position Type",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Position_Type__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "positionType"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empPositionType"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Position_Type"
+    },
+    {
+        "label": "Emp_Start",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Start_Date__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "startDate"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empStartDate"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Start"
+    },
+    {
+        "label": "Employment State",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__StateProvince__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "empState"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empState"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_State"
+    },
+    {
+        "label": "Emp_Title",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Position_Title__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": "workExperience"
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "title"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": "AVTRRT__Candidate__c"
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "AVTRRT__Employment_History__c"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "empTitle"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Emp_Title"
+    },
+    {
+        "label": "Experience",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Total_Experience_Years__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "totalExperienceYears"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "yearsOfExperience"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Experience"
+    },
+    {
+        "label": "First_Name",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "FirstName"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.firstName"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "firstName"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.First_Name"
+    },
+    {
+        "label": "Languages",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Languages__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "languages"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "languagesSpoken"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Languages"
+    },
+    {
+        "label": "Last_Name",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "LastName"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.lastName"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "lastName"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Last_Name"
+    },
+    {
+        "label": "LinkedIn",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "FCMS__LinkedInId__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.linkedIn"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "linkedInUrl"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.LinkedIn"
+    },
+    {
+        "label": "Mailing City",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MailingCity"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.city"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "personalInfo.city"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mailing_City"
+    },
+    {
+        "label": "Mailing Country",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MailingCountry"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.country"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "personalInfo.country"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mailing_Country"
+    },
+    {
+        "label": "Mailing State",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MailingState"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.state"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "personalInfo.state"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mailing_State"
+    },
+    {
+        "label": "Mailing Street",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MailingStreet"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.street"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "personalInfo.street"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mailing_Street"
+    },
+    {
+        "label": "Mailing Zip",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MailingPostalCode"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.postalCode"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "personalInfo.postalCode"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mailing_Zip"
+    },
+    {
+        "label": "Mobile",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "MobilePhone"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.phone"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "mobile"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Mobile"
+    },
+    {
+        "label": "Phone",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Phone"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "personalInfo.phone"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "phone"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Phone"
+    },
+    {
+        "label": "Previous Employer",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Previous_Employers__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "previousEmployers"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "previousEmployers"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Previous_Employer"
+    },
+    {
+        "label": "Previous Titles",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Previous_Titles__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "previousTitles"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "previoustitles"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Previous_Titles"
+    },
+    {
+        "label": "Primary Specialty",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Primary_Specialty__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "primarySpecialty"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "primarySpecialty"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Primary_Specialty"
+    },
+    {
+        "label": "Skills",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Skills__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "skills"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "skills"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Skills"
+    },
+    {
+        "label": "State Licenses",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "State_License__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "stateLicenses"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "stateLicenses"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.State_Licenses"
+    },
+    {
+        "label": "Summary",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "AVTRRT__Candidate_Summary__c"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "summary"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "summary"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Summary"
+    },
+    {
+        "label": "Title",
+        "values": [
+            {
+                "field": "RSPB__Always_Update__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Field_API_Name__c",
+                "value": "Title"
+            },
+            {
+                "field": "RSPB__JSON_Array_Key__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__JSON_Node_Path__c",
+                "value": "currentJobTitle"
+            },
+            {
+                "field": "RSPB__Parent_Lookup_Field__c",
+                "value": null
+            },
+            {
+                "field": "RSPB__Target_Object__c",
+                "value": "Contact"
+            },
+            {
+                "field": "RSPB__Target_UI_Key__c",
+                "value": "title"
+            },
+            {
+                "field": "RSPB__Update_if_Empty__c",
+                "value": false
+            }
+        ],
+        "fullName": "RSPB__Resume_Parser_Mapping.Title"
+    },
+    {
+        "label": "With Logo",
+        "values": [
+            {
+                "field": "RSPB__Category_Name__c",
+                "value": "Standard_Templates"
+            },
+            {
+                "field": "RSPB__Color_Hex__c",
+                "value": "#6d28d9"
+            },
+            {
+                "field": "RSPB__Context__c",
+                "value": "ResumeStudio"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Is_Default__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Sort_Order__c",
+                "value": 1
+            },
+            {
+                "field": "RSPB__Template_ID__c",
+                "value": "tmpl1"
+            },
+            {
+                "field": "RSPB__VF_Page_Name__c",
+                "value": "Resumepdfgenerator"
+            }
+        ],
+        "fullName": "RSPB__RSP_Template.With_Logo"
+    },
+    {
+        "label": "With Logo and Photo",
+        "values": [
+            {
+                "field": "RSPB__Category_Name__c",
+                "value": "Standard_Templates"
+            },
+            {
+                "field": "RSPB__Color_Hex__c",
+                "value": "#0176d3"
+            },
+            {
+                "field": "RSPB__Context__c",
+                "value": "ResumeStudio"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Is_Default__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Sort_Order__c",
+                "value": 2
+            },
+            {
+                "field": "RSPB__Template_ID__c",
+                "value": "tmpl2"
+            },
+            {
+                "field": "RSPB__VF_Page_Name__c",
+                "value": "Resumepdfgenerator"
+            }
+        ],
+        "fullName": "RSPB__RSP_Template.With_Logo_And_Photo"
+    },
+    {
+        "label": "Without Logo",
+        "values": [
+            {
+                "field": "RSPB__Category_Name__c",
+                "value": "Standard_Templates"
+            },
+            {
+                "field": "RSPB__Color_Hex__c",
+                "value": "#4a5568"
+            },
+            {
+                "field": "RSPB__Context__c",
+                "value": "ResumeStudio"
+            },
+            {
+                "field": "RSPB__Is_Active__c",
+                "value": true
+            },
+            {
+                "field": "RSPB__Is_Default__c",
+                "value": false
+            },
+            {
+                "field": "RSPB__Sort_Order__c",
+                "value": 3
+            },
+            {
+                "field": "RSPB__Template_ID__c",
+                "value": "tmpl3"
+            },
+            {
+                "field": "RSPB__VF_Page_Name__c",
+                "value": "Resumepdfgenerator"
+            }
+        ],
+        "fullName": "RSPB__RSP_Template.Without_Logo"
+    }
+]

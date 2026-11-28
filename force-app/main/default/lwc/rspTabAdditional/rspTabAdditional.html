@@ -1,0 +1,64 @@
+<template>
+    <div class="rg-form-section animate-fade">
+        <div class="rg-grid">
+            <template for:each={dynamicAdditionalFields} for:item="field">
+                <div class={field.fieldClass} key={field.key}>
+                    <label>{field.label}</label>
+                    <template if:true={field.isText}>
+                        <input type="text" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                    </template>
+                    <template if:true={field.isNumber}>
+                        <input type="number" step="0.01" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                    </template>
+                    <template if:true={field.isDate}>
+                        <input type="date" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                    </template>
+                    <template if:true={field.isEmail}>
+                        <input type="email" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                    </template>
+                    <template if:true={field.isTel}>
+                        <input type="tel" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" pattern="^[\d\s\+\-\(\)]+$" title="Phone number cannot contain letters." />
+                    </template>
+                    <template if:true={field.isUrl}>
+                        <input type="url" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                    </template>
+                    <template if:true={field.isPicklist}>
+                        <lightning-combobox value={field.value} options={field.picklistOptions} data-field={field.key} onchange={handleInputChange} class="rg-input-override"></lightning-combobox>
+                    </template>
+                    <template if:true={field.isTextarea}>
+                        <textarea rows="3" data-field={field.key} oninput={handleInputChange} class="rg-textarea">{field.value}</textarea>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+        <!-- Tab-level Custom Fields -->
+        <template if:true={hasCustomFields}>
+            <div class="rg-custom-fields-section">
+                <h4 class="rg-custom-fields-heading">Custom Fields</h4>
+                <div class="rg-custom-fields-list">
+                    <template for:each={customFields} for:item="field">
+                        <div key={field.id} class="rg-custom-field-card" draggable="true" data-id={field.id}
+                             ondragstart={handleCustomFieldDragStart} ondragover={handleCustomFieldDragOver} ondrop={handleCustomFieldDrop}>
+                            <div class="rg-drag-handle" title="Drag to reorder"><lightning-icon icon-name="utility:drag_and_drop" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-indicator"><lightning-icon icon-name="utility:custom_apps" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-input">
+                                <template if:true={field.isText}><lightning-input label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isNumber}><lightning-input label={field.label} type="number" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isDate}><lightning-input label={field.label} type="date" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isCheckbox}><lightning-input label={field.label} type="checkbox" checked={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isTextarea}><lightning-textarea label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-textarea></template>
+                                <template if:true={field.isPicklist}><lightning-combobox label={field.label} value={field.value} options={field.picklistOptions} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-combobox></template>
+                            </div>
+                            <div class="rg-custom-field-actions">
+                                <button class="rg-icon-btn" onclick={openFieldManagerForEdit} data-id={field.id} title="Edit Field"><lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon></button>
+                                <button class="rg-icon-btn rg-icon-delete" onclick={deleteCustomFieldConfirm} data-id={field.id} title="Delete Field"><lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon></button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

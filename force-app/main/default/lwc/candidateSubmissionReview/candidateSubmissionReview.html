@@ -1,0 +1,193 @@
+<template>
+    <div class="csr-container">
+        <!-- Loading state -->
+        <template if:false={isDataLoaded}>
+            <div class="csr-loading">
+                <lightning-spinner alternative-text="Loading submission..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={isDataLoaded}>
+            <!-- Header -->
+            <div class="csr-header">
+                <div class="csr-header-left">
+                    <div class="csr-avatar">{candidateInitials}</div>
+                    <div class="csr-header-info">
+                        <h2 class="csr-candidate-name">{candidateName}</h2>
+                        <span class="csr-submission-id">
+                            <a href={submissionUrl} target="_blank">{submissionName}</a>
+                        </span>
+                    </div>
+                </div>
+                <div class={statusBadgeClass}>
+                    <lightning-icon icon-name={statusIcon} size="xx-small" class="csr-status-icon"></lightning-icon>
+                    <span>{displayStatus}</span>
+                </div>
+            </div>
+
+            <!-- Context Cards Row -->
+            <div class="csr-context-row">
+                <div class="csr-context-card">
+                    <div class="csr-context-label">
+                        <lightning-icon icon-name="standard:account" size="xx-small"></lightning-icon>
+                        Account
+                    </div>
+                    <div class="csr-context-value">{accountName}</div>
+                </div>
+                <div class="csr-context-card">
+                    <div class="csr-context-label">
+                        <lightning-icon icon-name="standard:opportunity" size="xx-small"></lightning-icon>
+                        Job / Position
+                    </div>
+                    <div class="csr-context-value">{jobName}</div>
+                </div>
+                <div class="csr-context-card">
+                    <div class="csr-context-label">
+                        <lightning-icon icon-name="standard:user" size="xx-small"></lightning-icon>
+                        Account Manager
+                    </div>
+                    <div class="csr-context-value">{accountManagerName}</div>
+                </div>
+                <div class="csr-context-card">
+                    <div class="csr-context-label">
+                        <lightning-icon icon-name="utility:date_input" size="xx-small"></lightning-icon>
+                        Submitted
+                    </div>
+                    <div class="csr-context-value">{submittedDate}</div>
+                </div>
+            </div>
+
+            <!-- Documents Checklist -->
+            <div class="csr-section">
+                <div class="csr-section-header">
+                    <h3 class="csr-section-title">
+                        <lightning-icon icon-name="utility:checkin" size="xx-small"
+                            class="csr-section-icon"></lightning-icon>
+                        Submission Documents
+                    </h3>
+                    <span class="csr-stage-counter">{completedStageCount} / {totalStageCount} included</span>
+                </div>
+                <div class="csr-stages-list">
+                    <template for:each={stages} for:item="stage">
+                        <div key={stage.stageKey} class={stage.rowClass}>
+                            <div class="csr-stage-left">
+                                <div class="csr-stage-check">
+                                    <lightning-icon icon-name={stage.iconName} size="xx-small"
+                                        variant={stage.iconVariant}></lightning-icon>
+                                </div>
+                                <span class="csr-stage-name">{stage.stageLabel}</span>
+                            </div>
+                            <span class={stage.statusClass}>{stage.statusLabel}</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Previous Reviewer Comments (if any) -->
+            <template if:true={reviewerComments}>
+                <div class="csr-section csr-comments-section">
+                    <div class="csr-section-header">
+                        <h3 class="csr-section-title">
+                            <lightning-icon icon-name="utility:comments" size="xx-small"
+                                class="csr-section-icon"></lightning-icon>
+                            Reviewer Comments
+                        </h3>
+                    </div>
+                    <div class="csr-prev-comments">{reviewerComments}</div>
+                </div>
+            </template>
+
+            <!-- Account Manager Actions -->
+            <template if:true={hasReviewActions}>
+                <div class="csr-section csr-actions-section">
+                    <div class="csr-section-header">
+                        <h3 class="csr-section-title">
+                            Review Actions
+                        </h3>
+                    </div>
+
+                    <template if:true={isUpdating}>
+                        <div class="csr-action-spinner">
+                            <lightning-spinner alternative-text="Updating..." size="small"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <div class="csr-actions-bar">
+                        <div class="csr-actions-left">
+                            <template if:true={showOpenWizardButton}>
+                                <button class="csr-btn csr-btn--secondary" onclick={handleOpenWizard}>
+                                    <lightning-icon icon-name="utility:edit_form" size="x-small"
+                                        class="slds-m-right_xx-small"></lightning-icon>
+                                    Open Wizard
+                                </button>
+                            </template>
+                        </div>
+                        <div class="csr-actions-right">
+                            <!-- Draft state: show Submit to AM button -->
+                            <template if:true={isDraft}>
+                                <template if:true={showSubmitToAMButton}>
+                                    <button class="csr-btn csr-btn--approve" onclick={handleSubmitToAM}>
+                                        <lightning-icon icon-name="utility:forward" size="x-small"
+                                            class="slds-m-right_xx-small"></lightning-icon>
+                                        Submit to AM
+                                    </button>
+                                </template>
+                            </template>
+                            <!-- Submitted to AM state: show full review actions -->
+                            <template if:true={isSubmittedToAM}>
+                                <template if:true={showNeedsResubmitButton}>
+                                    <button class="csr-btn csr-btn--resubmit" onclick={handleResubmit}>
+                                        Needs Resubmit
+                                    </button>
+                                </template>
+                                <template if:true={showRejectButton}>
+                                    <button class="csr-btn csr-btn--reject" onclick={handleReject}>
+                                        Reject
+                                    </button>
+                                </template>
+                                <template if:true={showSubmitToClientButton}>
+                                    <button class="csr-btn csr-btn--approve" onclick={handleApprove}>
+                                        Submit to Client
+                                    </button>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Non-submitted state -->
+            <template if:true={showNotQueuedMessage}>
+                <div class="csr-not-queued">
+                    <lightning-icon icon-name="utility:info" size="xx-small"></lightning-icon>
+                    <span>This submission is not currently in your active review queue.</span>
+                </div>
+            </template>
+        </template>
+
+        <!-- ══ EMAIL MODAL ══ -->
+        <template if:true={showEmailModal}>
+            <c-candidate-submission-email-modal record-id={recordId} email-action-label={emailActionLabel}
+                show-reviewer-notes={shouldShowReviewerNotes} to-recipients={toRecipients} cc-recipients={ccRecipients}
+                bcc-recipients={bccRecipients} email-subject={emailSubject} email-body={emailBody} comments={comments}
+                onclose={closeEmailModal} onsend={handleSendEmailFromModal}>
+            </c-candidate-submission-email-modal>
+        </template>
+        <!-- ══ SUBMISSION WIZARD MODAL ══ -->
+        <template if:true={showWizard}>
+            <div class="csr-premium-backdrop" style="z-index: 9000;"></div>
+            <div class="csr-wizard-modal"
+                style="position: fixed; top: 20px; left: 20px; right: 20px; bottom: 20px; z-index: 9001; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); display: flex; flex-direction: column; overflow: scroll;">
+                <button onclick={handleCloseWizard}
+                    style="position: absolute; top: 10px; right: 16px; background: rgba(255,255,255,0.9); border: 1px solid #e5e7eb; border-radius: 8px; font-size: 22px; cursor: pointer; color: #374151; z-index: 9999; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1);"
+                    title="Close Wizard">✕</button>
+                <div style="flex: 1; display: flex; flex-direction: column; ">
+                    <c-candidate-submission record-id={wizardRecordId} submission-id={recordId}
+                        onclose={handleCloseWizard} onsuccess={handleWizardSuccess}
+                        style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+                    </c-candidate-submission>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

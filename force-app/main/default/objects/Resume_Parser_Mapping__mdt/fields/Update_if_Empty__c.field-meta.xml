@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Update_if_Empty__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If true, and the existing Contact&apos;s field is empty, it will be updated with the parsed value during Duplicate resolution.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Update if Empty</label>
+    <type>Checkbox</type>
+</CustomField>

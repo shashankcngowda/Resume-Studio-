@@ -1,0 +1,95 @@
+<template>
+    <!-- ══ SPLIT LAYOUT: Sidebar + Preview Canvas ══ -->
+    <div class="rsp-preview-shell">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class={sidebarClass}>
+
+            <button class="rg-sidebar-toggle" onclick={toggleSidebar} title={sidebarToggleTitle}>
+                <lightning-icon icon-name={sidebarToggleIcon} size="small"></lightning-icon>
+            </button>
+
+            <template if:true={sidebarExpanded}>
+
+                 <div class="rg-sidebar-head">
+                    <template if:true={showGenerateTemplateButton}>
+                        <button class="rg-create-custom-shortcut" title="Create Custom">
+                            <span class="rg-create-custom-shortcut__icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 20 20" fill="none">
+                                <path d="M6 1.5L7.1 4.4L10 5.5L7.1 6.6L6 9.5L4.9 6.6L2 5.5L4.9 4.4L6 1.5Z" fill="#6D5DF6"/>
+                                <path d="M13.5 2.5L14.2 4.3L16 5L14.2 5.7L13.5 7.5L12.8 5.7L11 5L12.8 4.3L13.5 2.5Z" fill="#6D5DF6"/>
+                                <path d="M9 9L10.4 12.6L14 14L10.4 15.4L9 19L7.6 15.4L4 14L7.6 12.6L9 9Z" fill="#6D5DF6"/>
+                                </svg>
+                            </span>
+                            <span class="rg-create-custom-shortcut__text">Generate Template</span>
+                        </button>
+                    </template>
+                 </div>
+
+                <div class="rg-sidebar-body scroll-y">
+
+                    <!-- Category cards -->
+                    <div class={catGridClass}>
+                        <template for:each={categoryCards} for:item="cat">
+                            <button key={cat.value}
+                                    class={cat.cardClass}
+                                    data-value={cat.value}
+                                    onclick={handleCategorySelect}>
+                                <div class="rg-catcard-icon-wrap">
+                                    <span class="rg-catcard-icon">{cat.icon}</span>
+                                </div>
+                                <div class="rg-catcard-body">
+                                    <span class="rg-catcard-name">{cat.label}</span>
+                                    <span class="rg-catcard-count">{cat.count} templates</span>
+                                </div>
+                                <span class="rg-catcard-arrow">›</span>
+                            </button>
+                        </template>
+                    </div>
+
+                    <!-- Templates for selected category -->
+                    <template if:true={hasSelectedCategory}>
+                        <div class="rg-tmpl-section-head animate-fade">
+                            <button class="rg-back-btn" onclick={clearCategory}>
+                                <lightning-icon icon-name="utility:chevronleft" size="xx-small"></lightning-icon>
+                                Back
+                            </button>
+                            <div class="rg-tmpl-section-title">
+                                <span>{selectedCategoryIcon}</span>
+                                <span>{selectedCategoryLabel}</span>
+                            </div>
+                            <span class="rg-tmpl-section-badge">{templateList.length}</span>
+                        </div>
+
+                        <div class="rg-tmpl-grid animate-fade">
+
+
+                            <!-- Template cards -->
+                            <template for:each={templateList} for:item="t">
+                                <div key={t.id} class={t.wrapClass} data-id={t.id} onclick={selectTemplate}>
+                                    <div class="rg-tmpl-thumb">
+                                        <div class="rg-tmpl-inner">
+                                            <iframe src={t.previewUrl} style="width:210mm; height:297mm; border:none; display:block;"></iframe>
+                                        </div>
+                                        <div class="rg-tmpl-overlay"><span>Select</span></div>
+                                    </div>
+                                    <div class="rg-tmpl-label">{t.name}</div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+
+            </template>
+        </aside>
+
+        <!-- ── PREVIEW CANVAS ── -->
+        <main class="rg-workspace">
+            <div class="rg-canvas" style="padding:0; background:#ffffff; display:flex; flex-direction:column; height:100%; overflow:hidden;">
+                <iframe class="rg-preview-iframe" src={pdfUrl} width="100%" height="100%" style="border:none; flex-grow:1; display:block;"></iframe>
+            </div>
+        </main>
+
+    </div>
+</template>

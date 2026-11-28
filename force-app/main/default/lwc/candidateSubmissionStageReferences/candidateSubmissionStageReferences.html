@@ -1,0 +1,246 @@
+<template>
+    <c-candidate-submission-stage-base stage-key="References">
+        <div class="cs-stage-header-row">
+            <div class="cs-stage-label-group">
+                <h2 class="cs-stage-heading">Select References</h2>
+                <template if:true={hasSelectedReferences}>
+                    <span class="cs-selected-badge">{selectedCountLabel}</span>
+                </template>
+            </div>
+            <div class="cs-stage-meta-group">
+                <span class="cs-min-note">
+                    <lightning-icon icon-name="utility:info_alt" size="xx-small"></lightning-icon>
+                    Minimum 2 references required.
+                </span>
+                <lightning-button-icon
+                    icon-name={stageFilesCollapseButtonIcon}
+                    alternative-text={stageFilesCollapseButtonTitle}
+                    title={stageFilesCollapseButtonTitle}
+                    onclick={toggleStageFilesPanel}
+                    class="cs-collapse-toggle"
+                    variant="border-filled"
+                    size="small">
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <div class={twoColClass}>
+            <template if:false={isStageFilesCollapsed}>
+                <div class="cs-files-col">
+                    <template if:true={isLoadingReferences}>
+                        <div class="cs-empty-state">
+                            <lightning-spinner alternative-text="Loading references" size="small"></lightning-spinner>
+                            <p class="cs-empty-title">Loading reference records...</p>
+                        </div>
+                    </template>
+
+                    <template if:false={isLoadingReferences}>
+                        <template if:true={hasReferenceRecords}>
+                            <div class="cs-file-list">
+                                <template for:each={candidateReferenceRecords} for:item="ref">
+                                    <div key={ref.referenceId} class={ref.rowClass}>
+                                        <div
+                                            class="cs-file-header"
+                                            data-id={ref.referenceId}
+                                            onclick={handleReferenceRowClick}
+                                        >
+                                            <div class="cs-file-icon-wrap">
+                                                <span class="cs-pdf-fold"></span>
+                                                <span class="cs-pdf-label">REF</span>
+                                            </div>
+                                            <div class="cs-file-info">
+                                                <div class="cs-file-name-row">
+                                                    <span class="cs-file-name" title={ref.displayName}>{ref.displayName}</span>
+                                                </div>
+                                                <div class="cs-file-meta">
+                                                    <span class="cs-meta-item">
+                                                        <lightning-icon icon-name="utility:user_role" size="xx-small"></lightning-icon>
+                                                        {ref.candidatePositionTitleLabel}
+                                                    </span>
+                                                    <span class="cs-meta-item">
+                                                        <lightning-icon icon-name="utility:rating" size="xx-small"></lightning-icon>
+                                                        {ref.competenceRatingLabel}
+                                                    </span>
+                                                </div>
+                                                <div class="cs-file-meta">
+                                                    <span class="cs-meta-item">
+                                                        <lightning-icon icon-name="utility:clock" size="xx-small"></lightning-icon>
+                                                        {ref.supervisionRange}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="cs-file-actions">
+                                                <div class={ref.circleClass} data-id={ref.referenceId}>
+                                                    <template if:true={ref.isSelected}>
+                                                        <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                                    </template>
+                                                </div>
+                                                <!-- Preview icon: click to show this ref's generated PDF in preview pane -->
+                                                <template if:true={ref.canPreview}>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:preview"
+                                                        alternative-text="Preview this reference"
+                                                        title="Preview this reference"
+                                                        data-id={ref.referenceId}
+                                                        onclick={handleRefPreviewClick}
+                                                        size="x-small"
+                                                        variant="border-filled"
+                                                        style="margin-left: 6px;">
+                                                    </lightning-button-icon>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        <template if:true={ref.hasAttachedFiles}>
+                                            <div class="cs-file-list" style="padding: 10px 10px 10px 45px; border-top: 1px solid #f3f4f6;">
+                                                <div style="font-size: 0.75rem; text-transform: uppercase; color: #9ca3af; margin-bottom: 8px; font-weight: 600;">Attached Files</div>
+                                                <template for:each={ref.attachedFiles} for:item="doc">
+                                                    <div key={doc.contentDocumentId} class={doc.rowClass} data-id={doc.contentDocumentId} data-ref-id={ref.referenceId} data-title={doc.title} onclick={handleAttachmentRowClick} style="margin-bottom: 6px; border: 1px solid #e5e7eb; border-radius: 6px; padding: 6px 10px; cursor: pointer; transition: all 0.2s ease;">
+                                                        <div class="cs-file-header" style="padding: 0;">
+                                                            <div class="cs-file-icon-wrap" style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: #f3f4f6; border-radius: 4px; border: none;">
+                                                                <lightning-icon icon-name="doctype:attachment" size="xx-small"></lightning-icon>
+                                                            </div>
+                                                            <div class="cs-file-info" style="margin-left: 8px;">
+                                                                <span class="cs-file-name" title={doc.displayTitle} style="font-size: 0.8rem; margin: 0;">{doc.displayTitle}</span>
+                                                            </div>
+                                                            <div class="cs-file-actions">
+                                                                <div class={doc.circleClass}>
+                                                                    <template if:true={doc.isSelected}>
+                                                                        <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                                                    </template>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:false={hasReferenceRecords}>
+                            <div class="cs-empty-state">
+                                <lightning-icon icon-name="utility:people" size="large"></lightning-icon>
+                                <p class="cs-empty-title">No reference records found</p>
+                                <p class="cs-empty-body">Create Candidate Reference records on Contact, then return here and select them to generate PDFs.</p>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- New Attachments Block -->
+                    <template if:true={isLoadingDocuments}>
+                        <div class="cs-empty-state" style="margin-top: 20px;">
+                            <lightning-spinner alternative-text="Loading attachments" size="small"></lightning-spinner>
+                            <p class="cs-empty-title">Loading candidate attachments...</p>
+                        </div>
+                    </template>
+                    <template if:false={isLoadingDocuments}>
+                        <div class="cs-file-list" style="margin-top: 15px;">
+                            <div class="cs-stage-header-row" style="cursor:pointer; padding: 10px 0; border-bottom: 1px solid #e5e7eb;" onclick={toggleExistingFiles}>
+                                <div class="cs-stage-label-group" style="display:flex; align-items:center; gap: 8px;">
+                                    <lightning-icon icon-name={existingFilesChevron} size="x-small"></lightning-icon>
+                                    <h3 class="cs-stage-heading" style="font-size: 0.9rem;">Existing Candidate Attachments</h3>
+                                </div>
+                            </div>
+                            <template if:true={isExistingFilesOpen}>
+                                <template if:true={hasDocuments}>
+                                    <div class="cs-file-list" style="margin-top: 10px; padding-left: 10px;">
+                                        <template for:each={currentStageDocuments} for:item="doc">
+                                            <div key={doc.contentDocumentId} class={doc.rowClass} data-id={doc.contentDocumentId} data-title={doc.title} onclick={handleAttachmentRowClick}>
+                                                <div class="cs-file-header">
+                                                    <div class="cs-file-icon-wrap" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #f3f4f6; border-radius: 6px;">
+                                                        <lightning-icon icon-name="doctype:attachment" size="small"></lightning-icon>
+                                                    </div>
+                                                    <div class="cs-file-info">
+                                                        <div class="cs-file-name-row">
+                                                            <span class="cs-file-name" title={doc.displayTitle}>{doc.displayTitle}</span>
+                                                        </div>
+                                                        <div class="cs-file-meta">
+                                                            <span class="cs-meta-item">
+                                                                <lightning-icon icon-name="utility:file" size="xx-small"></lightning-icon>
+                                                                {doc.formattedSize}
+                                                            </span>
+                                                            <span class="cs-meta-item">
+                                                                <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                                                {doc.formattedDate}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="cs-file-actions">
+                                                        <div class={doc.circleClass}>
+                                                            <template if:true={doc.isSelected}>
+                                                                <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:false={hasDocuments}>
+                                    <div class="cs-empty-state" style="padding: 15px;">
+                                        <p class="cs-empty-body">No attachments found on Candidate.</p>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- RIGHT COLUMN: PDF Preview -->
+            <div class={rightColClass}>
+                <template if:true={isPreviewOpen}>
+                    <div class="cs-card-preview-panel">
+                        <div class="cs-preview-header" style="justify-content: flex-end;">
+                            <button class="cs-preview-close" onclick={handleClosePreview} title="Close">
+                                <lightning-icon icon-name="utility:close" size="xx-small"></lightning-icon>
+                            </button>
+                        </div>
+                        <div style="font-size: 0.8rem; font-weight: 500; padding: 10px 14px; border-bottom: 1px solid #f3f4f6;">
+                            <lightning-icon icon-name="doctype:pdf" size="x-small" class="slds-m-right_xx-small"></lightning-icon>
+                            {previewDocTitle}
+                        </div>
+                        <div style="padding: 12px; min-height: 500px; height: 100%; border-radius: 0 0 12px 12px; overflow: hidden; background: #fafafa; display: flex; flex-direction: column; flex: 1; position:relative;">
+                            <template if:true={isPreviewLoading}>
+                                <div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.8); z-index:10;">
+                                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                                    <div style="margin-top:20px; font-weight:500; color:#475569;">Building document...</div>
+                                </div>
+                            </template>
+                            <template if:true={previewError}>
+                                <div style="flex: 1; display: flex; flex-direction:column; align-items: center; justify-content: center; background: #fef2f2; border-radius: 6px; border: 1px solid #fecaca; color: #991b1b; padding:20px; text-align:center;">
+                                    <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+                                    <h3 style="margin-top:15px; font-weight:bold;">Preview Error</h3>
+                                    <p style="margin-top:5px;">{previewError}</p>
+                                </div>
+                            </template>
+                            <template if:true={previewUrl}>
+                                <div style="flex: 1; border-radius: 6px; border: 1px solid #e5e7eb; overflow: hidden; display: flex; align-items: center; justify-content: center; background: white;">
+                                    <iframe src={previewUrl} style="width: 100%; height: 100%; border: none;" title={previewDocTitle}></iframe>
+                                </div>
+                            </template>
+                            <template if:false={previewUrl}>
+                                <template if:false={previewError}>
+                                    <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: white; border-radius: 6px; border: 1px solid #e5e7eb; color: #9ca3af; font-size: 0.85rem;">
+                                        Select references to generate the PDF view.
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={isPreviewOpen}>
+                    <div class="cs-empty-state">
+                        <lightning-icon icon-name="utility:preview" size="large"></lightning-icon>
+                        <p class="cs-empty-title">Preview panel</p>
+                        <p class="cs-empty-body">Select references to generate and preview the submission PDF here.</p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </c-candidate-submission-stage-base>
+</template>

@@ -1,0 +1,6 @@
+﻿@import "c/candidateSubmissionStageReferences"; /* Inherit standard styles */
+
+.cs-input-field {
+    --sds-c-input-color-background: #ffffff;
+    --sds-c-textarea-color-background: #ffffff;
+}

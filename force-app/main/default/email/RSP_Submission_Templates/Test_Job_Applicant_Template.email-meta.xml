@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Test Job Applicant Template</name>
+    <style>none</style>
+    <subject>Action Required: Please Resubmit Your Candidate Package - {{{Candidate_Submission__c.Name}}}</subject>
+    <textOnly>Hello {{{Contact.FirstName}}},
+
+Your candidate submission ({{{Candidate_Submission__c.Name}}}) has been reviewed and requires updates before it can move forward.
+
+Reviewer Notes:
+{{{Candidate_Submission__c.Reviewer_Comments__c}}}
+
+Candidate: {{{Candidate_Submission__c.Candidate__r.Name}}}
+Job: {{{Candidate_Submission__c.Job__r.Name}}}
+Status: {{{Candidate_Submission__c.Approval_Status__c}}}
+
+Please log in to Salesforce to review the notes and resubmit the package.
+
+This is an automated notification from Resume Studio Pro.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

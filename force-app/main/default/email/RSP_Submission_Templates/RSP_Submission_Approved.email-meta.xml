@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>RSP - Submit to Client</name>
+    <style>none</style>
+    <subject>Candidate Approved and Submitted to Client - {{{Candidate_Submission__c.Name}}}</subject>
+    <textOnly>Hello {{{Contact.FirstName}}},
+
+Great news! The candidate package has been reviewed and approved. We have officially submitted the candidate&apos;s profile and all supporting documents to the client.
+
+Candidate: {{{Candidate_Submission__c.Candidate__r.Name}}}
+Job Position: {{{Candidate_Submission__c.Job__r.Name}}}
+Client / Account: {{{Candidate_Submission__c.Account__r.Name}}}
+Submission #: {{{Candidate_Submission__c.Name}}}
+Status: {{{Candidate_Submission__c.Approval_Status__c}}}
+
+The next steps will be coordinated by the hiring team.
+
+This is an automated notification from Resume Studio Pro.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

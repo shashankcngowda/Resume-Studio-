@@ -1,0 +1,33 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "Resume Studio",
+      "versionName": "ver 1.10.0",
+      "versionNumber": "1.10.0.NEXT",
+      "ancestorVersion": "1.9.0",
+      "versionDescription": "Resume Studio with the standard rule-based resume parser (no AI, no external callouts) - Code Analyzer fixes: unused html2pdf removed, component events without bubbles+composed, escaped credential comments"
+    }
+  ],
+  "name": "resume studio",
+  "namespace": "RSPB",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "66.0",
+  "packageAliases": {
+    "Resume Studio": "0Hog50000001gjZCAQ",
+    "Resume Studio@1.0.0-1": "04tg5000000HOAnAAO",
+    "Resume Studio@1.1.0-1": "04tg5000000HOU9AAO",
+    "Resume Studio@1.2.0-1": "04tg5000000HOynAAG",
+    "Resume Studio@1.3.0-1": "04tg5000000Hd8DAAS",
+    "Resume Studio@1.3.0-2": "04tg5000000Hd9pAAC",
+    "Resume Studio@1.3.0-3": "04tg5000000HdD3AAK",
+    "Resume Studio@1.4.0-1": "04tg5000000HdeTAAS",
+    "Resume Studio@1.5.0-1": "04tg5000000HgxJAAS",
+    "Resume Studio@1.6.0-1": "04tg5000000HhIHAA0",
+    "Resume Studio@1.7.0-1": "04tg5000000HjjtAAC",
+    "Resume Studio@1.8.0-1": "04tg5000000Hk1dAAC",
+    "Resume Studio@1.9.0-1": "04tg5000000HkODAA0",
+    "Resume Studio@1.10.0-1": "04tg5000000Hnp7AAC"
+  }
+}

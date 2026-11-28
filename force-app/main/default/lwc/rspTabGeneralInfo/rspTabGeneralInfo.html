@@ -1,0 +1,180 @@
+<template>
+    <div class="rg-form-section animate-fade">
+        <!-- Photo + Fields Row -->
+        <div class="rg-photo-fields-row">
+            <div class="rg-photo-section">
+                <div class="rg-photo-upload" onclick={togglePhotoMenu} title="Click to update photo">
+                    <template if:true={photoUrl}>
+                        <img src={photoUrl} alt="Candidate Photo" class="rg-candidate-photo"/>
+                    </template>
+                    <template if:false={photoUrl}>
+                        <lightning-icon icon-name="utility:user" size="large" class="rg-placeholder-icon"></lightning-icon>
+                        <span class="rg-upload-text">Upload Photo</span>
+                    </template>
+                    <div class="rg-camera-icon-overlay">
+                        <lightning-icon icon-name="utility:photo" size="x-small"></lightning-icon>
+                    </div>
+                    <!-- Loading overlay shown while photo is saving -->
+                    <template if:true={isPhotoUploading}>
+                        <div class="rg-photo-uploading-overlay">
+                            <lightning-spinner alternative-text="Updating photo" size="small" variant="inverse"></lightning-spinner>
+                            <span class="rg-uploading-label">Updating...</span>
+                        </div>
+                    </template>
+                </div>
+                <input type="file" accept="image/*" class="rg-hidden-input" data-file-input onchange={handlePhotoUpload} />
+                <template if:true={uploadError}>
+                    <div class="slds-text-color_error slds-m-top_x-small slds-text-align_center" style="font-size: 0.8rem;">{uploadError}</div>
+                </template>
+
+                <!-- Photo Menu Dropdown -->
+                <template if:true={showPhotoMenu}>
+                    <div class="rg-photo-dropdown animate-fade">
+                        <button class="rg-dropdown-item" onclick={handleReplacePhoto}>
+                            <lightning-icon icon-name="utility:replace" size="x-small"></lightning-icon>
+                            Replace Photo
+                        </button>
+                        <button class="rg-dropdown-item" onclick={handleCropPhoto}>
+                            <lightning-icon icon-name="utility:crop" size="x-small"></lightning-icon>
+                            Crop Photo
+                        </button>
+                        <button class="rg-dropdown-item rg-delete" onclick={handleDeletePhotoConfirm}>
+                            <lightning-icon icon-name="utility:delete" size="x-small"></lightning-icon>
+                            Delete Photo
+                        </button>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Fields beside the photo -->
+            <div class="rg-name-fields">
+                <div class="rg-field"><label>First Name</label><input type="text" value={resumeData.firstName} data-field="firstName" oninput={handleInputChange} class="rg-input" /></div>
+                <div class="rg-field"><label>Last Name <span style="color:red;">*</span></label><input type="text" value={resumeData.lastName} data-field="lastName" oninput={handleInputChange} class="rg-input" required /></div>
+                <template for:each={dynamicGeneralInputs} for:item="field">
+                    <div class="rg-field" key={field.key}>
+                        <label>{field.label}</label>
+                        <template if:true={field.isText}>
+                            <input type="text" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                        </template>
+                        <template if:true={field.isNumber}>
+                            <input type="number" step="0.01" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                        </template>
+                        <template if:true={field.isDate}>
+                            <input type="date" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                        </template>
+                        <template if:true={field.isEmail}>
+                            <input type="email" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                        </template>
+                        <template if:true={field.isTel}>
+                            <input type="tel" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" pattern="^[\d\s\+\-\(\)]+$" title="Phone number cannot contain letters." />
+                        </template>
+                        <template if:true={field.isUrl}>
+                            <input type="url" value={field.value} data-field={field.key} oninput={handleInputChange} class="rg-input" />
+                        </template>
+                        <template if:true={field.isPicklist}>
+                            <lightning-combobox value={field.value} options={field.picklistOptions} data-field={field.key} onchange={handleInputChange} class="rg-input-override"></lightning-combobox>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+
+
+        <!-- Summary & Skills - full width below the photo row -->
+        <div class="rg-below-photo">
+            <template for:each={dynamicGeneralTextareas} for:item="field">
+                <div class="rg-field" key={field.key}>
+                    <label>{field.label}</label>
+                    <textarea rows="4" data-field={field.key} oninput={handleInputChange} class="rg-textarea">{field.value}</textarea>
+                </div>
+            </template>
+        </div>
+
+        <!-- Tab-level Custom Fields -->
+        <template if:true={hasCustomFields}>
+            <div class="rg-custom-fields-section">
+                <h4 class="rg-custom-fields-heading">Custom Fields</h4>
+                <div class="rg-custom-fields-list">
+                    <template for:each={customFields} for:item="field">
+                        <div key={field.id} class="rg-custom-field-card" draggable="true" data-id={field.id}
+                             ondragstart={handleCustomFieldDragStart} ondragover={handleCustomFieldDragOver} ondrop={handleCustomFieldDrop}>
+                            <div class="rg-drag-handle" title="Drag to reorder"><lightning-icon icon-name="utility:drag_and_drop" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-indicator"><lightning-icon icon-name="utility:custom_apps" size="xx-small"></lightning-icon></div>
+                            <div class="rg-custom-field-input">
+                                <template if:true={field.isText}><lightning-input label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isNumber}><lightning-input label={field.label} type="number" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isDate}><lightning-input label={field.label} type="date" value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isCheckbox}><lightning-input label={field.label} type="checkbox" checked={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-input></template>
+                                <template if:true={field.isTextarea}><lightning-textarea label={field.label} value={field.value} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-textarea></template>
+                                <template if:true={field.isPicklist}><lightning-combobox label={field.label} value={field.value} options={field.picklistOptions} data-field-id={field.id} onchange={handleCustomFieldValueChange}></lightning-combobox></template>
+                            </div>
+                            <div class="rg-custom-field-actions">
+                                <button class="rg-icon-btn" onclick={openFieldManagerForEdit} data-id={field.id} title="Edit Field"><lightning-icon icon-name="utility:edit" size="xx-small"></lightning-icon></button>
+                                <button class="rg-icon-btn rg-icon-delete" onclick={deleteCustomFieldConfirm} data-id={field.id} title="Delete Field"><lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon></button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+
+        <!-- MODALS -->
+        <!-- Delete Photo Confirm Modal -->
+        <template if:true={showDeleteConfirm}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={cancelDelete}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Delete Photo</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium slds-text-align_center">
+                        <p class="slds-m-bottom_medium">Are you sure you want to delete this candidate's photo?</p>
+                        <p class="slds-text-color_weak slds-text-body_small">This action cannot be undone.</p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={cancelDelete}>Cancel</button>
+                        <button class="slds-button slds-button_destructive" onclick={confirmDelete}>Delete Photo</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Crop Modal -->
+        <template if:true={showCropModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large">
+                <div class="slds-modal__container" style="max-width: 90vw; width: 800px;">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeCropModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        </button>
+                        <h2 class="slds-text-heading_medium slds-hyphenate">Crop Photo</h2>
+                        <p class="slds-text-color_weak slds-text-body_small slds-m-top_xx-small">
+                            Drag corners to resize crop area. Drag inside box to move crop area. Drag outside box to pan image.
+                        </p>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; background: #f3f4f6; overflow: hidden;">
+                        <canvas data-crop-canvas style="max-width: 100%; max-height: 60vh; border: 1px solid #ccc; box-shadow: 0 4px 6px rgba(0,0,0,0.1); touch-action: none; background: white;"></canvas>
+                        
+                        <!-- Zoom Controls -->
+                        <div class="rg-zoom-controls">
+                            <button class="rg-icon-btn" onclick={handleZoomOut} title="Zoom Out"><lightning-icon icon-name="utility:dash" size="x-small"></lightning-icon></button>
+                            <span class="rg-zoom-level">{cropZoom}%</span>
+                            <button class="rg-icon-btn" onclick={handleZoomIn} title="Zoom In"><lightning-icon icon-name="utility:add" size="x-small"></lightning-icon></button>
+                            <button class="rg-icon-btn slds-m-left_small" onclick={handleResetZoom} title="Reset View"><lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon></button>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeCropModal}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={saveCroppedPhoto}>Apply Crop</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

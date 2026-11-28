@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flow_API_Name__c</fullName>
+    <description>If populated, this stage will dynamically render the specified Screen Flow.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Enter the API name of the Flow to render. Make sure it has an input text variable named &apos;recordId&apos; to receive the Candidate Contact ID.</inlineHelpText>
+    <label>Flow API Name</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

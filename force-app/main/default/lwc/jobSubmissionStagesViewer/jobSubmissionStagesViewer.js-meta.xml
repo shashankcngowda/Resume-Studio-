@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Submission Stages Viewer</masterLabel>
+    <description>Read-only view of the required submission stages for a Job</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+
+</LightningComponentBundle>

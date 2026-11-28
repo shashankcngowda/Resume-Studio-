@@ -1,0 +1,212 @@
+<apex:page controller="ResumePDFController" renderAs="{!$CurrentPage.parameters.renderAs}" showHeader="false" sidebar="false" applyBodyTag="false" applyHtmlTag="false" contentType="{!IF($CurrentPage.parameters.renderAs == 'pdf', 'application/pdf#resume.pdf', '')}">
+<html>
+<head>
+<meta charset="UTF-8"/>
+<style>
+    /* ── Reset ── */
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Inter', Arial, sans-serif;
+        font-size: 10pt;
+        color: #333333;
+        background: #ffffff;
+    }
+    h1, h2, h3, h4, p, ul, li, div { margin: 0; padding: 0; }
+    table { border-collapse: collapse; }
+    td { vertical-align: top; padding: 0; }
+    img { display: block; }
+    
+    @media screen {
+        html, body {
+            background-color: #ffffff; /* White bg for the canvas wrapper */
+            padding: 20px 0 40px 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .page-wrap {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); /* Box shadow to segregate */
+            margin: 0 auto;
+        }
+        .bg-watermark { position: absolute !important; }
+        .beige-banner { position: absolute !important; }
+        .top-logo { position: absolute !important; }
+    }
+    .bg-watermark {
+        position: fixed; top: 300px; left: 100px; width: 600px; z-index: 0; pointer-events: none;
+    }
+    .beige-banner {
+        background: #E8E4D9; height: 150px; width: 100%; position: absolute; top: 0; left: 0; z-index: 1;
+    }
+    .top-logo {
+        position: absolute; top: 20px; right: 30px;
+    }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     CLEAN RESUME TEMPLATES (tmpl1, tmpl2, tmpl3)
+     tmpl1: Configured Logo (No Photo)
+     tmpl2: Configured Logo (Photo)
+     tmpl3: No Logo
+═══════════════════════════════════════════════════ -->
+<apex:outputPanel rendered="{!templateId == 'tmpl1' || templateId == 'tmpl2' || templateId == 'tmpl3'}" layout="none">
+<div class="page-wrap" style="width:210mm; min-height:297mm; background:#ffffff; position:relative;">
+
+  <!-- BEIGE BANNER -->
+  <div class="beige-banner">
+      <!-- Configured logo top right (tmpl1, tmpl2) -->
+      <apex:outputPanel rendered="{!(templateId == 'tmpl1' || templateId == 'tmpl2') && (employmentList.size > 0 || educationList.size > 0 || LEN(TRIM(summary)) > 0)}" layout="none">
+          <div class="top-logo">
+              <apex:outputPanel rendered="{!NOT(ISBLANK(logoUrl))}" layout="none"><img src="{!logoUrl}" style="width:130px; height:auto; display:block;" /></apex:outputPanel>
+          </div>
+      </apex:outputPanel>
+  </div>
+
+  <!-- CONTENT -->
+  <div style="position:relative; z-index:2; padding-top:40px;">
+      <table style="width:100%;" cellpadding="0" cellspacing="0">
+          <tr>
+              <!-- LEFT COLUMN -->
+              <td style="width:33%; padding:0 20px 20px 30px; vertical-align:top;">
+                  <!-- PHOTO OR NO PHOTO -->
+                  <div style="text-align:center; margin-bottom:30px;">
+                      <apex:outputPanel rendered="{!templateId == 'tmpl2' && showPhoto}" layout="none">
+                          <div style="position:relative; width:150px; height:150px; margin:0 auto;">
+                              <!-- Image for both HTML preview (uses border-radius) and PDF (uses mask overlay) -->
+                              <img src="{!photoUrl}" style="position:absolute; top:5px; left:5px; width:140px; height:140px; border-radius:70px; object-fit:cover; background:#ccc; display:block;" />
+                          </div>
+                      </apex:outputPanel>
+                      <apex:outputPanel rendered="{!templateId != 'tmpl3' && (templateId != 'tmpl2' || NOT(showPhoto))}" layout="none">
+                          <div style="position:relative; width:150px; height:150px; margin:0 auto;">
+                              <!-- Inner initials block for both HTML (uses border-radius) and PDF (uses mask overlay) -->
+                              <div style="position:absolute; top:5px; left:5px; width:140px; height:140px; border-radius:70px; background:#E8E4D9; color:#333; text-align:center; line-height:140px; font-size:40px; font-weight:bold; display:block;">{!initials}</div>
+                          </div>
+                      </apex:outputPanel>
+                      <apex:outputPanel rendered="{!templateId == 'tmpl3'}" layout="none">
+                          <div style="height:140px;"></div>
+                      </apex:outputPanel>
+                  </div>
+
+                  <!-- CONTACT -->
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(phone)) || NOT(ISBLANK(email)) || NOT(ISBLANK(currentLocation)) || NOT(ISBLANK(linkedInUrl))}" layout="none">
+                      <div style="margin-bottom:25px;">
+                          <apex:outputPanel rendered="{!NOT(ISBLANK(phone))}" layout="none">
+                              <div style="font-size:10px; color:#555; margin-bottom:8px;">
+                                  <span style="font-size:12px; margin-right:8px; display:inline-block; vertical-align:middle;">📞</span> <span style="display:inline-block; vertical-align:middle;">{!phone}</span>
+                              </div>
+                          </apex:outputPanel>
+                          <apex:outputPanel rendered="{!NOT(ISBLANK(email))}" layout="none">
+                              <div style="font-size:10px; color:#555; margin-bottom:8px;">
+                                  <span style="font-size:12px; margin-right:8px; display:inline-block; vertical-align:middle;">✉</span> <span style="display:inline-block; vertical-align:middle;">{!email}</span>
+                              </div>
+                          </apex:outputPanel>
+                          <apex:outputPanel rendered="{!NOT(ISBLANK(linkedInUrl))}" layout="none">
+                              <div style="font-size:10px; color:#555; margin-bottom:8px;">
+                                  <span style="font-size:12px; margin-right:8px; display:inline-block; vertical-align:middle;">🌐</span> <span style="display:inline-block; vertical-align:middle;">{!linkedInUrl}</span>
+                              </div>
+                          </apex:outputPanel>
+                          <apex:outputPanel rendered="{!NOT(ISBLANK(currentLocation))}" layout="none">
+                              <div style="font-size:10px; color:#555; margin-bottom:8px;">
+                                  <span style="font-size:12px; margin-right:8px; display:inline-block; vertical-align:middle;">🏠</span> <span style="display:inline-block; vertical-align:middle;">{!currentLocation}</span>
+                              </div>
+                          </apex:outputPanel>
+                      </div>
+                  </apex:outputPanel>
+
+                  <!-- EDUCATION -->
+                  <apex:outputPanel rendered="{!educationList.size > 0}" layout="none">
+                      <div style="margin-bottom:25px;">
+                          <div style="font-size:13px; font-weight:800; color:#333; text-transform:uppercase; margin-bottom:10px; background:#E8E4D9; padding:6px 10px; display:inline-block; width:100%;">EDUCATION</div>
+                          <apex:repeat value="{!educationList}" var="edu">
+                              <div style="margin-bottom:12px;">
+                                  <div style="font-size:11px; font-weight:800; color:#333; margin-bottom:2px;">{!edu.degree}</div>
+                                  <div style="font-size:10px; font-weight:600; color:#444; margin-bottom:2px;">{!edu.school}{!IF(LEN(TRIM(edu.city)) > 0 || LEN(TRIM(edu.state)) > 0, " - " & edu.city & IF(LEN(TRIM(edu.city)) > 0 && LEN(TRIM(edu.state)) > 0, ", ", "") & edu.state, "")}</div>
+                                  <div style="font-size:9.5px; color:#666;">{!edu.dateRange}</div>
+                              </div>
+                          </apex:repeat>
+                      </div>
+                  </apex:outputPanel>
+
+                  <!-- EXPERTISE (Skills) -->
+                  <apex:outputPanel rendered="{!skillsList.size > 0}" layout="none">
+                      <div style="margin-bottom:25px;">
+                          <div style="font-size:13px; font-weight:800; color:#333; text-transform:uppercase; margin-bottom:10px; background:#E8E4D9; padding:6px 10px; display:inline-block; width:100%;">EXPERTISE</div>
+                          <apex:repeat value="{!skillsList}" var="s">
+                              <div style="font-size:10px; color:#444; margin-bottom:6px;">{!s}</div>
+                          </apex:repeat>
+                      </div>
+                  </apex:outputPanel>
+
+                  <!-- LANGUAGE -->
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(languagesSpoken))}" layout="none">
+                      <div style="margin-bottom:25px;">
+                          <div style="font-size:13px; font-weight:800; color:#333; text-transform:uppercase; margin-bottom:10px; background:#E8E4D9; padding:6px 10px; display:inline-block; width:100%;">LANGUAGE</div>
+                          <div style="font-size:10px; color:#444; margin-bottom:6px;">{!languagesSpoken}</div>
+                      </div>
+                  </apex:outputPanel>
+              </td>
+
+              <!-- RIGHT COLUMN -->
+              <td style="width:67%; padding:20px 40px 20px 10px; vertical-align:top;">
+                  <!-- HEADER INFO (Name, Title) inside the beige banner area -->
+                  <div style="height:110px; padding-top:20px;">
+                      <div style="font-size:32px; font-weight:900; color:#333; text-transform:uppercase; letter-spacing:1px; margin-bottom:25px; line-height:0;">{!fullName}</div>
+                      <div style="font-size:14px; font-weight:600; color:#555; text-transform:uppercase; letter-spacing:1.5px;">{!title}</div>
+                  </div>
+
+                  <!-- PROFILE -->
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(summary))}" layout="none">
+                      <div style="margin-top:20px; margin-bottom:30px;">
+                          <div style="font-size:16px; font-weight:800; color:#333; margin-bottom:10px; border-bottom:2px solid #E8E4D9; padding-bottom:5px;">PROFILE</div>
+                          <div style="font-size:10px; color:#555; line-height:1.7; text-align:justify;">{!summary}</div>
+                      </div>
+                  </apex:outputPanel>
+
+                  <!-- WORK EXPERIENCE -->
+                  <apex:outputPanel rendered="{!employmentList.size > 0}" layout="none">
+                      <div style="margin-bottom:30px;">
+                          <div style="font-size:16px; font-weight:800; color:#333; margin-bottom:15px; border-bottom:2px solid #E8E4D9; padding-bottom:5px;">WORK EXPERIENCE</div>
+                          
+                          <apex:repeat value="{!employmentList}" var="exp">
+                              <table style="width:100%; margin-bottom:18px;" cellpadding="0" cellspacing="0">
+                                  <tr>
+                                      <td style="width:85px; vertical-align:top; text-align:left;">
+                                          <div style="font-size:10px; font-weight:800; color:#333; margin-top:2px;">{!exp.dateRange}</div>
+                                      </td>
+                                      <td style="width:10px; vertical-align:top;">
+                                          <div style="border-left:1px solid #ccc; height:100%; margin:0 auto; width:1px;"></div>
+                                      </td>
+                                      <td style="vertical-align:top; padding-left:15px;">
+                                          <div style="font-size:12px; font-weight:800; color:#333; margin-bottom:2px;">{!exp.company}{!IF(LEN(TRIM(exp.city)) > 0 || LEN(TRIM(exp.state)) > 0, " - " & exp.city & IF(LEN(TRIM(exp.city)) > 0 && LEN(TRIM(exp.state)) > 0, ", ", "") & exp.state, "")}</div>
+                                          <div style="font-size:10px; color:#555; font-style:italic; margin-bottom:6px;">{!exp.jobTitle}</div>
+                                          <apex:repeat value="{!exp.bullets}" var="b">
+                                              <div style="font-size:10px; color:#555; line-height:1.6; margin-bottom:4px;">&#8226; {!b}</div>
+                                          </apex:repeat>
+                                      </td>
+                                  </tr>
+                              </table>
+                          </apex:repeat>
+                      </div>
+                  </apex:outputPanel>
+
+                  <!-- REFERENCES -->
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(recommendation))}" layout="none">
+                      <div style="margin-bottom:30px;">
+                          <div style="font-size:16px; font-weight:800; color:#333; margin-bottom:10px; border-bottom:2px solid #E8E4D9; padding-bottom:5px;">REFERENCES</div>
+                          <div style="font-size:10px; color:#555; line-height:1.7;">{!recommendation}</div>
+                      </div>
+                  </apex:outputPanel>
+                  
+              </td>
+          </tr>
+      </table>
+  </div>
+</div>
+</apex:outputPanel>
+
+</body>
+</html>
+</apex:page>

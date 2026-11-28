@@ -1,0 +1,7 @@
+.slds-listbox__icon-selected {
+    margin-right: 8px;
+}
+.slds-dropdown {
+    max-height: 250px;
+    overflow-y: auto;
+}

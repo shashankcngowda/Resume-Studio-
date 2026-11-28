@@ -1,0 +1,75 @@
+<apex:page standardController="Contact" extensions="RspNamespaceController" showHeader="false" sidebar="false" standardStylesheets="false" title="Resume Studio Pro">
+    <!--
+        RspLayoutFullPage.page
+        ════════════════════════════════════════════════════════════════
+        New Visualforce entry point for Resume Studio Pro.
+        Uses the refactored rspLayout LWC instead of the legacy
+        resumegenerator LWC.
+
+        How it works:
+          1. $Lightning.use("c:RspLayoutApp") loads the Lightning Out
+             container (must declare dependency on c:rspLayout).
+          2. $Lightning.createComponent("c:rspLayout", ...) mounts
+             the new orchestrator shell with the Contact record ID.
+          3. cmp.openModal() is called immediately to open the studio.
+
+        IMPORTANT: The original ResumeGeneratorFullPage.page and
+        ResumeGeneratorApp.app are left COMPLETELY UNCHANGED so any
+        existing Quick Actions, Workflow rules, or links that point to
+        them continue to work without modification.
+        ════════════════════════════════════════════════════════════════
+    -->
+    <apex:includeLightning />
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #f1f5f9; }
+        #rsp-container { height: 100vh; width: 100vw; }
+    </style>
+    <div id="rsp-container"></div>
+    <script>
+        // Merge fields are JS-encoded, and only well-formed record Ids are ever used (XSS protection)
+        function rspSafeId(v) { return (typeof v === 'string' && /^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$/.test(v)) ? v : null; }
+        var recordId = rspSafeId("{!JSENCODE($CurrentPage.parameters.id)}") || rspSafeId("{!JSENCODE(Contact.Id)}");
+        var jobApplicantId = rspSafeId("{!JSENCODE($CurrentPage.parameters.jobApplicantId)}");
+
+        document.getElementById('rsp-container').addEventListener('closemodal', function(e) {
+            var targetId = rspSafeId(e.detail && e.detail.recordId) || recordId;
+            if (!targetId) return;
+            if (typeof sforce !== 'undefined' && sforce && sforce.one) {
+                sforce.one.navigateToSObject(targetId);
+            } else {
+                (window.top || window).location.href = '/' + targetId;
+            }
+        });
+
+        // Listen for postMessage from LWC (Locker Service blocks sforce.one inside LWC)
+        window.addEventListener('message', function(e) {
+            var navId = e.data && e.data.type === 'RSP_NAVIGATE_TO_RECORD' ? rspSafeId(e.data.recordId) : null;
+            if (navId) {
+                if (typeof sforce !== 'undefined' && sforce && sforce.one) {
+                    sforce.one.navigateToSObject(navId);
+                } else {
+                    (window.top || window).location.href = '/' + navId;
+                }
+            }
+        });
+
+        var namespace = "{!JSENCODE(namespace)}";
+        $Lightning.use(namespace + ":RspLayoutApp", function() {
+            $Lightning.createComponent(
+                namespace + ":rspLayout",
+                {
+                    recordId: recordId,
+                    jobApplicantId: jobApplicantId,
+                    logoUrl : ""
+                },
+                "rsp-container",
+                function(cmp) {
+                    console.log("[RspLayoutFullPage] rspLayout mounted. recordId:", recordId);
+                    if (cmp && cmp.openModal) {
+                        cmp.openModal();
+                    }
+                }
+            );
+        });
+    </script>
+</apex:page>

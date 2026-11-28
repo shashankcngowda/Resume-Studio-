@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Maps standard Resume Studio fields to specific API names on the Candidate and Job Applicant objects.</description>
+    <label>RSP Field Mapping</label>
+    <pluralLabel>RSP Field Mappings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

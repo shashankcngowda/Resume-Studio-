@@ -1,0 +1,222 @@
+<apex:page controller="ResumePDFGeneratorController"
+           renderAs="pdf"
+           applyBodyTag="false"
+           applyHtmlTag="false"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false">
+<html>
+<head>
+<style type="text/css">
+@page {
+    margin: 0;
+    size: A4 portrait;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background-color: #fff;
+    -webkit-print-color-adjust: exact;
+}
+</style>
+</head>
+<body>
+
+  <div style="font-family: Arial, sans-serif; background: #fff; width: 100%; color: #333; position: relative; z-index: 10;">
+     <!-- Header -->
+     <div style="border-bottom: 1px solid #e8e8e8; padding: 22px 28px 25px 28px; min-height: 110px;">
+        <table cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+           <tr>
+              <td style="width: 120px; vertical-align: bottom;">
+                 <div style="width: 90px; height: 90px; border-radius: 45px; background: #8a9baa; color: #fff; text-align: center; line-height: 90px; font-size: 24px; font-weight: bold; border: 3px solid #f0f4f8; overflow: hidden; margin-top: 10px;">
+                    <apex:outputPanel rendered="{!AND(showPhoto, photoId != null)}" layout="none">
+                      <img src="{!'/sfc/servlet.shepherd/version/download/' + photoId}" style="width:90px;height:90px;object-fit:cover;display:block;" width="90" height="90"/>
+                    </apex:outputPanel>
+                    <apex:outputPanel rendered="{!NOT(AND(showPhoto, photoId != null))}" layout="none">
+                      <apex:outputText value="{!initials}"/>
+                    </apex:outputPanel>
+                 </div>
+              </td>
+              <td style="vertical-align: bottom; padding-bottom: 6px;">
+                 <div style="font-size: 24px; font-weight: 900; color: #1e2d3d; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px;">
+                    <apex:outputText value="{!fullName}"/>
+                 </div>
+                 <apex:outputPanel rendered="{!NOT(ISBLANK(title))}">
+                    <div style="font-size: 11px; color: #556677; letter-spacing: 2px; text-transform: uppercase;">
+                       <apex:outputText value="{!title}"/>
+                    </div>
+                 </apex:outputPanel>
+              </td>
+           </tr>
+        </table>
+     </div>
+
+     <!-- Body Split -->
+     <table cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+       <tr>
+         <!-- LEFT SIDEBAR -->
+         <td style="width: 32%; background: #fff; border-right: 1px solid #e8e8e8; padding: 28px 16px; vertical-align: top;">
+            
+            <div style="margin-bottom: 18px;">
+               <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">CONTACT</div>
+               <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+               <apex:outputPanel rendered="{!NOT(ISBLANK(phone))}" layout="block">
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">&#9990; <apex:outputText value="{!phone}"/></div>
+               </apex:outputPanel>
+               <apex:outputPanel rendered="{!NOT(ISBLANK(email))}" layout="block">
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">&#9993; <apex:outputText value="{!email}"/></div>
+               </apex:outputPanel>
+               <apex:outputPanel rendered="{!NOT(ISBLANK(currentLocation))}" layout="block">
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">&#9679; <apex:outputText value="{!currentLocation}"/></div>
+               </apex:outputPanel>
+            </div>
+
+            <apex:outputPanel rendered="{!skillsList.size > 0}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">SKILLS</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <apex:repeat value="{!skillsList}" var="s">
+                     <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">&#8226; <apex:outputText value="{!s}"/></div>
+                  </apex:repeat>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!langsList.size > 0}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">LANGUAGES</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <apex:repeat value="{!langsList}" var="l">
+                     <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">&#8226; <apex:outputText value="{!l}"/></div>
+                  </apex:repeat>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(recommendation))}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">REFERENCE</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;"><apex:outputText value="{!recommendation}"/></div>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!certsList.size > 0}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">CERTIFICATIONS</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <apex:repeat value="{!certsList}" var="c">
+                     <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;"><apex:outputText value="{!c}"/></div>
+                  </apex:repeat>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(professionalDiscipline))}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">PRIMARY SPECIALTY</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;"><apex:outputText value="{!professionalDiscipline}"/></div>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(availabilityStatus))}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">AVAILABILITY</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;"><apex:outputText value="{!availabilityStatus}"/></div>
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(availableToStart))}" layout="block">
+                     <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">From: <apex:outputText value="{!availableToStart}"/></div>
+                  </apex:outputPanel>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(employmentType))}" layout="block">
+               <div style="margin-bottom: 18px;">
+                  <div style="font-size: 12px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px;">EMPLOYMENT TYPE</div>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;"><apex:outputText value="{!employmentType}"/></div>
+                  <apex:outputPanel rendered="{!NOT(ISBLANK(desiredPay))}" layout="block">
+                     <div style="font-size: 10.5px; color: #444; margin-bottom: 4px;">Pay: <apex:outputText value="{!desiredPay}"/></div>
+                  </apex:outputPanel>
+               </div>
+            </apex:outputPanel>
+
+         </td>
+
+         <!-- RIGHT MAIN -->
+         <td style="padding: 28px 24px; vertical-align: top;">
+            
+            <apex:outputPanel rendered="{!NOT(ISBLANK(summary))}" layout="block">
+               <div style="margin-bottom: 20px;">
+                  <table cellpadding="0" cellspacing="0" style="width:100%; margin-bottom: 4px;">
+                     <tr>
+                        <td style="width: 25px;">
+                           <div style="background: #1e2d3d; color: #fff; border-radius: 9px; width: 18px; height: 18px; text-align: center; line-height: 18px; font-size: 9px;">&#9432;</div>
+                        </td>
+                        <td>
+                           <div style="font-size: 13px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase;">PROFILE</div>
+                        </td>
+                     </tr>
+                  </table>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 11px; color: #444; line-height: 1.6; text-align: left;"><apex:outputText value="{!summary}"/></div>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(employmentHistory))}" layout="block">
+               <div style="margin-bottom: 20px;">
+                  <table cellpadding="0" cellspacing="0" style="width:100%; margin-bottom: 4px;">
+                     <tr>
+                        <td style="width: 25px;">
+                           <div style="background: #1e2d3d; color: #fff; border-radius: 9px; width: 18px; height: 18px; text-align: center; line-height: 18px; font-size: 9px;">&#128188;</div>
+                        </td>
+                        <td>
+                           <div style="font-size: 13px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase;">WORK EXPERIENCE</div>
+                        </td>
+                     </tr>
+                  </table>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 11px; color: #444; line-height: 1.6; text-align: left; white-space: pre-wrap;"><apex:outputText value="{!employmentHistory}"/></div>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(educationHistory))}" layout="block">
+               <div style="margin-bottom: 20px;">
+                  <table cellpadding="0" cellspacing="0" style="width:100%; margin-bottom: 4px;">
+                     <tr>
+                        <td style="width: 25px;">
+                           <div style="background: #1e2d3d; color: #fff; border-radius: 9px; width: 18px; height: 18px; text-align: center; line-height: 18px; font-size: 9px;">&#127891;</div>
+                        </td>
+                        <td>
+                           <div style="font-size: 13px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase;">EDUCATION</div>
+                        </td>
+                     </tr>
+                  </table>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 11px; color: #444; line-height: 1.6; text-align: left; white-space: pre-wrap;"><apex:outputText value="{!educationHistory}"/></div>
+               </div>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!NOT(ISBLANK(mostProudAccomplishment))}" layout="block">
+               <div style="margin-bottom: 20px;">
+                  <table cellpadding="0" cellspacing="0" style="width:100%; margin-bottom: 4px;">
+                     <tr>
+                        <td style="width: 25px;">
+                           <div style="background: #1e2d3d; color: #fff; border-radius: 9px; width: 18px; height: 18px; text-align: center; line-height: 18px; font-size: 9px;">&#11088;</div>
+                        </td>
+                        <td>
+                           <div style="font-size: 13px; font-weight: bold; color: #1e2d3d; letter-spacing: 1.2px; text-transform: uppercase;">ACHIEVEMENTS</div>
+                        </td>
+                     </tr>
+                  </table>
+                  <div style="width: 100%; height: 1px; background: #c0c8d0; margin-bottom: 8px;"></div>
+                  <div style="font-size: 11px; color: #444; line-height: 1.6; text-align: left;"><apex:outputText value="{!mostProudAccomplishment}"/></div>
+               </div>
+            </apex:outputPanel>
+
+         </td>
+       </tr>
+     </table>
+  </div>
+</body>
+</html>
+</apex:page>

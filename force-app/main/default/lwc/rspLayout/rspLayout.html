@@ -1,0 +1,121 @@
+<template>
+    <!-- ══ FULL SCREEN SHELL ══ -->
+    <div class="rg-shell" onrspgetpaperelement={handleGetPaperElement}>
+        <!-- ── INLINE TOAST ── -->
+        <template if:true={customToast}>
+            <div class="slds-notify_container slds-is-absolute" style="z-index: 10000; top: 1rem;">
+                <div class={customToast.themeClass} role="status">
+                    <span class="slds-assistive-text">{customToast.variant}</span>
+                    <span class="slds-icon_container slds-m-right_small slds-no-flex slds-align-top">
+                        <lightning-icon icon-name={customToast.iconName} size="small"
+                            variant="inverse"></lightning-icon>
+                    </span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">{customToast.title}</h2>
+                        <p>{customToast.message}</p>
+                    </div>
+                    <div class="slds-notify__close">
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close"
+                            onclick={closeCustomToast}>
+                            <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <!-- ── TOP BAR (delegated to rspToolbar) ── -->
+        <c-rsp-toolbar template-name={activeTemplateName} button-configs={buttons} is-editing={isEditing}
+            onrspuploadresume={handleUploadResume} onrsptoggleedit={handleToggleEdit} onrspdownload={handleDownloadPDF}
+            onrspemail={handleOpenEmail} onrspattach={handleAttach} onrspsubmit={handleSubmitCandidate}
+            onrspclose={handleClose}>
+        </c-rsp-toolbar>
+
+        <!-- ── LOADING OVERLAY ── -->
+        <template if:true={isLoading}>
+            <div class="rg-loader">
+                <lightning-spinner alternative-text={loadingMessage} size="medium" variant="brand"></lightning-spinner>
+                <span class="rg-loader-msg">{loadingMessage}</span>
+            </div>
+        </template>
+
+        <!-- ── ERROR BANNER ── -->
+        <template if:true={errorMessage}>
+            <div class="rg-error-banner">{errorMessage}</div>
+        </template>
+
+        <!-- ── MAIN CONTENT (show when not loading) ── -->
+        <template if:false={isLoading}>
+
+            <!-- EDITOR MODE -->
+            <template if:true={isEditing}>
+                <div class="rg-split">
+                    <div class="rg-workspace">
+                        <div class="rg-canvas scroll-y">
+                            <c-rsp-editor resume-data={resumeData} employment-entries={employmentEntries}
+                                education-entries={educationEntries} photo-url={photoUrl} record-id={resolvedContactId}
+                                field-definitions={dynamicFieldDefs} onrspresumedatachange={handleResumeDataChange}
+                                onrspemploymentchange={handleEmploymentChange}
+                                onrspeducationchange={handleEducationChange} onrspphotochange={handlePhotoChange}
+                                onrspcustomfieldchange={handleCustomFieldChange}
+                                onrspcontactsettingschange={handleFieldSettingsChange}
+                                onrspeditorclosed={handleEditorClosed}>
+                            </c-rsp-editor>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- PREVIEW MODE -->
+            <template if:false={isEditing}>
+                <div class="rg-split">
+                    <c-rsp-preview record-id={resolvedContactId} resume-data={filteredResumeData}
+                        selected-template-id={selectedTemplateId} photo-url={photoUrl} logo-url={logoUrl}
+                        hidden-fields={hiddenFieldsString} edu-order={eduOrder} emp-order={empOrder}
+                        onrsptemplateselect={handleTemplateSelect}
+                        onrspcreatecustom={handleCreateCustom}>
+                    </c-rsp-preview>
+                </div>
+            </template>
+
+        </template>
+
+        <!-- ── HEADLESS SERVICES ── -->
+        <!-- KEY FIX: All props are now bound so handleDownloadPDF imperatively   -->
+        <!-- sets them before calling triggerDownload(), but having them bound     -->
+        <!-- here also ensures reactive updates flow down automatically.           -->
+        <c-rsp-download record-id={recordId} selected-template-id={selectedTemplateId} selected-vf-page={selectedVfPage}
+            logo-url={logoUrl} candidate-name={fullName} resume-data={filteredResumeData}
+            hidden-fields={hiddenFieldsString}>
+        </c-rsp-download>
+        <c-rsp-email onrspemailsent={handleEmailSent}></c-rsp-email>
+        <c-rsp-attach></c-rsp-attach>
+
+
+
+        <!-- ── SUBMISSION WIZARD OVERLAY ── -->
+        <template if:true={showSubmissionWizard}>
+            <div class="rg-builder-overlay">
+                <button class="rg-builder-close" onclick={closeSubmissionWizard} title="Close Submission">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <div class="rg-builder-body">
+                    <c-candidate-submission record-id={recordId} job-applicant-id={jobApplicantId} pre-selected-resume-id={preSelectedResumeId}
+                        pre-selected-resume-name={preSelectedResumeName} selected-template-id={selectedTemplateId}
+                        pre-selected-resume-attachment-id={preSelectedResumeAttachmentId}
+                        onsuccess={handleSubmissionSuccess}>
+                    </c-candidate-submission>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── UPLOAD PARSER ── -->
+        <c-resume-upload-parser record-id={resolvedContactId} ongenerateresume={handleGenerateResume}
+            oninlineresumeconfirmed={handleInlineResumeConfirmed}>
+        </c-resume-upload-parser>
+
+    </div>
+</template>

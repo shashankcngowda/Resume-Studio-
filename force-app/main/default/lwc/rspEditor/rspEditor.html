@@ -1,0 +1,286 @@
+<template>
+    <div class="rg-editor-container animate-fade">
+        <header class="rg-editor-header">
+            <h2 class="rg-editor-title">Edit Resume</h2>
+            <button class="rg-icon-btn rg-close-btn" onclick={handleClose} title="Close Editor">
+                <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+            </button>
+        </header>
+
+        <div class="rg-tabs">
+            <template for:each={metadataTabs} for:item="tab">
+                <button key={tab.Id} class={tab.btnClass} data-tab-id={tab.Id} onclick={switchTab}>
+                    {tab.MasterLabel}
+                </button>
+            </template>
+            <div style="flex-grow: 1;"></div>
+            <button class="rg-icon-btn rg-settings-btn" onclick={openContactSettings} title="Settings">
+                <lightning-icon icon-name="utility:settings" size="small"></lightning-icon>
+            </button>
+        </div>
+
+        <div class="rg-editor-body">
+            <!-- Static LWC rendering to support all orgs -->
+            <template if:true={isGeneralInfoTab}>
+                <c-rsp-tab-general-info
+                    contact-id={effectiveContactId}
+                    record-id={recordId}
+                    resume-data={resumeData}
+                    employment-entries={employmentEntries}
+                    education-entries={educationEntries}
+                    photo-url={photoUrl}
+                    contact-settings={contactFieldSettings}
+                    field-definitions={fieldDefinitions}
+                    custom-fields={currentTabCustomFields}
+                    onresumedatachange={handleResumeDataChange}
+                    onrspemploymentchange={handleEmploymentChange}
+                    onrspeducationchange={handleEducationChange}
+                    onphotochange={handlePhotoChange}
+                    oncustomfieldchange={handleCustomFieldValueChangeChild}
+                    oncustomfieldaction={handleCustomFieldAction}
+                    onopenrecordfieldmanager={openRecordFieldManager}>
+                </c-rsp-tab-general-info>
+            </template>
+
+            <template if:true={isJobHistoryTab}>
+                <c-rsp-tab-job-history
+                    contact-id={effectiveContactId}
+                    record-id={recordId}
+                    resume-data={resumeData}
+                    employment-entries={employmentEntries}
+                    education-entries={educationEntries}
+                    photo-url={photoUrl}
+                    contact-settings={contactFieldSettings}
+                    custom-fields={currentTabCustomFields}
+                    onresumedatachange={handleResumeDataChange}
+                    onrspemploymentchange={handleEmploymentChange}
+                    onrspeducationchange={handleEducationChange}
+                    onphotochange={handlePhotoChange}
+                    oncustomfieldchange={handleCustomFieldValueChangeChild}
+                    oncustomfieldaction={handleCustomFieldAction}
+                    onopenrecordfieldmanager={openRecordFieldManager}>
+                </c-rsp-tab-job-history>
+            </template>
+
+            <template if:true={isEducationTab}>
+                <c-rsp-tab-education
+                    contact-id={effectiveContactId}
+                    record-id={recordId}
+                    resume-data={resumeData}
+                    employment-entries={employmentEntries}
+                    education-entries={educationEntries}
+                    photo-url={photoUrl}
+                    contact-settings={contactFieldSettings}
+                    custom-fields={currentTabCustomFields}
+                    onresumedatachange={handleResumeDataChange}
+                    onrspemploymentchange={handleEmploymentChange}
+                    onrspeducationchange={handleEducationChange}
+                    onphotochange={handlePhotoChange}
+                    oncustomfieldchange={handleCustomFieldValueChangeChild}
+                    oncustomfieldaction={handleCustomFieldAction}
+                    onopenrecordfieldmanager={openRecordFieldManager}>
+                </c-rsp-tab-education>
+            </template>
+
+            <template if:true={isAdditionalTab}>
+                <c-rsp-tab-additional
+                    contact-id={effectiveContactId}
+                    record-id={recordId}
+                    resume-data={resumeData}
+                    employment-entries={employmentEntries}
+                    education-entries={educationEntries}
+                    photo-url={photoUrl}
+                    contact-settings={contactFieldSettings}
+                    field-definitions={fieldDefinitions}
+                    custom-fields={currentTabCustomFields}
+                    onresumedatachange={handleResumeDataChange}
+                    onrspemploymentchange={handleEmploymentChange}
+                    onrspeducationchange={handleEducationChange}
+                    onphotochange={handlePhotoChange}
+                    oncustomfieldchange={handleCustomFieldValueChangeChild}
+                    oncustomfieldaction={handleCustomFieldAction}
+                    onopenrecordfieldmanager={openRecordFieldManager}>
+                </c-rsp-tab-additional>
+            </template>
+        </div>
+
+        <div class="rg-editor-footer">
+            <template if:false={isFirstTab}>
+                <button class="rg-btn rg-btn--ghost-dark" onclick={goPrevTab}>&larr; Previous</button>
+            </template>
+            <button class="rg-btn rg-btn--primary" onclick={goNextTab}>{nextTabLabel} &rarr;</button>
+        </div>
+
+    </div><!-- /rg-editor -->
+
+    <!-- MODAL: Tab-level custom field manager -->
+    <template if:true={showFieldManagerModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">{fieldManagerTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input label="Field Label" value={currentFieldDefinition.label} onchange={handleFieldLabelChange} required></lightning-input>
+                    <lightning-combobox label="Field Type" value={currentFieldDefinition.type} options={fieldTypeOptions} onchange={handleFieldTypeChange} required></lightning-combobox>
+                    <template if:true={isPicklistType}>
+                        <lightning-textarea label="Picklist Values (comma-separated)" value={picklistValuesString} onchange={handlePicklistValuesChange} required></lightning-textarea>
+                    </template>
+                    <template if:true={showInitialValueInput}>
+                        <lightning-input label="Initial Value" type={initialValueInputType} value={currentFieldDefinition.value} onchange={handleInitialValueChange}></lightning-input>
+                    </template>
+                    <template if:true={validationError}>
+                        <div class="slds-text-color_error slds-m-top_small">{validationError}</div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeFieldManager}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={saveCustomField}>Save</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- MODAL: Tab-level custom field delete confirmation -->
+    <template if:true={showCustomFieldDeleteConfirm}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">Confirm Delete</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Are you sure you want to delete this custom field? This action cannot be undone.</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={cancelDeleteCustomField}>Cancel</button>
+                    <button class="slds-button slds-button_destructive" onclick={confirmDeleteCustomField}>Delete</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- MODAL: Per-record custom field -->
+    <template if:true={showRecordFieldModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">Add Custom Field to Record</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="rg-field slds-m-bottom_small">
+                        <label class="slds-form-element__label">
+                            <abbr class="slds-required" title="required">*</abbr> Field Label
+                        </label>
+                        <input type="text"
+                               value={recordFieldModalLabel}
+                               oninput={handleRecordFieldLabelChange}
+                               class="rg-input"
+                               placeholder="e.g. Supervisor Name" />
+                    </div>
+                    <lightning-combobox
+                        label="Field Type"
+                        value={recordFieldModalType}
+                        options={recordFieldTypeOptions}
+                        onchange={handleRecordFieldTypeChange}>
+                    </lightning-combobox>
+                    <template if:true={recordFieldValidError}>
+                        <div class="slds-text-color_error slds-m-top_small">{recordFieldValidError}</div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeRecordFieldModal}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={saveRecordField}>Add Field</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Contact Field Settings Modal -->
+    <template if:true={showContactSettingsModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container rg-settings-modal-container">
+                <header class="slds-modal__header rg-settings-modal-header">
+                    <lightning-icon icon-name="utility:settings" size="x-small" class="rg-settings-modal-icon"></lightning-icon>
+                    <h2 class="slds-modal__title slds-hyphenate">Contact Field Settings</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="rg-settings-description">Choose which contact fields appear in the editor. Visible fields will also show on the resume.</p>
+                    <div class="rg-settings-field-list">
+                        <!-- SECTION: General Info -->
+                        <div class="rg-settings-section-header">General Info</div>
+                        <div class="rg-settings-field-row rg-settings-field-locked">
+                            <div class="rg-settings-field-info">
+                                <span class="rg-settings-field-label">First Name</span>
+                                <span class="rg-settings-lock-badge">
+                                    <lightning-icon icon-name="utility:lock" size="xx-small"></lightning-icon>
+                                    Required
+                                </span>
+                            </div>
+                            <div class="rg-settings-toggle rg-settings-toggle--locked">
+                                <input type="checkbox" checked disabled class="rg-settings-checkbox" />
+                            </div>
+                        </div>
+                        <div class="rg-settings-field-row rg-settings-field-locked">
+                            <div class="rg-settings-field-info">
+                                <span class="rg-settings-field-label">Last Name</span>
+                                <span class="rg-settings-lock-badge">
+                                    <lightning-icon icon-name="utility:lock" size="xx-small"></lightning-icon>
+                                    Required
+                                </span>
+                            </div>
+                            <div class="rg-settings-toggle rg-settings-toggle--locked">
+                                <input type="checkbox" checked disabled class="rg-settings-checkbox" />
+                            </div>
+                        </div>
+                        <template for:each={generalInfoFieldDefs} for:item="fieldDef">
+                            <div key={fieldDef.key} class="rg-settings-field-row">
+                                <div class="rg-settings-field-info">
+                                    <span class="rg-settings-field-label">{fieldDef.label}</span>
+                                </div>
+                                <div class="rg-settings-toggle">
+                                    <label class="rg-toggle-switch">
+                                        <input type="checkbox"
+                                               class="rg-toggle-input"
+                                               checked={fieldDef.isVisible}
+                                               data-field-key={fieldDef.key}
+                                               onchange={handleContactFieldToggle} />
+                                        <span class="rg-toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- SECTION: Additional -->
+                        <div class="rg-settings-section-header">Additional</div>
+                        <template for:each={additionalFieldDefs} for:item="fieldDef">
+                            <div key={fieldDef.key} class="rg-settings-field-row">
+                                <div class="rg-settings-field-info">
+                                    <span class="rg-settings-field-label">{fieldDef.label}</span>
+                                </div>
+                                <div class="rg-settings-toggle">
+                                    <label class="rg-toggle-switch">
+                                        <input type="checkbox"
+                                               class="rg-toggle-input"
+                                               checked={fieldDef.isVisible}
+                                               data-field-key={fieldDef.key}
+                                               onchange={handleContactFieldToggle} />
+                                        <span class="rg-toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer rg-settings-modal-footer">
+                    <button class="slds-button slds-button_neutral" onclick={resetContactFieldSettings}>Reset to Default</button>
+                    <button class="slds-button slds-button_brand" onclick={closeContactSettings}>Done</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

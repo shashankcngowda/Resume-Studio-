@@ -1,0 +1,24 @@
+<template>
+    <lightning-quick-action-panel title="Quick Submission">
+        <div class="slds-is-relative slds-p-around_large" style="min-height: 150px;">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                <div class="slds-text-align_center slds-m-top_large">
+                    <p>Processing Quick Submission...</p>
+                    <p class="slds-text-color_weak slds-m-top_xx-small">Gathering documents and preparing your submission draft.</p>
+                </div>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={errorMessage}>
+                    <div class="slds-text-color_error slds-text-align_center">
+                        <lightning-icon icon-name="utility:error" variant="error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                        {errorMessage}
+                    </div>
+                </template>
+            </template>
+        </div>
+        <div slot="footer">
+            <lightning-button label="Close" onclick={closeAction}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Always_Update__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If true, this field will ALWAYS overwrite the existing Contact&apos;s field during Duplicate resolution.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Always Update</label>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,445 @@
+<template>
+    <div class="cfm-root">
+
+        <!-- ═══ HEADER ═══ -->
+        <header class="cfm-header">
+            <div class="cfm-header-left">
+                <div class="cfm-header-icon">
+                    <lightning-icon icon-name="standard:file" size="medium"></lightning-icon>
+                </div>
+                <div class="cfm-header-text">
+                    <h1 class="cfm-header-title">Quick Submission</h1>
+                    <div class="cfm-header-meta">
+                        <p class="cfm-header-sub">Contact Related Documents</p>
+                        <template if:false={isPreviewMode}>
+                            <template if:true={hasSelectedFiles}>
+                                <span class="cfm-dot-separator">•</span>
+                                <span class="cfm-selected-text">
+                                    <lightning-icon icon-name="utility:check" size="xx-small" class="cfm-check-icon"></lightning-icon>
+                                    {checkedCount} file(s) selected
+                                </span>
+                            </template>
+                        </template>
+                    </div>
+                </div>
+            </div>
+             <div class="cfm-header-actions">
+                <!-- Cancel (Quick Submission only) -->
+                <template if:true={isQuickSubmission}>
+                    <button class="cfm-btn-ghost" onclick={handleCancel} disabled={isMerging}>Cancel</button>
+                </template>
+                <!-- Submit (Quick Submission only) -->
+                <template if:true={isQuickSubmission}>
+                    <button class="cfm-btn-success" onclick={openSubmitModal} disabled={isMerging}>
+                        <lightning-icon icon-name="utility:upload" size="x-small" variant="inverse"></lightning-icon>
+                        Submit ({checkedCount})
+                    </button>
+                </template>
+                <!-- Show Preview split button + Download dropdown -->
+                <div class="cfm-split-btn">
+                    <button class="cfm-btn-primary cfm-split-main" onclick={handleMergePreview} disabled={isMerging}>
+                        <template if:true={isMerging}>
+                            <lightning-spinner alternative-text="Merging" size="small" variant="brand"></lightning-spinner>
+                            Merging…
+                        </template>
+                        <template if:false={isMerging}>
+                            <lightning-icon icon-name="utility:preview" size="x-small" variant="inverse"></lightning-icon>
+                            Show Preview ({checkedCount})
+                        </template>
+                    </button>
+                    <div class="cfm-split-sep"></div>
+                    <button class="cfm-btn-primary cfm-split-arrow" onclick={toggleDownloadDropdown} disabled={isMerging}>
+                        <lightning-icon icon-name="utility:chevrondown" size="xx-small" variant="inverse"></lightning-icon>
+                    </button>
+                    <template if:true={showDownloadDropdown}>
+                        <div class="cfm-dropdown">
+                            <button class="cfm-dropdown-item" onclick={handleMergeDownload}>
+                                <lightning-icon icon-name="utility:download" size="xx-small"></lightning-icon>
+                                Download Merged PDF
+                            </button>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </header>
+
+        <!-- Strip removed, now integrated in header -->
+        <!-- ═══ BODY ═══ -->
+        <div class="cfm-body">
+
+            <template if:true={isLoading}>
+                <div class="cfm-loader">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={isMerging}>
+                <div class="cfm-loader cfm-merge-loader">
+                    <div class="cfm-merge-status">
+                        <lightning-spinner alternative-text="Merging" size="medium"></lightning-spinner>
+                        <p class="cfm-merge-text">Merging {checkedCount} files…</p>
+                        <p class="cfm-merge-sub">This may take a moment for large documents</p>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="cfm-error">
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon>
+                    <span>{error}</span>
+                </div>
+            </template>
+
+            <!-- ── LEFT SIDEBAR (3-Level Tree or Selected Files) ── -->
+            <nav class="cfm-sidebar">
+
+                <template if:false={isPreviewMode}>
+                    <div class="cfm-sidebar-head">
+                        <span>Related Lists & Files</span>
+                        <a onclick={handleDeselectAll} class="cfm-deselect-all">Deselect All</a>
+                    </div>
+
+                    <div class="cfm-sidebar-body">
+                        <template for:each={groupedData} for:item="group">
+                            <div key={group.groupName} class="cfm-group">
+
+                                <!-- Group Header -->
+                                <div class="cfm-group-row" onclick={toggleGroup} data-name={group.groupName}>
+                                    <lightning-icon icon-name={group.accordionIcon} size="xx-small"
+                                        class="cfm-chevron"></lightning-icon>
+                                    <template if:true={group.hasRecords}>
+                                        <lightning-input type="checkbox"
+                                            variant="label-hidden"
+                                            checked={group.isAllSelected}
+                                            data-name={group.groupName}
+                                            onchange={handleSelectAllGroup}
+                                            class="cfm-group-checkbox"
+                                            title="Select all files in this group">
+                                        </lightning-input>
+                                    </template>
+                                    <span class="cfm-group-label">{group.groupLabel}</span>
+                                    <span class="cfm-group-pill">{group.fileCount}</span>
+                                </div>
+
+                                <!-- Records List -->
+                                <template if:true={group.isExpanded}>
+                                    <ul class="cfm-record-list">
+                                        <template if:false={group.hasRecords}>
+                                            <li class="cfm-record-empty">No records found</li>
+                                        </template>
+                                        <template for:each={group.records} for:item="record">
+                                            <li key={record.recordId} class={record.rowClass}>
+
+                                                <!-- Record Header -->
+                                                <div class="cfm-record-header" onclick={handleRecordSelect}
+                                                    data-id={record.recordId}>
+                                                    <div class="cfm-record-chevron" onclick={toggleRecord}
+                                                        data-id={record.recordId}>
+                                                        <lightning-icon icon-name={record.recordAccordionIcon}
+                                                            size="xx-small"></lightning-icon>
+                                                    </div>
+                                                    <template if:true={record.hasFiles}>
+                                                        <lightning-input type="checkbox"
+                                                            variant="label-hidden"
+                                                            checked={record.isRecordAllSelected}
+                                                            data-id={record.recordId}
+                                                            onchange={handleSelectAllRecord}
+                                                            class="cfm-record-checkbox"
+                                                            title="Select all files in this record">
+                                                        </lightning-input>
+                                                    </template>
+                                                    <span class="cfm-record-name"
+                                                        title={record.recordName}>{record.recordName}</span>
+                                                    <span class="cfm-record-pill">{record.fileCount}</span>
+                                                </div>
+
+                                                <!-- Files List (Nested) -->
+                                                <template if:true={record.isExpanded}>
+                                                    <ul class="cfm-file-tree">
+                                                        <template if:false={record.hasFiles}>
+                                                            <li class="cfm-file-empty">No files attached.</li>
+                                                        </template>
+                                                        <template for:each={record.files} for:item="file">
+                                                            <li key={file.contentDocumentId} class="cfm-file-item">
+
+                                                                <!-- Checkbox -->
+                                                                <lightning-input type="checkbox"
+                                                                    variant="label-hidden"
+                                                                    checked={file.isChecked}
+                                                                    data-id={file.contentVersionId}
+                                                                    onchange={handleFileCheckboxChange}
+                                                                    class="cfm-file-checkbox">
+                                                                </lightning-input>
+
+                                                                <lightning-icon icon-name={file.iconName} size="small"
+                                                                    class="cfm-file-icon"></lightning-icon>
+                                                                <div class="cfm-file-details">
+                                                                    <span class="cfm-file-title"
+                                                                        title={file.title}>{file.title}</span>
+                                                                    <span
+                                                                        class="cfm-file-source">{file.sourceName}</span>
+                                                                </div>
+                                                                <button class="cfm-file-btn" onclick={handleFileClick}
+                                                                    data-id={file.contentVersionId} title="Preview">
+                                                                    <lightning-icon icon-name="utility:preview"
+                                                                        size="xx-small"></lightning-icon>
+                                                                </button>
+                                                            </li>
+                                                        </template>
+                                                    </ul>
+                                                </template>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+
+                            </div>
+                        </template>
+
+                        <template if:true={isDataEmpty}>
+                            <div class="cfm-sidebar-empty">
+                                <lightning-icon icon-name="utility:search" size="small"></lightning-icon>
+                                <p>No related records found.</p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Preview Mode (Selected Files) -->
+                <template if:true={isPreviewMode}>
+                    <div class="cfm-sidebar-head cfm-sidebar-back" onclick={handleExitPreview}
+                        title="Go back to File Explorer" style="cursor:pointer;">
+                        <lightning-icon icon-name="utility:back" size="x-small"></lightning-icon>
+                        <span style="margin-left:8px;">Back to Files</span>
+                    </div>
+
+                    <div class="cfm-sidebar-body">
+                        <div
+                            style="padding: 12px 16px; font-weight: 600; font-size: 0.75rem; color: var(--cfm-text-m); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--cfm-border);">
+                            Selected for Preview ({checkedCount})
+                        </div>
+                        <ul style="list-style: none; margin: 0; padding: 0;">
+                            <template for:each={selectedFilesList} for:item="sf">
+                                <li key={sf.contentVersionId} data-id={sf.contentVersionId}
+                                    onclick={handleSidebarFilePreview} draggable="true" ondragstart={handleDragStart}
+                                    ondragover={handleDragOver} ondragenter={handleDragEnter}
+                                    ondragleave={handleDragLeave} ondrop={handleDrop}
+                                    style="display: flex; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--cfm-border); gap: 12px; cursor: grab;"
+                                    class="cfm-preview-item">
+
+                                    <div style="cursor: grab; color: var(--cfm-text-m); margin-right: -4px;">
+                                        <lightning-icon icon-name="utility:rows" size="xx-small"></lightning-icon>
+                                    </div>
+                                    <div style="font-weight: 700; color: var(--cfm-text-h); min-width: 16px; text-align: center; font-size: 0.8125rem;">
+                                        {sf.sequenceNumber}.
+                                    </div>
+                                    <lightning-icon icon-name={sf.iconName} size="small"></lightning-icon>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <div style="font-weight: 500; color: var(--cfm-text-h); font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                                            title={sf.title}>{sf.title}</div>
+                                        <div style="font-size: 0.6875rem; color: var(--cfm-text-m);">{sf.sourceName}
+                                        </div>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+            </nav>
+
+            <!-- ── RIGHT MAIN PANE ── -->
+            <main class="cfm-main">
+
+                <!-- If nothing selected (and no preview) -->
+                <template if:false={isRightPanePreview}>
+                    <div class="cfm-empty-state">
+                        <div class="cfm-empty-icon">
+                            <lightning-icon icon-name="utility:preview" size="large"></lightning-icon>
+                        </div>
+                        <h2>Preview Document</h2>
+                        <p>Select a file or record from the sidebar to view its contents.</p>
+                    </div>
+                </template>
+
+                <!-- FILE PREVIEW MODE -->
+                <template if:true={isRightPanePreview}>
+                    <div class="cfm-preview-container">
+                        <template if:true={previewFileInfo}>
+                            <div class="cfm-preview-info">
+                                <lightning-icon icon-name={previewFileInfo.iconName} size="small"></lightning-icon>
+                                <div class="cfm-preview-info-text">
+                                    <span class="cfm-preview-info-name">{previewFileInfo.title}</span>
+                                    <span class="cfm-preview-info-source">{previewFileInfo.sourceName}</span>
+                                </div>
+                            </div>
+                        </template>
+                        <div class="cfm-preview-body">
+                            <template if:true={previewLoading}>
+                                <div class="cfm-loader">
+                                    <lightning-spinner alternative-text="Loading preview"
+                                        size="medium"></lightning-spinner>
+                                </div>
+                            </template>
+                            <iframe src={previewUrl} frameborder="0"></iframe>
+                        </div>
+                    </div>
+                </template>
+
+            </main>
+
+        </div>
+
+
+
+    </div>
+
+    <!-- ═══ SINGLE PREVIEW MODAL ═══ -->
+    <template if:true={showSinglePreviewModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"
+                style="width: 95%; max-width: 1400px; height: 90vh; max-height: 90vh; padding: 0;">
+                <header class="slds-modal__header"
+                    style="background: var(--cfm-surface); border-bottom: 1px solid var(--cfm-border); position: relative;">
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close"
+                        onclick={closeSinglePreviewModal}
+                        style="position: absolute; top: 1rem; right: 1rem; color: #475569;">
+                        <lightning-icon icon-name="utility:close" alternative-text="close"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate"
+                        style="color: var(--cfm-text-h); font-weight: 600;">{singlePreviewTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_none"
+                    style="height: 100%; min-height: 70vh; display: flex; flex-direction: column;">
+                    <iframe src={singlePreviewUrl} frameborder="0"
+                        style="width: 100%; height: 100%; flex: 1; display: block;"></iframe>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <!-- ═══ SUBMIT MODAL ═══ -->
+    <template if:true={showSubmitModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-labelledby="submit-modal-heading">
+            <div class="slds-modal__container cfm-submit-modal-container">
+                <header class="slds-modal__header cfm-submit-modal-header">
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeSubmitModal}
+                        style="position: absolute; top: 1rem; right: 1rem;">
+                        <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <div class="cfm-submit-modal-title-row">
+                        <div class="cfm-submit-modal-icon">
+                            <lightning-icon icon-name="utility:upload" size="small" variant="inverse"></lightning-icon>
+                        </div>
+                        <div>
+                            <h2 id="submit-modal-heading" class="cfm-submit-modal-heading">Submit Documents</h2>
+                            <p class="cfm-submit-modal-sub">{checkedCount} file(s) selected for merge &amp; submission</p>
+                        </div>
+                    </div>
+                </header>
+                <div class="slds-modal__content cfm-submit-modal-body">
+                    <!-- Storage Options -->
+                    <div class="cfm-modal-section">
+                        <p class="cfm-modal-section-label">STORAGE OPTIONS</p>
+                        <div class="cfm-option-cards">
+                            <label class={masterOnlyCardClass}>
+                                <input type="radio" name="submitSaveOpt" value="MASTER_ONLY" onchange={handleSaveOptionChange} checked class="cfm-radio-hidden" />
+                                <div class="cfm-option-icon-wrap">
+                                    <lightning-icon icon-name="doctype:pdf" size="small"></lightning-icon>
+                                </div>
+                                <div class="cfm-option-text-wrap">
+                                    <span class="cfm-option-title">Save Master Merged File Only</span>
+                                    <span class="cfm-option-desc">One combined PDF of all selected documents</span>
+                                </div>
+                                <div class="cfm-option-check-circle">
+                                    <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                </div>
+                            </label>
+                            <label class={allCategoriesCardClass}>
+                                <input type="radio" name="submitSaveOpt" value="ALL_CATEGORIES" onchange={handleSaveOptionChange} class="cfm-radio-hidden" />
+                                <div class="cfm-option-icon-wrap">
+                                    <lightning-icon icon-name="utility:copy" size="small"></lightning-icon>
+                                </div>
+                                <div class="cfm-option-text-wrap">
+                                    <span class="cfm-option-title">Save Master + Category Files</span>
+                                    <span class="cfm-option-desc">Master PDF plus individual PDFs per category</span>
+                                </div>
+                                <div class="cfm-option-check-circle">
+                                    <lightning-icon icon-name="utility:check" size="xx-small" variant="inverse"></lightning-icon>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Account Manager -->
+                    <div class="cfm-modal-section">
+                        <p class="cfm-modal-section-label">ACCOUNT MANAGER <span class="cfm-optional-tag">(Optional)</span></p>
+                        <div class="cfm-am-field">
+                            <template if:true={selectedAccountManager}>
+                                <div class="cfm-am-selected">
+                                    <lightning-icon icon-name="standard:contact" size="x-small"></lightning-icon>
+                                    <span class="cfm-am-name">{selectedAccountManager.name}</span>
+                                    <button class="cfm-am-clear" onclick={clearAccountManager} title="Remove">
+                                        <lightning-icon icon-name="utility:close" size="xx-small"></lightning-icon>
+                                    </button>
+                                </div>
+                            </template>
+                            <template if:false={selectedAccountManager}>
+                                <div class="cfm-am-search-wrap">
+                                    <lightning-icon icon-name="utility:search" size="x-small" class="cfm-am-search-icon"></lightning-icon>
+                                    <input
+                                        type="text"
+                                        class="cfm-am-input"
+                                        placeholder="Search contacts by name..."
+                                        value={accountManagerSearch}
+                                        oninput={handleAccountManagerSearch}
+                                    />
+                                </div>
+                                <template if:true={showContactResults}>
+                                    <ul class="cfm-contact-list">
+                                        <template if:true={isContactSearching}>
+                                            <li class="cfm-contact-loading">Searching...</li>
+                                        </template>
+                                        <template if:false={isContactSearching}>
+                                            <template for:each={contactSearchResults} for:item="ct">
+                                                <li key={ct.id} class="cfm-contact-result" onclick={selectAccountManager} data-id={ct.id} data-name={ct.name}>
+                                                    <lightning-icon icon-name="standard:contact" size="x-small"></lightning-icon>
+                                                    <span>{ct.name}</span>
+                                                </li>
+                                            </template>
+                                            <template if:true={noContactsFound}>
+                                                <li class="cfm-contact-none">No contacts found</li>
+                                            </template>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer cfm-submit-modal-footer">
+                    <template if:true={modalError}>
+                        <p class="cfm-modal-error">{modalError}</p>
+                    </template>
+                    <div>
+                        <button class="cfm-btn-outline" onclick={closeSubmitModal} disabled={isMerging}>Cancel</button>
+                        <button class="cfm-btn-primary" onclick={handleFinalSubmit} disabled={isMerging}>
+                            <template if:true={isMerging}>
+                                <lightning-spinner alternative-text="Submitting" size="small" variant="brand"></lightning-spinner>
+                                Submitting...
+                            </template>
+                            <template if:false={isMerging}>
+                                <lightning-icon icon-name="utility:check" size="x-small" variant="inverse"></lightning-icon>
+                                Submit ({checkedCount} files)
+                            </template>
+                        </button>
+                    </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+</template>

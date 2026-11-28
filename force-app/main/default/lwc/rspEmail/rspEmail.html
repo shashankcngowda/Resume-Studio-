@@ -1,0 +1,123 @@
+<template>
+    <!-- ══ EMAIL MODAL ══ -->
+    <template if:true={showEmailForm}>
+        <section role="dialog" class="slds-modal slds-fade-in-open rg-modal">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header rg-modal-head">
+                    <h2 class="rg-modal-title">Market Candidate</h2>
+                </header>
+                <div class="slds-modal__content rg-modal-body" style="position:relative; min-height: 400px;">
+                    <template if:true={isLoading}>
+                        <div class="rg-modal-loader">
+                            <lightning-spinner alternative-text="Loading..." size="small" variant="brand"></lightning-spinner>
+                        </div>
+                    </template>
+                    
+                    <!-- ── STEP 1: SELECT RECIPIENTS ── -->
+                    <template if:true={isStep1}>
+
+                    <!-- ── RECIPIENT with Contact Typeahead ── -->
+                    <div class="rg-field rg-field-modal rg-recipient-wrap">
+                        <label>Recipient Email</label>
+                        <input
+                            type="text"
+                            class="rg-input"
+                            placeholder="Type contact name or email address..."
+                            value={recipientSearchTerm}
+                            oninput={handleRecipientSearch}
+                            onblur={handleRecipientBlur}
+                            onkeydown={handleRecipientKeydown}
+                            onfocus={handleRecipientFocus}
+                            autocomplete="off"
+                        />
+
+                        <!-- Dropdown -->
+                        <template if:true={showContactSuggestions}>
+                            <div class="rg-contact-dropdown">
+                                <template if:true={isSearchingContacts}>
+                                    <div class="rg-contact-searching">
+                                        <lightning-spinner size="x-small" variant="brand"></lightning-spinner>
+                                        <span>Searching contacts...</span>
+                                    </div>
+                                </template>
+                                <template if:false={isSearchingContacts}>
+                                    <template if:true={hasContactSuggestions}>
+                                        <template for:each={contactSuggestions} for:item="contact">
+                                            <div key={contact.Id} class={contact.itemClass}
+                                                 data-id={contact.Id} data-name={contact.Name} data-email={contact.Email}
+                                                 onmousedown={handleContactSelect} onmouseenter={handleSuggestionHover}>
+                                                <div class="rg-contact-item-inner">
+                                                    <div class="rg-contact-avatar">{contact.initials}</div>
+                                                    <div class="rg-contact-details">
+                                                        <div class="rg-contact-name">{contact.Name}</div>
+                                                        <div class="rg-contact-email-text">{contact.Email}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template if:false={hasContactSuggestions}>
+                                        <div class="rg-contact-no-results">
+                                            <lightning-icon icon-name="utility:search" size="x-small"></lightning-icon>
+                                            <span>No contacts found. You can still type an email directly.</span>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Selected contact chips -->
+                        <template if:true={hasSelectedContacts}>
+                            <div class="slds-m-top_small" style="display:flex; flex-wrap:wrap; gap:8px;">
+                                <template for:each={selectedContacts} for:item="contact">
+                                    <div key={contact.Id} class="rg-contact-chip">
+                                        <lightning-icon icon-name="standard:contact" size="xx-small"></lightning-icon>
+                                        <span class="rg-chip-name">{contact.Name}</span>
+                                        <span class="rg-chip-email">&lt;{contact.Email}&gt;</span>
+                                        <button class="rg-chip-remove" data-id={contact.Id} onclick={removeSelectedContact} title="Remove">&#x2715;</button>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    </template>
+
+                    <!-- ── STEP 2: COMPOSE EMAIL ── -->
+                    <template if:true={isStep2}>
+                        <!-- Subject -->
+                        <div class="rg-field rg-field-modal">
+                            <label>Subject</label>
+                            <input type="text" value={emailData.subject} data-field="subject" oninput={handleEmailFieldChange} class="rg-input" />
+                        </div>
+    
+                        <!-- Message -->
+                        <div class="rg-field rg-field-modal">
+                            <label>Message</label>
+                            <lightning-input-rich-text value={emailData.body} onchange={handleRichTextChange}></lightning-input-rich-text>
+                        </div>
+                    </template>
+
+                    <template if:true={errorMessage}>
+                        <div class="rg-error-banner" style="margin-top:10px;border-radius:6px">{errorMessage}</div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer rg-modal-foot">
+                    <template if:true={isStep1}>
+                        <button class="rg-text-btn" onclick={closeEmailModal} style="margin-right:20px">Cancel</button>
+                        <button class="rg-btn rg-btn--primary" onclick={handleNext} disabled={isNextDisabled}>
+                            Continue
+                        </button>
+                    </template>
+                    <template if:true={isStep2}>
+                        <button class="rg-text-btn" onclick={handleBack} style="margin-right:20px">Back</button>
+                        <button class="rg-btn rg-btn--primary" onclick={handleSendEmail}>
+                            <lightning-icon icon-name="utility:send" size="xx-small" variant="inverse" style="margin-right:8px"></lightning-icon>
+                            Send Resume
+                        </button>
+                    </template>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

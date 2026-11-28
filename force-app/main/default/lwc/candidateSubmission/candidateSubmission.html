@@ -1,0 +1,293 @@
+<template>
+    <div class="cs-wrapper slds-is-relative">
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+
+        <!-- ── Premium Custom Toast (Fallback for VF/Lightning Out) ── -->
+        <template if:true={customToast}>
+            <div style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%); z-index: 99999; display: flex; align-items: flex-start; gap: 16px; padding: 16px 20px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 480px; width: 90%; color: white; border: 1px solid rgba(255,255,255,0.1); animation: csToastFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); background: #475569;">
+                <lightning-icon icon-name={customToast.iconName} variant="inverse" size="small"></lightning-icon>
+                <div style="flex: 1;">
+                    <h2 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">{customToast.title}</h2>
+                    <p style="margin: 0; font-size: 14px; opacity: 0.95; line-height: 1.4; text-shadow: 0 1px 2px rgba(0,0,0,0.1);">{customToast.message}</p>
+                </div>
+                <button onclick={closeCustomToast} style="background: transparent; border: none; cursor: pointer; padding: 4px; margin: -4px -4px 0 0; border-radius: 4px;" title="Close">
+                    <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"></lightning-icon>
+                </button>
+            </div>
+        </template>
+
+        <div class="cs-card">
+
+            <!-- ── Header ── -->
+            <template if:false={hideHeader}>
+                <div class="cs-card-header">
+                    <h1 class="cs-title">Candidate Submission</h1>
+                </div>
+            </template>
+
+            <!-- ── Protocol Description ── -->
+            <template if:true={protocolText}>
+                <div class="slds-m-around_large slds-m-bottom_none" style="background: #f0f9ff; border: 1px solid #e0f2fe; border-left: 4px solid #0ea5e9; border-radius: 6px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                    <div style="flex-shrink: 0; padding-top: 2px;">
+                        <lightning-icon icon-name="utility:info" size="small" variant="info"></lightning-icon>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: #0369a1;">Submission Protocol</h3>
+                        <p style="margin: 0; font-size: 13px; color: #0f172a; line-height: 1.5; white-space: pre-wrap;">{protocolText}</p>
+                    </div>
+                </div>
+            </template>
+
+            <div class={tabsStickyClass}>
+                <div class="cs-tabs" role="tablist">
+                    <template for:each={stagesWithMeta} for:item="tab">
+                        <button key={tab.value} role="tab" class={tab.tabClass}
+                                aria-selected={tab.isActive} data-value={tab.value}
+                                onclick={handleStageSelect} title={tab.label}>
+                            <span class={tab.iconClass}>
+                                <template if:true={tab.isDone}>
+                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                </template>
+                                <template if:false={tab.isDone}>
+                                    <lightning-icon icon-name={tab.iconName} size="xx-small" class="cs-tab-stage-icon"></lightning-icon>
+                                </template>
+                            </span>
+                            {tab.label}
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- ── Body ── -->
+            <div class="cs-card-body">
+
+                <!-- Resume: dedicated block (unique interface — template picker, resume builder) -->
+                <template if:true={isResumeStage}>
+                    <c-candidate-submission-stage-resume
+                        candidate-id={submissionData.candidateId}
+                        job-applicant-id={submissionData.jobApplicantId}
+                        submission-record-id={submissionRecordId}
+                        selected-resume-id={submissionData.documents.Resume}
+                        selected-template-id={_internalTemplateId}
+                        pre-selected-resume-attachment-id={preSelectedResumeAttachmentId}
+                        onresumeselectionchange={handleResumeSelectionChange}
+                        ondocumentsrefresh={handleStageDocumentsRefresh}>
+                    </c-candidate-submission-stage-resume>
+                </template>
+
+                <!-- Dynamic stages: References, BLS, ACLS, Credentials + any future MDT-defined stages.
+                     The component rendered is determined by LWC_Component_Name__c on Candidate_Stage_Config__mdt.
+                     3 blocks cover all component types. New FILE-BASED stages (Drug Test, TB Test, etc.)
+                     automatically use the isFileRequirementComponent block — zero code change needed. -->
+
+                <!-- References stage -->
+                <template if:true={isReferencesComponent}>
+                    <c-candidate-submission-stage-references
+                        data-dynamic-stage="true"
+                        stage-key={currentStage}
+                        candidate-id={submissionData.candidateId}
+                        job-applicant-id={submissionData.jobApplicantId}
+                        submission-record-id={submissionRecordId}
+                        selected-document-id={currentStageDocumentId}
+                        excluded-document-ids={currentStageExcludedIds}
+                        merge-references={currentStageMergeReferences}
+                        onselectionchange={handleFileStageSelectionChange}
+                        ondocumentsrefresh={handleStageDocumentsRefresh}>
+                    </c-candidate-submission-stage-references>
+                </template>
+
+                <!-- File requirement stage: handles BLS, ACLS, and ALL future file-based stages -->
+                <template if:true={isFileRequirementComponent}>
+                    <c-candidate-submission-stage-file-requirement
+                        data-dynamic-stage="true"
+                        stage-key={currentStage}
+                        candidate-id={submissionData.candidateId}
+                        job-applicant-id={submissionData.jobApplicantId}
+                        submission-record-id={submissionRecordId}
+                        selected-document-id={currentStageDocumentId}
+                        excluded-document-ids={currentStageExcludedIds}
+                        questionnaire-state={currentStageQuestionnaireState}
+                        onselectionchange={handleFileStageSelectionChange}
+                        ondocumentsrefresh={handleStageDocumentsRefresh}>
+                    </c-candidate-submission-stage-file-requirement>
+                </template>
+
+                <!-- Credentials stage -->
+                <template if:true={isCredentialsComponent}>
+                    <c-candidate-submission-stage-credentials
+                        data-dynamic-stage="true"
+                        stage-key={currentStage}
+                        candidate-id={submissionData.candidateId}
+                        job-applicant-id={submissionData.jobApplicantId}
+                        submission-record-id={submissionRecordId}
+                        selected-document-id={currentStageDocumentId}
+                        excluded-document-ids={currentStageExcludedIds}
+                        onselectionchange={handleFileStageSelectionChange}
+                        ondocumentsrefresh={handleStageDocumentsRefresh}>
+                    </c-candidate-submission-stage-credentials>
+                </template>
+
+                <!-- Confidential Info stage -->
+                <template if:true={isConfidentialInfoComponent}>
+                    <c-candidate-submission-confidential
+                        data-dynamic-stage="true"
+                        stage-key={currentStage}
+                        stage-name={currentStageName}
+                        candidate-id={submissionData.candidateId}
+                        submission-id={submissionRecordId}
+                        document-id={currentStageDocumentId}
+                        is-read-only={isReadOnly}
+                        save-button-label={currentStageSaveButtonLabel}
+                        onselectionchange={handleFileStageSelectionChange}>
+                    </c-candidate-submission-confidential>
+                </template>
+
+                <!-- Flow stage -->
+                <template if:true={isFlowComponent}>
+                    <lightning-flow
+                        data-dynamic-stage="true"
+                        flow-api-name={_currentFlowApiName}
+                        flow-input-variables={flowInputVariables}
+                        onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </template>
+
+                <!-- Review & Submit: dedicated block (unique interface — PDF merge, preview) -->
+                <template if:true={isReviewStage}>
+                    <c-candidate-submission-stage-review
+                        candidate-id={submissionData.candidateId}
+                        job-applicant-id={submissionData.jobApplicantId}
+                        submission-record-id={submissionRecordId}
+                        documents={submissionData.documents}
+                        stages={stages}
+                        pre-selected-resume-id={preSelectedResumeId}
+                        pre-selected-resume-name={preSelectedResumeName}
+                        pre-selected-resume-attachment-id={preSelectedResumeAttachmentId}
+                        default-attachment-mode={defaultAttachmentMode}
+                        onmergedchange={handleReviewMergedChange}
+                        ondocumentremove={handleDocumentRemove}
+                        ondocumentsrefresh={handleStageDocumentsRefresh}>
+                    </c-candidate-submission-stage-review>
+                </template>
+
+            </div><!-- /cs-card-body -->
+
+            <!-- ── Footer ── -->
+            <div class="cs-footer">
+                <div class="cs-footer-left">
+                    <!-- Start Over: shown on all stages -->
+                    <lightning-button
+                        label="Start Over"
+                        icon-name="utility:refresh"
+                        variant="destructive-text"
+                        title="Clear all saved data and start fresh (your Resume selection is kept)"
+                        onclick={handleStartOverClick}
+                        style="margin-right: 8px;">
+                    </lightning-button>
+                    <template if:false={isResumeStage}>
+                        <lightning-button label="Back" icon-name="utility:back"
+                                          variant="neutral" onclick={handlePrevious}>
+                        </lightning-button>
+                    </template>
+                </div>
+                <div class="cs-footer-right">
+                    <template if:false={isReviewStage}>
+                        <template if:false={isFlowComponent}>
+                            <lightning-button label="Next Stage" variant="brand"
+                                              icon-name="utility:forward" icon-position="right"
+                                              onclick={handleNext}>
+                            </lightning-button>
+                        </template>
+                    </template>
+                    <template if:true={isReviewStage}>
+                        <template for:each={reviewButtons} for:item="btn">
+                            <lightning-button key={btn.apiName}
+                                              label={btn.label}
+                                              variant={btn.cssClass}
+                                              icon-name={btn.icon}
+                                              data-action={btn.event}
+                                              onclick={handleDynamicSubmit}
+                                              class="slds-m-left_x-small">
+                            </lightning-button>
+                        </template>
+                    </template>
+                </div>
+            </div>
+
+        </div><!-- /cs-card -->
+
+        <!-- ── Validation Modal ── -->
+        <template if:true={showValidationModal}>
+            <div class="cs-modal-backdrop">
+                <div class="cs-modal">
+                    <div class="cs-modal-header">
+                        <h2 class="cs-modal-title">Incomplete Submission</h2>
+                        <button class="cs-modal-close" onclick={closeValidationModal}>
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="cs-modal-body">
+                        <p class="cs-modal-desc">You are missing the following items. Do you wish to still submit internally?</p>
+                        <ul class="cs-missing-list">
+                            <template for:each={missingItems} for:item="item">
+                                <li key={item}>{item}</li>
+                            </template>
+                        </ul>
+                    </div>
+                    <div class="cs-modal-footer">
+                        <button class="cs-modal-cancel" onclick={closeValidationModal}>Cancel</button>
+                        <button class="cs-modal-proceed" onclick={handleProceedSubmit}>Proceed to Internal Submission</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── Start Over Confirmation Modal ── -->
+        <template if:true={showStartOverConfirm}>
+            <div class="cs-modal-backdrop">
+                <div class="cs-modal">
+                    <div class="cs-modal-header">
+                        <h2 class="cs-modal-title">Start Over?</h2>
+                        <button class="cs-modal-close" onclick={handleStartOverCancel}>
+                            <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="cs-modal-body">
+                        <p class="cs-modal-desc">
+                            This will <strong>delete</strong> the current submission record and clear
+                            all saved stage data (References, Credentials, BLS, etc.).
+                            Your selected <strong>Resume will be kept</strong>.
+                            This action cannot be undone.
+                        </p>
+                    </div>
+                    <div class="cs-modal-footer">
+                        <button class="cs-modal-cancel" onclick={handleStartOverCancel}>Cancel</button>
+                        <button class="cs-modal-proceed" onclick={handleStartOverConfirm}
+                                style="background:#dc2626;">
+                            Yes, Start Over
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </div><!-- /cs-wrapper -->
+
+    <!-- ── Email Modal (outside wrapper so position:fixed is not clipped) ── -->
+    <template if:true={showEmailModal}>
+        <c-candidate-submission-email-modal
+            record-id={submissionRecordId}
+            email-action-label={emailModalHeader}
+            to-recipients={emailToRecipients}
+            is-combine-enabled={isCombineEnabled}
+            merged-attachment-id={mergedPdfAttachmentId}
+            individual-doc-ids={individualDocIds}
+            onclose={closeEmailModal}
+            onsend={handleSendEmailFromModal}>
+        </c-candidate-submission-email-modal>
+    </template>
+
+</template>

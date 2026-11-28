@@ -1,0 +1,99 @@
+<apex:page controller="ConfidentialInfoPdfController"
+           renderAs="pdf"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           applyBodyTag="false"
+           docType="html-5.0">
+    <head>
+        <style type="text/css">
+            @page {
+                size: A4 portrait;
+                margin: 0.5in;
+                @bottom-center {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 9px;
+                    color: #94a3b8;
+                }
+            }
+            body {
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                color: #1e293b;
+                background-color: #ffffff;
+                font-size: 11px;
+                margin: 0;
+                padding: 0;
+            }
+            .info-card {
+                page-break-inside: avoid;
+                margin-bottom: 25px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                overflow: hidden;
+            }
+            .header-banner {
+                background-color: #0f172a;
+                color: #ffffff;
+                padding: 10px 15px;
+                text-align: left;
+            }
+            .header-title {
+                font-size: 14px;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 3px;
+            }
+            .header-subtitle {
+                font-size: 10px;
+                color: #cbd5e1;
+            }
+            .info-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .info-td {
+                width: 50%;
+                vertical-align: top;
+                padding: 12px 15px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .info-td.left-col {
+                border-right: 1px solid #e2e8f0;
+            }
+            .field-label {
+                font-size: 9px;
+                font-weight: bold;
+                color: #64748b;
+                margin-bottom: 2px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+            .field-value {
+                color: #0f172a;
+                font-size: 11px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="info-card">
+            <div class="header-banner">
+                <div class="header-title">
+                    <apex:outputText value="{!UPPER(pageHeading)}" />
+                </div>
+            </div>
+            
+            <table class="info-table">
+                <apex:repeat value="{!fields}" var="f">
+                    <tr>
+                        <td class="info-td left-col" colspan="2">
+                            <div class="field-label">{!f.label}</div>
+                            <div class="field-value">{!f.value}</div>
+                        </td>
+                    </tr>
+                </apex:repeat>
+            </table>
+        </div>
+    </body>
+</apex:page>

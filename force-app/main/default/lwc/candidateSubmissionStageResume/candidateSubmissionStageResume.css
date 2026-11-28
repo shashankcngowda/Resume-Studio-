@@ -1,0 +1,19 @@
+.cs-preselected-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.cs-preselected-resume {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: none;
+}
+
+@media (max-width: 700px) {
+    .cs-preselected-layout {
+        grid-template-columns: 1fr;
+    }
+}

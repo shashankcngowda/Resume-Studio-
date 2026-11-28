@@ -1,0 +1,260 @@
+<template>
+    <div class="csr-premium-backdrop"></div>
+    <section role="dialog" class="csr-premium-modal">
+        
+        <!-- Header -->
+        <header class="csr-pm-header">
+            <div class="csr-pm-header-bg"></div>
+            <div class="csr-pm-header-content">
+                <div class="csr-pm-icon">
+                    <lightning-icon icon-name="utility:email" size="small" variant="inverse"></lightning-icon>
+                </div>
+                <div class="csr-pm-titles">
+                    <h2>{emailActionLabel}</h2>
+                    <p>Configure and review your submission email</p>
+                </div>
+                <button class="csr-pm-close" onclick={closeEmailModal} title="Close">✕</button>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="csr-pm-body">
+            <template if:true={isUpdating}>
+                <div class="csr-pm-loader">
+                    <div class="csr-pm-spinner"></div>
+                    <span>Loading data...</span>
+                </div>
+            </template>
+
+            <!-- Template Pickers -->
+            <div class="csr-pm-grid-2">
+                <div class="csr-pm-field">
+                    <label>Template Folder</label>
+                    <div class="csr-pm-select-wrap">
+                        <select data-id="folder-select" onchange={handleFolderChange} class="csr-pm-select">
+                            <option value="" disabled selected>Select a folder...</option>
+                            <template for:each={templateFolders} for:item="folder">
+                                <option key={folder.value} value={folder.value}>{folder.label}</option>
+                            </template>
+                        </select>
+                        <span class="csr-pm-select-arrow"></span>
+                    </div>
+                </div>
+                <div class="csr-pm-field">
+                    <label>Email Template</label>
+                    <div class="csr-pm-select-wrap">
+                        <select data-id="template-select" onchange={handleTemplateChange} class="csr-pm-select" disabled={isTemplatePickerDisabled}>
+                            <option value="" disabled selected>Select a template...</option>
+                            <template for:each={folderTemplates} for:item="tpl">
+                                <option key={tpl.value} value={tpl.value}>{tpl.label}</option>
+                            </template>
+                        </select>
+                        <span class="csr-pm-select-arrow"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recipients Block -->
+            <div class="csr-pm-recipients-card">
+                
+                <!-- TO -->
+                <div class="csr-pm-rec-row">
+                    <div class="csr-pm-rec-label">To</div>
+                    <div class="csr-pm-rec-field-col">
+                        <div class="csr-pm-input-wrapper">
+                            <div class="csr-pm-pills-container">
+                                <template for:each={toRecipients} for:item="pill" for:index="index">
+                                    <div key={pill.email} class="csr-pm-pill">
+                                        <span class="csr-pm-pill-name">{pill.name}</span>
+                                        <span class="csr-pm-pill-email">&lt;{pill.email}&gt;</span>
+                                        <button data-field="to" data-index={index} onclick={handleRemovePill}>✕</button>
+                                    </div>
+                                </template>
+                            </div>
+                            <input type="text" data-field="to" placeholder="Type name or email..." autocomplete="off"
+                                   onfocus={handleRecipientFocus} onblur={handleRecipientBlur}
+                                   oninput={handleRecipientSearch} onkeydown={handleRecipientKeydown} />
+                            <!-- Contact Dropdown -->
+                            <template if:true={showContactSuggestionsTo}>
+                                <div class="csr-pm-dropdown">
+                                    <template if:true={isSearchingContacts}>
+                                        <div class="csr-pm-dropdown-empty">
+                                            <div class="csr-pm-spinner-small"></div> Searching directory...
+                                        </div>
+                                    </template>
+                                    <template if:false={isSearchingContacts}>
+                                        <template if:true={hasContactSuggestions}>
+                                            <template for:each={contactSuggestions} for:item="contact">
+                                                <div key={contact.Id} class="csr-pm-contact-item" data-id={contact.Id} data-name={contact.Name} data-email={contact.Email} onmousedown={handleContactSelect}>
+                                                    <div class="csr-pm-avatar">{contact.initials}</div>
+                                                    <div class="csr-pm-contact-info">
+                                                        <div class="csr-pm-contact-name">{contact.Name}</div>
+                                                        <div class="csr-pm-contact-email">{contact.Email}</div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={hasContactSuggestions}>
+                                            <div class="csr-pm-dropdown-empty">
+                                                No matches found. Press Enter to use as email.
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CC -->
+                <div class="csr-pm-rec-row">
+                    <div class="csr-pm-rec-label">Cc</div>
+                    <div class="csr-pm-rec-field-col">
+                        <div class="csr-pm-input-wrapper">
+                            <div class="csr-pm-pills-container">
+                                <template for:each={ccRecipients} for:item="pill" for:index="index">
+                                    <div key={pill.email} class="csr-pm-pill">
+                                        <span class="csr-pm-pill-name">{pill.name}</span>
+                                        <span class="csr-pm-pill-email">&lt;{pill.email}&gt;</span>
+                                        <button data-field="cc" data-index={index} onclick={handleRemovePill}>✕</button>
+                                    </div>
+                                </template>
+                            </div>
+                            <input type="text" data-field="cc" placeholder="Type name or email..." autocomplete="off"
+                                   onfocus={handleRecipientFocus} onblur={handleRecipientBlur}
+                                   oninput={handleRecipientSearch} onkeydown={handleRecipientKeydown} />
+                            <!-- Contact Dropdown -->
+                            <template if:true={showContactSuggestionsCc}>
+                                <div class="csr-pm-dropdown">
+                                    <template if:true={isSearchingContacts}>
+                                        <div class="csr-pm-dropdown-empty">
+                                            <div class="csr-pm-spinner-small"></div> Searching directory...
+                                        </div>
+                                    </template>
+                                    <template if:false={isSearchingContacts}>
+                                        <template if:true={hasContactSuggestions}>
+                                            <template for:each={contactSuggestions} for:item="contact">
+                                                <div key={contact.Id} class="csr-pm-contact-item" data-id={contact.Id} data-name={contact.Name} data-email={contact.Email} onmousedown={handleContactSelect}>
+                                                    <div class="csr-pm-avatar">{contact.initials}</div>
+                                                    <div class="csr-pm-contact-info">
+                                                        <div class="csr-pm-contact-name">{contact.Name}</div>
+                                                        <div class="csr-pm-contact-email">{contact.Email}</div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={hasContactSuggestions}>
+                                            <div class="csr-pm-dropdown-empty">
+                                                No matches found. Press Enter to use as email.
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BCC -->
+                <div class="csr-pm-rec-row">
+                    <div class="csr-pm-rec-label">Bcc</div>
+                    <div class="csr-pm-rec-field-col">
+                        <div class="csr-pm-input-wrapper">
+                            <div class="csr-pm-pills-container">
+                                <template for:each={bccRecipients} for:item="pill" for:index="index">
+                                    <div key={pill.email} class="csr-pm-pill">
+                                        <span class="csr-pm-pill-name">{pill.name}</span>
+                                        <span class="csr-pm-pill-email">&lt;{pill.email}&gt;</span>
+                                        <button data-field="bcc" data-index={index} onclick={handleRemovePill}>✕</button>
+                                    </div>
+                                </template>
+                            </div>
+                            <input type="text" data-field="bcc" placeholder="Type name or email..." autocomplete="off"
+                                   onfocus={handleRecipientFocus} onblur={handleRecipientBlur}
+                                   oninput={handleRecipientSearch} onkeydown={handleRecipientKeydown} />
+                            <!-- Contact Dropdown -->
+                            <template if:true={showContactSuggestionsBcc}>
+                                <div class="csr-pm-dropdown">
+                                    <template if:true={isSearchingContacts}>
+                                        <div class="csr-pm-dropdown-empty">
+                                            <div class="csr-pm-spinner-small"></div> Searching directory...
+                                        </div>
+                                    </template>
+                                    <template if:false={isSearchingContacts}>
+                                        <template if:true={hasContactSuggestions}>
+                                            <template for:each={contactSuggestions} for:item="contact">
+                                                <div key={contact.Id} class="csr-pm-contact-item" data-id={contact.Id} data-name={contact.Name} data-email={contact.Email} onmousedown={handleContactSelect}>
+                                                    <div class="csr-pm-avatar">{contact.initials}</div>
+                                                    <div class="csr-pm-contact-info">
+                                                        <div class="csr-pm-contact-name">{contact.Name}</div>
+                                                        <div class="csr-pm-contact-email">{contact.Email}</div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={hasContactSuggestions}>
+                                            <div class="csr-pm-dropdown-empty">
+                                                No matches found. Press Enter to use as email.
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attachments -->
+            <template if:true={hasAttachments}>
+                <div class="csr-pm-field" style="margin-bottom: 1rem;">
+                    <label>Attachments</label>
+                    <div class="csr-pm-attachments-container">
+                        <template for:each={attachments} for:item="att">
+                            <div key={att.id} class="csr-pm-attachment-pill">
+                                <lightning-icon icon-name="doctype:attachment" size="x-small"></lightning-icon>
+                                <span class="csr-pm-attachment-name" title={att.name}>{att.name}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Email Content -->
+            <div class="csr-pm-field" style="margin-bottom: 1rem;">
+                <label>Subject</label>
+                <input type="text" class="csr-pm-input" value={emailSubject} oninput={handleSubjectChange} placeholder="Email subject..." />
+            </div>
+
+            <div class="csr-pm-field">
+                <label>Message</label>
+                <div class="csr-pm-rich-text-wrap">
+                    <lightning-input-rich-text></lightning-input-rich-text>
+                </div>
+            </div>
+
+            <template if:true={showReviewerNotes}>
+                <!-- Reviewer Notes -->
+                <div class="csr-pm-notes-box">
+                    <div class="csr-pm-notes-header">
+                        <lightning-icon icon-name="utility:note" size="xx-small"></lightning-icon>
+                        <span>Internal Reviewer Notes</span>
+                        <span class="csr-pm-badge-internal">Saved to Record</span>
+                    </div>
+                    <textarea class="csr-pm-textarea" placeholder="Add private notes explaining the decision (required for rejections)..." oninput={handleCommentChange}>{comments}</textarea>
+                </div>
+            </template>
+        </div>
+
+        <footer class="csr-pm-footer">
+            <lightning-button label="Cancel" variant="neutral" onclick={closeEmailModal}></lightning-button>
+            <template if:true={isSendingEmail}>
+                <lightning-button label="Sending..." variant="brand" disabled="true"></lightning-button>
+            </template>
+            <template if:false={isSendingEmail}>
+                <lightning-button label="Send &amp; Update Status" variant="brand" icon-name="utility:arrow_right" icon-position="right" onclick={handleSendEmail}></lightning-button>
+            </template>
+        </footer>
+
+    </section>
+</template>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage_Key__c</fullName>
+    <description>The unique backend identifier for this stage (e.g., BLS_Card, Resume). This must not contain spaces and is used directly in Apex and JSON mapping.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <inlineHelpText>The unique backend identifier for this stage (e.g., BLS_Card, Resume). This must not contain spaces and is used directly in Apex and JSON mapping.</inlineHelpText>
+    <label>Stage Key</label>
+    <length>50</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

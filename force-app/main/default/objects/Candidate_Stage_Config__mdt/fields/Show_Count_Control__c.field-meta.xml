@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Count_Control__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If checked, allows recruiters to specify the number of documents required for this stage using a count control.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Check this box to display the document count controls (+/-) for this stage in the template builders.</inlineHelpText>
+    <label>Show Count Control</label>
+    <type>Checkbox</type>
+</CustomField>

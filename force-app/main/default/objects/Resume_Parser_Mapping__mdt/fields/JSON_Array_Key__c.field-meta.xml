@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JSON_Array_Key__c</fullName>
+    <description>The key of the JSON array this field belongs to (e.g. workExperience). Used for grouping child records.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>JSON Array Key</label>
+    <required>false</required>
+    <length>255</length>
+    <type>Text</type>
+</CustomField>

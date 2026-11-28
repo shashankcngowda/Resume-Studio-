@@ -1,0 +1,43 @@
+<p>Hi <strong>{{{Contact.FirstName}}}</strong>,</p>
+
+<p>
+    Great news! The candidate package has been reviewed and <strong>approved</strong>.
+    We have officially submitted the candidate's profile and all supporting documents to the client.
+    The next steps will be coordinated by the hiring team.
+</p>
+
+<p><strong>Submission Details</strong></p>
+
+<p>
+    <strong>Candidate:</strong> {{{Candidate_Submission__c.Candidate__r.Name}}}
+</p>
+
+<p>
+    <strong>Job Position:</strong> {{{Candidate_Submission__c.Job__r.Name}}}
+</p>
+
+<p>
+    <strong>Submission #:</strong> {{{Candidate_Submission__c.Name}}}
+</p>
+
+<p>
+    <strong>Status:</strong> {{{Candidate_Submission__c.Approval_Status__c}}}
+</p>
+
+<p><strong>Submission Progress</strong></p>
+
+<ul>
+    <li>✓ Submitted</li>
+    <li>✓ Reviewed</li>
+    <li>✓ Approved</li>
+    <li>→ Client Review</li>
+</ul>
+
+<p>
+    <a href="{{{Candidate_Submission__c.Id}}}">View Full Submission</a>
+</p>
+
+<p>
+    This is an automated notification from <strong>Resume Studio Pro</strong>.
+    Please do not reply directly. Contact your account manager with any questions.
+</p>

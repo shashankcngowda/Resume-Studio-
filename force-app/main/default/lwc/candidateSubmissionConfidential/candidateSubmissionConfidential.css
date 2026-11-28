@@ -1,0 +1,154 @@
+/* ── Two-column layout ───────────────────────────────────────── */
+.cs-stage-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+    align-items: stretch;
+    padding: 0;
+    min-height: 400px;
+}
+
+/* ── Left column: form ───────────────────────────────────────── */
+.cs-stage-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* Do NOT use overflow-y: auto here — it clips the focus ring/shadow
+       on lightning-input when the field is focused. */
+    overflow: visible;
+    padding-right: 8px;
+}
+
+.cs-stage-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 8px 0;
+}
+
+.cs-spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+/* ── Right column: PDF preview ───────────────────────────────── */
+.cs-stage-right {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 500px;
+    height: 65vh;
+    transition: all 0.3s ease;
+}
+
+.cs-stage-right-expanded {
+    /* default: show the right panel */
+}
+
+.cs-stage-right-collapsed {
+    display: none;
+}
+
+.cs-stage-right-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fafafa;
+    flex-shrink: 0;
+}
+
+.cs-stage-right-title-container {
+    display: flex;
+    align-items: center;
+}
+
+.cs-stage-right-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cs-stage-right-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cs-pdf-preview-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-pdf-iframe {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.cs-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    height: 100%;
+    color: #9ca3af;
+}
+
+.cs-empty-state-icon {
+    opacity: 0.4;
+}
+
+.cs-empty-state-text {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.5;
+    max-width: 220px;
+}
+
+/* ── Input / Textarea field overrides ───────────────────────── */
+.cs-input-field {
+    width: 100%;
+    display: block;
+}
+
+/* Override SLDS design tokens so inputs look polished */
+.cs-input-field {
+    --sds-c-input-color-background: #ffffff;
+    --sds-c-input-color-border: #d1d5db;
+    --sds-c-input-color-border-focus: #0176d3;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-text-color: #111827;
+
+    --sds-c-textarea-color-background: #ffffff;
+    --sds-c-textarea-color-border: #d1d5db;
+    --sds-c-textarea-color-border-focus: #0176d3;
+    --sds-c-textarea-radius-border: 8px;
+    --sds-c-textarea-text-color: #111827;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 700px) {
+    .cs-stage-content {
+        grid-template-columns: 1fr;
+    }
+    .cs-stage-right {
+        min-height: 300px;
+        height: 50vh;
+    }
+}

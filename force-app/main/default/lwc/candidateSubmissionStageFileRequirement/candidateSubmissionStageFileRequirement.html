@@ -1,0 +1,251 @@
+<template>
+    <c-candidate-submission-stage-base stage-key={stageKey}>
+        <div class="cs-stage-header-row">
+            <div class="cs-stage-label-group">
+                <h2 class="cs-stage-heading">Select {stageLabel}</h2>
+                <template if:true={hasSelectedInStage}>
+                    <span class="cs-selected-badge">{selectedCountLabel}</span>
+                </template>
+            </div>
+            <div class="cs-stage-meta-group">
+                <lightning-button-icon
+                    icon-name={stageFilesCollapseButtonIcon}
+                    alternative-text={stageFilesCollapseButtonTitle}
+                    title={stageFilesCollapseButtonTitle}
+                    onclick={toggleStageFilesPanel}
+                    class="cs-collapse-toggle"
+                    variant="border-filled"
+                    size="small">
+                </lightning-button-icon>
+            </div>
+        </div>
+
+        <div class={twoColClass}>
+            <!-- LEFT COLUMN -->
+            <template if:false={isStageFilesCollapsed}>
+                <div class="cs-files-col">
+
+                    <!-- Existing Files Section (TOP) -->
+                    <div class="cs-existing-files-section">
+                        <div class="cs-existing-files-header" onclick={toggleExistingFiles}>
+                            <div class="cs-existing-files-title-group">
+                                <lightning-icon icon-name="utility:attach" size="x-small"></lightning-icon>
+                                <span class="cs-existing-files-title">Existing Files</span>
+                                <template if:true={hasDocuments}>
+                                    <span class="cs-existing-badge">{documentCount}</span>
+                                </template>
+                            </div>
+                            <lightning-icon
+                                icon-name={existingFilesChevron}
+                                size="x-small"
+                                class="cs-chevron-icon">
+                            </lightning-icon>
+                        </div>
+
+                        <template if:true={isExistingFilesOpen}>
+                            <template if:true={hasDocuments}>
+                                <div class="cs-file-list">
+                                    <template for:each={currentStageDocuments} for:item="doc">
+                                        <div
+                                            key={doc.contentDocumentId}
+                                            class={doc.rowClass}
+                                            data-id={doc.contentDocumentId}
+                                            data-versionid={doc.latestVersionId}
+                                            data-title={doc.displayTitle}
+                                            onclick={handleFileRowClick}
+                                            style="cursor: pointer;"
+                                        >
+                                            <div class="cs-file-icon-wrap">
+                                                <span class="cs-pdf-fold"></span>
+                                                <span class="cs-pdf-label">{doc.fileTypeBadge}</span>
+                                            </div>
+                                            <div class="cs-file-info">
+                                                <div class="cs-file-name-row">
+                                                    <span class="cs-file-name" title={doc.displayTitle}>{doc.displayTitle}</span>
+                                                </div>
+                                                <div class="cs-file-meta">
+                                                    <span class="cs-meta-item">
+                                                        <lightning-icon icon-name="utility:file" size="xx-small"></lightning-icon>
+                                                        {doc.formattedSize}
+                                                    </span>
+                                                    <span class="cs-meta-item">
+                                                        <lightning-icon icon-name="utility:clock" size="xx-small"></lightning-icon>
+                                                        Uploaded {doc.formattedDate}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="cs-file-actions">
+                                                <div class={doc.checkmarkClass}></div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template if:false={hasDocuments}>
+                                <div class="cs-empty-state">
+                                    <lightning-icon icon-name="utility:inbox" size="large"></lightning-icon>
+                                    <p class="cs-empty-title">No documents on file</p>
+                                    <p class="cs-empty-body">Upload files using the panel below to add them to this candidate's profile.</p>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+
+                    <!-- Upload Panel (BOTTOM) -->
+                    <div class={uploadPanelClass}>
+                        <template if:true={isUploading}>
+                            <div class="cs-upload-progress">
+                                <lightning-spinner size="small" alternative-text="Uploading..."></lightning-spinner>
+                                <span>Uploading files...</span>
+                            </div>
+                        </template>
+                        <template if:false={isUploading}>
+                            <div class="cs-upload-drop-zone" onclick={handleChooseFiles}>
+                                <div class="cs-upload-icon-wrap">
+                                    <lightning-icon icon-name="utility:upload" size="medium"></lightning-icon>
+                                </div>
+                                <p class="cs-upload-title">Upload New Files</p>
+                                <p class="cs-upload-sub">Drag and drop your PDF or Image documents<br/>here or use the button below</p>
+                            </div>
+                            <button class="cs-choose-files-btn" onclick={handleChooseFiles}>Choose Files</button>
+                            <p class="cs-max-note">MAX FILE SIZE: 10MB</p>
+                        </template>
+                        <input
+                            type="file"
+                            class="cs-hidden-file-input"
+                            accept=".pdf,.png,.jpg,.jpeg"
+                            multiple
+                            onchange={handleFileInputChange}
+                        />
+                    </div>
+
+                    <!-- Questionnaire Panel (ONLY for Professional License Verification) -->
+                    <template if:true={isProfessionalLicenseVerification}>
+                        <div class="cs-questionnaire-pane" style="margin-top: 1rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px; background: white;">
+                            <h3 style="font-weight: 600; margin-bottom: 0.75rem; font-size: 14px;">License Status</h3>
+                            <lightning-radio-group
+                                name="licenseOption"
+                                label="Please select one option"
+                                options={licenseOptions}
+                                value={licenseOption}
+                                onchange={handleLicenseOptionChange}
+                                required>
+                            </lightning-radio-group>
+
+                            <template if:true={showAppliedDate}>
+                                <lightning-input 
+                                    type="date" 
+                                    label="Date Applied" 
+                                    value={appliedDate} 
+                                    onchange={handleAppliedDateChange} 
+                                    style="margin-top: 0.5rem;" 
+                                    required>
+                                </lightning-input>
+                            </template>
+                            
+                            <template if:true={showBoardDate}>
+                                <lightning-input 
+                                    type="date" 
+                                    label="Date signed up for boards/jurisprudence" 
+                                    value={boardDate} 
+                                    onchange={handleBoardDateChange} 
+                                    style="margin-top: 0.5rem;" 
+                                    required>
+                                </lightning-input>
+                            </template>
+
+                            <template if:true={questionnaireError}>
+                                <div style="color: #dc2626; margin-top: 0.5rem; font-size: 13px;">{questionnaireError}</div>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+
+            <!-- RIGHT COLUMN: Preview -->
+            <div class={rightColClass}>
+
+                <!-- Questionnaire preview when radio option selected -->
+                <template if:true={showQuestionnairePreview}>
+                    <div style="background: white; border: 1px solid var(--cs-border); border-radius: 12px; overflow: hidden; flex-shrink: 0; margin-bottom: 1rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.5rem 1rem; border-bottom: 1px solid var(--cs-border); background: #fafafa;">
+                            <span style="font-weight: 600; color: var(--cs-text-main);">License Status Summary</span>
+                            <lightning-icon icon-name="utility:check" size="x-small" style="color: #22c55e;"></lightning-icon>
+                        </div>
+                        <div style="padding: 1rem; background: #fafafa;">
+                            <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 1rem;">
+                                <div style="font-size: 13px; font-weight: 700; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Professional License Verification</div>
+                                <template for:each={questionnairePreviewLines} for:item="line">
+                                    <div key={line.label} style="margin-bottom: 0.5rem;">
+                                        <div style="font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;">{line.label}</div>
+                                        <div style="font-size: 13px; color: #1e293b; background: white; border-left: 3px solid #0369a1; padding: 4px 8px; border-radius: 0 4px 4px 0;">{line.value}</div>
+                                    </div>
+                                </template>
+                                <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #bae6fd; font-size: 11px; color: #64748b; display: flex; align-items: center; gap: 6px;">
+                                    <lightning-icon icon-name="utility:info" size="xx-small"></lightning-icon>
+                                    This summary will be auto-attached as a PDF when you proceed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={showFilePreviewPanel}>
+                <template if:true={isPreviewOpen}>
+                    <div class="cs-preview-panel" style="flex: 1;">
+                        <div class="cs-preview-header" style="display:flex; justify-content:space-between; align-items:center; padding: 0.5rem 1rem; border-bottom: 1px solid var(--cs-border);">
+                            <span style="font-weight: 600; color: var(--cs-text-main); text-overflow: ellipsis; overflow: hidden; white-space: nowrap; padding-right: 1rem;" title={previewDocTitle}>{previewDocTitle}</span>
+                            <lightning-button-icon icon-name="utility:close" variant="bare" onclick={handleClearSelection} alternative-text="Clear Selection" title="Clear Selection"></lightning-button-icon>
+                        </div>
+                        <div class="cs-preview-body">
+                            <template if:true={isPreviewLoading}>
+                                <div class="cs-preview-loading">
+                                    <lightning-spinner alternative-text="Loading preview..." size="small"></lightning-spinner>
+                                </div>
+                            </template>
+                            <template if:false={isPreviewLoading}>
+                                <template if:true={previewUrl}>
+                                    <div class="cs-preview-iframe-wrap">
+                                        <!-- Previewable file types (PDF, images) -->
+                                        <template if:false={isNoPreview}>
+                                            <template if:true={useImgPreview}>
+                                                <img src={previewUrl} style="width: 100%; height: 100%; object-fit: contain;" title={previewDocTitle} />
+                                            </template>
+                                            <template if:false={useImgPreview}>
+                                                <iframe src={previewUrl} style="width: 100%; height: 100%; border: none;" title={previewDocTitle}></iframe>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:false={previewUrl}>
+                                    <!-- No previewable URL -->
+                                    <template if:false={isNoPreview}>
+                                        <div class="cs-preview-unavailable">
+                                            Preview unavailable for this file.
+                                        </div>
+                                    </template>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+                </template>
+
+                <template if:false={isPreviewOpen}>
+                    <!-- Default no-file placeholder -->
+                    <template if:false={showQuestionnairePreview}>
+                        <div class="cs-no-preview-placeholder">
+                            <div class="cs-no-preview-icon">
+                                <lightning-icon icon-name="doctype:pdf" size="large"></lightning-icon>
+                            </div>
+                            <p class="cs-no-preview-title">No file selected</p>
+                            <p class="cs-no-preview-body">Click on a file from the list to preview it here.</p>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </c-candidate-submission-stage-base>
+</template>

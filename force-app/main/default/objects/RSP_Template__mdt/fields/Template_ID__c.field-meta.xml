@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Template_ID__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>Internal unique identifier used in LWC logic (e.g. tmpl1, resumeHealthcare1). Must match the id used in rspLayout/rspPreview.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Template ID</label>
+    <length>50</length>
+    <required>true</required>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

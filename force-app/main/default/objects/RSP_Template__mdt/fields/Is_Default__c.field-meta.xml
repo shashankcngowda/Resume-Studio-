@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Default__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If checked, this template will be selected by default when Resume Studio opens.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>If checked, this template will be selected by default when Resume Studio opens.</inlineHelpText>
+    <label>Is Default</label>
+    <type>Checkbox</type>
+</CustomField>

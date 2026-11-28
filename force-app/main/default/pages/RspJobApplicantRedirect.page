@@ -1,0 +1,7 @@
+<apex:page controller="RspJobApplicantRedirectController">
+    <!-- No action on page load (CSRF-safe): the target URL is computed during render and followed client-side -->
+    <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(targetUrl))}">
+        <script>window.location.replace('{!JSENCODE(targetUrl)}');</script>
+    </apex:outputPanel>
+    <apex:pageMessages />
+</apex:page>

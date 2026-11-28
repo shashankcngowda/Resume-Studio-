@@ -1,0 +1,1072 @@
+<template>
+    <div class="dashboard-container">
+
+        <!-- ASSIGNMENTS CARD (now the main Resume Parser header) -->
+        <div class="assignments-card">
+            <div class="assignments-card-header">
+                <h2 class="assignments-card-title">Resume Parser</h2>
+                <div class="assignments-card-actions">
+                    <!-- 1. Settings -->
+                    <lightning-button-icon
+                        icon-name="utility:setup"
+                        size="medium"
+                        variant="border-filled"
+                        alternative-text="Field Settings"
+                        title="Configure visible fields"
+                        onclick={openFieldSettingsModal}
+                        class="settings-icon-btn">
+                    </lightning-button-icon>
+
+                    <!-- 2. Analytics (Icon Only) -->
+                    <lightning-button-icon
+                        icon-name="utility:chart"
+                        size="medium"
+                        variant="border-filled"
+                        alternative-text="Analytics"
+                        title="Parsing Analytics"
+                        onclick={openAnalyticsModal}
+                        class="analytics-icon-btn">
+                    </lightning-button-icon>
+
+                </div>
+            </div>
+            
+            <div class="assignments-card-body">
+                <template if:true={formFieldsLoaded}>
+                    <lightning-record-edit-form object-api-name="Contact">
+                        <div class="assignments-fields-row">
+                            <template for:each={visibleFormFields} for:item="field">
+                                <div key={field.Id} class="assignment-field-item">
+
+                                    <!-- Account Picker -->
+                                    <template if:true={field.isAccount}>
+                                        <lightning-record-picker
+                                            label={field.MasterLabel}
+                                            placeholder="Search Accounts..."
+                                            object-api-name="Account"
+                                            value={selectedAccountId}
+                                            required={field.isRequiredUI}
+                                            onchange={handleAccountChange}>
+                                        </lightning-record-picker>
+                                    </template>
+
+                                    <!-- Job Picker -->
+                                    <template if:true={field.isJob}>
+                                        <lightning-record-picker
+                                            label={field.MasterLabel}
+                                            placeholder="Search Jobs..."
+                                            object-api-name={field.pickerObjectName}
+                                            value={selectedJobId}
+                                            required={field.isRequiredUI}
+                                            onchange={handleJobChange}>
+                                        </lightning-record-picker>
+                                    </template>
+
+                                    <!-- Standard Contact field -->
+                                    <template if:true={field.isStandardNotMulti}>
+                                        <lightning-input-field
+                                            field-name={field.Target_Field__c}
+                                            required={field.isRequiredUI}
+                                            value={field.Default_Value__c}
+                                            variant="label-stacked">
+                                        </lightning-input-field>
+                                    </template>
+
+                                    <!-- Multi-select picklist -->
+                                    <template if:true={field.isMultiSelect}>
+                                        <c-multi-select-combobox
+                                            label={field.MasterLabel}
+                                            required={field.isRequiredUI}
+                                            options={field.picklistOptions}
+                                            value={field.Default_Value__c}
+                                            data-field={field.Target_Field__c}>
+                                        </c-multi-select-combobox>
+                                    </template>
+
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-record-edit-form>
+                </template>
+
+                <!-- Skeleton while loading -->
+                <template if:false={formFieldsLoaded}>
+                    <div class="assignments-fields-row">
+                        <div class="skeleton-field"></div>
+                        <div class="skeleton-field"></div>
+                        <div class="skeleton-field"></div>
+                        <div class="skeleton-field"></div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-main">
+
+            <!-- LEFT COLUMN: DROPZONE -->
+            <section class="dropzone-section">
+                <div class="dropzone-card slds-card">
+                    <div class="slds-card__header slds-grid slds-p-around_small slds-p-bottom_none" style="margin-bottom: 20px;">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            <div class="slds-media__body">
+                                <h2 class="slds-text-heading_small slds-truncate" style="font-weight: 700; color: #032d60;">
+                                    Upload Resumes
+                                </h2>
+                            </div>
+                        </header>
+                    </div>
+                    <div class="slds-card__body slds-p-horizontal_medium slds-p-bottom_medium" style="height: 100%;">
+                        <div class="dropzone" onclick={triggerFileInput} ondragover={handleDragOver} ondragleave={handleDragLeave} ondrop={handleDrop}>
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon-wrapper">
+                                    <lightning-icon icon-name="utility:upload" size="medium" class="dropzone-icon"></lightning-icon>
+                                </div>
+                                <h3 class="dropzone-title">Drag & Drop Resumes Here</h3>
+                                <p class="dropzone-supported">Supported: .zip, .pdf, .doc, .docx, .jpg, .png</p>
+                                <button class="dropzone-browse-btn">Browse Files</button>
+                            </div>
+                            <input type="file" accept=".zip,.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.gif" multiple onchange={handleFileSelect} class="file-input" />
+                        </div>
+                    </div>
+                </div>
+                <template if:true={parseError}>
+                    <div class="error-alert">
+                        ⚠ {parseError}
+                    </div>
+                </template>
+            </section>
+
+            <!-- RIGHT COLUMN: QUEUE LIST -->
+            <section class="queue-section">
+                <div class="queue-header">
+                    <div class="queue-title-area">
+                        <h2>Processing Queue</h2>
+                        <span class="queue-count">{totalCount} files</span>
+                        <template if:true={isCurrentSession}>
+                            <template if:true={showSelectAll}>
+                                <div style="margin-left: 12px; margin-top: 2px;">
+                                    <lightning-input type="checkbox" label="Select All" checked={isSelectAll} onchange={handleSelectAll}></lightning-input>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                    <div class="queue-actions">
+                        <template if:true={showHistoryBtn}>
+                            <lightning-button-menu label="History" alternative-text="History" icon-name="utility:clock"
+                                onselect={handleHistorySelect} menu-alignment="right" class="header-menu-history">
+                                <lightning-menu-item value="current" label="Current Session"
+                                    checked={isCurrentSession}></lightning-menu-item>
+                                <lightning-menu-divider></lightning-menu-divider>
+                                <template for:each={historyDropdownOptions} for:item="opt">
+                                    <lightning-menu-item key={opt.value} value={opt.value} label={opt.label}
+                                        checked={opt.checked}></lightning-menu-item>
+                                </template>
+                            </lightning-button-menu>
+                        </template>
+                        <template if:true={isCurrentSession}>
+                            <div class="modern-actions">
+                                <template if:true={showDuplicateBulkOptions}>
+                                    <lightning-combobox name="bulkDuplicateAction" variant="label-hidden"
+                                        value={bulkDuplicateAction} options={bulkDuplicateOptions}
+                                        onchange={handleBulkDuplicateActionChange} placeholder="Select Action..."
+                                        class="modern-combo">
+                                    </lightning-combobox>
+                                    <lightning-button label="Apply to All" variant="brand-outline"
+                                        icon-name="utility:check" onclick={applyBulkDuplicateAction}></lightning-button>
+                                    <div class="action-divider"></div>
+
+                                    <lightning-button-icon icon-name="utility:multi_select_checkbox"
+                                        alternative-text="Show Only Duplicates" title="Filter Duplicates"
+                                        onclick={toggleDuplicateFilter} variant={duplicateFilterIconVariant}>
+                                    </lightning-button-icon>
+                                </template>
+
+                                <template if:true={showClearBtn}>
+                                    <button class="header-btn header-btn-clear" onclick={clearQueue}
+                                        disabled={isBatchParsing}>
+                                        <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon> Clear
+                                    </button>
+                                </template>
+                                <template if:true={showInstantParseBtn}>
+                                    <button class="header-btn header-btn-instant" onclick={handleContinue}
+                                        disabled={isContinueDisabled}>
+                                        <lightning-icon icon-name="utility:play" size="xx-small"></lightning-icon>
+                                        {parseButtonLabel}
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                        <template if:false={isCurrentSession}>
+                            <div class="modern-actions">
+                                <template if:true={showDuplicateBulkOptions}>
+                                    <lightning-combobox name="bulkDuplicateAction" variant="label-hidden"
+                                        value={bulkDuplicateAction} options={bulkDuplicateOptions}
+                                        onchange={handleBulkDuplicateActionChange} placeholder="Select Action..."
+                                        class="modern-combo">
+                                    </lightning-combobox>
+                                    <lightning-button label="Apply to All" variant="brand-outline"
+                                        icon-name="utility:check" onclick={applyBulkDuplicateAction}></lightning-button>
+                                    <div class="action-divider"></div>
+                                </template>
+                                
+                                <button class="header-btn slds-m-right_small" style="background: #ffffff; border: 1px solid #0176d3; color: #0176d3; --slds-c-icon-color-foreground-default: #0176d3;" onclick={backToCurrentSession}>
+                                    <lightning-icon icon-name="utility:undo" size="xx-small"></lightning-icon> Back to Current
+                                </button>
+                                <lightning-button-icon icon-name="utility:filterList" alternative-text="Show Only Failed"
+                                    title="Filter Failed" onclick={toggleFailedFilter} variant={filterIconVariant}
+                                    class="slds-m-right_small"></lightning-button-icon>
+                                <lightning-button-icon icon-name="utility:copy" alternative-text="Show Only Duplicates"
+                                    title="Filter Duplicates" onclick={toggleDuplicateFilter} variant={duplicateFilterIconVariant}
+                                    class="slds-m-right_small"></lightning-button-icon>
+                                <template if:true={hasFailedFiles}>
+                                    <button class="header-btn header-btn-instant" onclick={handleRetryFailedInstant}>
+                                        Retry Failed
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="queue-list-container">
+                    <template if:false={hasDisplayedQueue}>
+                        <div class="empty-state">
+                            <lightning-icon icon-name="utility:inbox" size="large"
+                                class="empty-state-icon"></lightning-icon>
+                            <template if:true={isCurrentSession}>
+                                <p>Your queue is empty.</p>
+                                <span>Drop files or a ZIP archive on the left to get started.</span>
+                            </template>
+                            <template if:false={isCurrentSession}>
+                                <p>No files in this batch.</p>
+                                <span>Select a different session from the history menu.</span>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={hasDisplayedQueue}>
+                        <div class="queue-list">
+                            <template for:each={displayedQueue} for:item="entry">
+                                <div key={entry.id} class="queue-item">
+                                    <template if:true={isCurrentSession}>
+                                        <div style="margin-top: 2px;">
+                                            <lightning-input type="checkbox" checked={entry.isSelected} data-id={entry.id} onchange={handleRowSelection} variant="label-hidden"></lightning-input>
+                                        </div>
+                                    </template>
+                                    <lightning-icon icon-name={entry.iconName} size="small"
+                                        class="file-icon"></lightning-icon>
+
+                                    <div class="queue-item-details" style="min-width: 0;">
+                                        <p class="queue-item-name">
+                                            {entry.name}</p>
+                                        <template if:true={entry.error}>
+                                            <p class="queue-item-error"
+                                                style="white-space: normal; word-break: break-word;">{entry.error}</p>
+                                        </template>
+                                        <template if:true={entry.formattedDate}>
+                                            <p class="queue-item-error slds-text-color_weak"
+                                                style="color: #747474; font-size: 11px;">{entry.formattedDate}</p>
+                                        </template>
+                                    </div>
+
+                                    <div class="queue-item-status">
+                                        <template if:true={entry.statusIsExtracting}>
+                                            <lightning-spinner size="x-small" variant="brand"
+                                                class="inline-spinner"></lightning-spinner>
+                                            <span class="text-blue">Extracting...</span>
+                                        </template>
+                                        <template if:true={entry.statusIsReading}>
+                                            <span class="text-gray">Reading...</span>
+                                        </template>
+                                        <template if:true={entry.statusIsQueued}>
+                                            <span class="badge badge-queued">Queued</span>
+                                        </template>
+                                        <template if:true={entry.statusIsProcessing}>
+                                            <lightning-spinner size="x-small" variant="brand"
+                                                class="inline-spinner"></lightning-spinner>
+                                            <span class="text-blue">Processing...</span>
+                                        </template>
+                                        <template if:true={entry.statusIsReady}>
+                                            <span class="badge badge-ready">Ready</span>
+                                        </template>
+                                        <template if:true={entry.statusIsParsing}>
+                                            <lightning-spinner size="x-small" variant="brand"
+                                                class="inline-spinner"></lightning-spinner>
+                                            <span class="text-blue">{entry.parsingLabel}</span>
+                                        </template>
+                                        <template if:true={entry.statusIsDone}>
+                                            <span class="badge badge-success">Done</span>
+                                        </template>
+                                        <template if:true={entry.isAwaiting}>
+                                            <span
+                                                class="slds-badge slds-badge_warning slds-m-right_x-small">Awaiting</span>
+                                        </template>
+                                        <template if:true={entry.isFailed}>
+                                            <span class="slds-badge slds-theme_error slds-m-right_x-small">Failed</span>
+                                        </template>
+                                        <template if:true={entry.statusIsDuplicate}>
+                                            <span class="badge badge-warning">Duplicate</span>
+                                            <template if:true={entry.hasMultipleDuplicates}>
+                                                <a href="#" data-id={entry.id} onclick={openMultipleDuplicatesModal}
+                                                    class="existing-link" style="color: #0176d3;">View
+                                                    {entry.duplicateContacts.length} Matches</a>
+                                                <div class="dupe-actions slds-m-left_small">
+                                                    <template lwc:if={showUpdateAction}>
+                                                        <button class="dupe-btn dupe-btn-update" data-id={entry.id}
+                                                            data-action="Update"
+                                                            onclick={handleInlineDuplicateAction}>Update</button>
+                                                    </template>
+                                                    <template lwc:if={showSkipAction}>
+                                                        <button class="dupe-btn dupe-btn-skip" data-id={entry.id}
+                                                            data-action="Skip"
+                                                            onclick={handleInlineDuplicateAction}>Skip</button>
+                                                    </template>
+                                                    <template lwc:if={showAllowAction}>
+                                                        <button class="dupe-btn dupe-btn-allow" data-id={entry.id}
+                                                            data-action="Allow"
+                                                            onclick={handleInlineDuplicateAction}>Allow</button>
+                                                    </template>
+                                                </div>
+                                            </template>
+
+                                            <template if:false={entry.hasMultipleDuplicates}>
+                                                <a if:true={entry.duplicateContactId} href="#"
+                                                    data-id={entry.duplicateContactId} onclick={openCandidate}
+                                                    class="existing-link" style="color: #0176d3;">View Existing</a>
+                                                <div class="dupe-actions slds-m-left_small">
+                                                    <template lwc:if={showUpdateAction}>
+                                                        <button class="dupe-btn dupe-btn-update" data-id={entry.id}
+                                                            data-dupeid={entry.duplicateContactId} data-action="Update"
+                                                            onclick={handleInlineDuplicateAction}>Update</button>
+                                                    </template>
+                                                    <template lwc:if={showSkipAction}>
+                                                        <button class="dupe-btn dupe-btn-skip" data-id={entry.id}
+                                                            data-action="Skip"
+                                                            onclick={handleInlineDuplicateAction}>Skip</button>
+                                                    </template>
+                                                    <template lwc:if={showAllowAction}>
+                                                        <button class="dupe-btn dupe-btn-allow" data-id={entry.id}
+                                                            data-action="Allow"
+                                                            onclick={handleInlineDuplicateAction}>Allow</button>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+
+                                    <template if:true={entry.contactId}>
+                                        <a href={entry.contactUrl} target="_blank" class="open-contact-pill"
+                                            data-id={entry.contactId} onclick={openCandidate}>
+                                            ↗ View
+                                        </a>
+                                    </template>
+                                    <template if:true={entry.hasFieldChanges}>
+                                        <a href="#" class="open-contact-pill view-changes-pill" data-id={entry.logId}
+                                            onclick={openFieldChangesModal} title="View old vs new data">
+                                            View Changes
+                                        </a>
+                                    </template>
+                                    <template if:true={entry.canReparse}>
+                                        <lightning-button-icon icon-name="utility:refresh" variant="bare"
+                                            data-id={entry.id} onclick={reparseFile}
+                                            class="remove-btn slds-m-right_x-small"
+                                            title="Reparse File"></lightning-button-icon>
+                                    </template>
+                                    <template if:true={entry.logId}>
+                                        <lightning-button-icon icon-name="utility:note" variant="bare"
+                                            data-id={entry.logId} onclick={openLog} class="remove-btn"
+                                            title="Open Parser Log"></lightning-button-icon>
+                                    </template>
+                                    <template if:false={entry.isHistory}>
+                                        <template if:false={isBatchParsing}>
+                                            <lightning-button-icon icon-name="utility:clear" variant="bare"
+                                                data-id={entry.id} onclick={removeFile}
+                                                class="remove-btn"></lightning-button-icon>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FIELD SETTINGS MODAL -->
+    <template if:true={isFieldSettingsModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium fs-modal"
+            aria-modal="true">
+            <div class="slds-modal__container fs-modal-container">
+
+                <!-- Header -->
+                <header class="fs-modal-header">
+                    <div class="fs-modal-header-inner">
+                        <lightning-icon icon-name="utility:setup" size="small" class="fs-header-icon"></lightning-icon>
+                        <h2 class="fs-modal-title">Visible Fields Settings</h2>
+                    </div>
+                    <button class="fs-close-btn" onclick={closeFieldSettingsModal} title="Close">
+                        <lightning-icon icon-name="utility:close" size="small" class="fs-close-icon"></lightning-icon>
+                    </button>
+                </header>
+
+                <!-- Column Headers -->
+                <div class="fs-col-headers">
+                    <div class="fs-col-drag"></div>
+                    <div class="fs-col-name">FIELD NAME</div>
+                    <div class="fs-col-order">ORDER</div>
+                    <div class="fs-col-toggle">VISIBLE</div>
+                    <div class="fs-col-toggle">REQUIRED</div>
+                </div>
+
+                <!-- Rows -->
+                <div class="slds-modal__content fs-modal-content">
+                    <template for:each={fieldRows} for:item="row">
+                        <div
+                            key={row.id}
+                            data-id={row.id}
+                            class={row.dragOverClass}
+                            draggable="true"
+                            ondragstart={handleFieldDragStart}
+                            ondragend={handleFieldDragEnd}
+                            ondragover={handleFieldDragOver}
+                            ondragenter={handleFieldDragEnter}
+                            ondragleave={handleFieldDragLeave}
+                            ondrop={handleFieldDrop}>
+
+                            <!-- Drag handle -->
+                            <div class="fs-drag-handle">
+                                <lightning-icon icon-name="utility:drag_and_drop" size="xx-small" class="fs-drag-icon"></lightning-icon>
+                            </div>
+
+                            <!-- Field Name + API -->
+                            <div class="fs-field-name-col">
+                                <span class="fs-field-label">{row.masterLabel}</span>
+                                <span class="fs-field-api">{row.apiName}</span>
+                            </div>
+
+                            <!-- Order badge -->
+                            <div class="fs-order-col">
+                                <span class="fs-order-badge">{row.order}</span>
+                            </div>
+
+                            <!-- Visible toggle -->
+                            <div class="fs-toggle-col">
+                                <label class="fs-toggle-wrap">
+                                    <input
+                                        type="checkbox"
+                                        class="fs-toggle-input"
+                                        checked={row.visible}
+                                        data-id={row.id}
+                                        onchange={handleVisibilityToggle} />
+                                    <span class="fs-toggle-slider"></span>
+                                </label>
+                                <span class="fs-toggle-label">{row.visibleLabel}</span>
+                            </div>
+
+                            <!-- Required toggle -->
+                            <div class="fs-toggle-col">
+                                <label class="fs-toggle-wrap">
+                                    <input
+                                        type="checkbox"
+                                        class="fs-toggle-input"
+                                        checked={row.isRequired}
+                                        data-id={row.id}
+                                        onchange={handleRequiredToggle} />
+                                    <span class="fs-toggle-slider"></span>
+                                </label>
+                                <span class="fs-toggle-label">{row.requiredLabel}</span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Footer -->
+                <footer class="fs-modal-footer">
+                    <lightning-button label="Cancel" onclick={closeFieldSettingsModal}></lightning-button>
+                    <lightning-button label="Save Settings" variant="brand" onclick={saveFieldSettings}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- ANALYTICS MODAL -->
+    <template if:true={isAnalyticsModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_large premium-modal"
+            aria-labelledby="modal-heading-01" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header premium-modal-header">
+                    <button class="slds-button slds-button_icon slds-modal__close premium-close-btn" title="Close"
+                        onclick={closeAnalyticsModal}>
+                        <lightning-icon icon-name="utility:close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate premium-modal-title">
+                        <div class="modal-dot"></div>
+                        Parsing Analytics
+                    </h2>
+                </header>
+                <div class="slds-modal__content premium-modal-content" id="modal-content-id-1">
+                    <template if:true={usageLoading}>
+                        <lightning-spinner size="medium" alternative-text="Refreshing..."></lightning-spinner>
+                    </template>
+
+                    <template if:true={usageError}>
+                        <div class="premium-error">
+                            <lightning-icon icon-name="utility:error" size="medium" variant="error"></lightning-icon>
+                            <h2>{usageError}</h2>
+                        </div>
+                    </template>
+                    <template if:false={usageError}>
+                        <!-- Section 1 -->
+                        <div class="analytics-section-title">Parsing Reliability</div>
+                        <div class="analytics-grid" style="grid-template-columns: repeat(3, 1fr);">
+                            <!-- Success Rate Card -->
+                            <div class="analytics-card rate-card">
+                                <div class="card-icon icon-blue">
+                                    <lightning-icon icon-name="utility:trending" size="small"></lightning-icon>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">Success Rate</div>
+                                    <div class="card-value text-blue">{usageData.successRate}%</div>
+                                    <div class="card-progress-bar-bg slds-m-top_x-small">
+                                        <div class="card-progress-bar-fill bg-blue" style={successRateStyle}></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Success Card -->
+                            <div class="analytics-card success-card">
+                                <div class="card-icon icon-green">
+                                    <lightning-icon icon-name="utility:success" size="small"></lightning-icon>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">Successfully Parsed</div>
+                                    <div class="card-value text-green">{usageData.totalSuccess}</div>
+                                    <div class="card-subtitle">All-time reliable parses</div>
+                                </div>
+                            </div>
+
+                            <!-- Total Failed Card -->
+                            <div class="analytics-card error-card">
+                                <div class="card-icon icon-red">
+                                    <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">Failed Attempts</div>
+                                    <div class="card-value text-red">{usageData.totalFailed}</div>
+                                    <div class="card-subtitle">Requires manual retry</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Queue Status & API Usage -->
+                        <div class="analytics-section-title slds-m-top_large">System Status</div>
+                        <div class="analytics-grid" style="grid-template-columns: repeat(2, 1fr);">
+                            <!-- Active Processing Card -->
+                            <div class="analytics-card warning-card">
+                                <div class="card-icon icon-orange">
+                                    <lightning-icon icon-name="utility:spinner" size="small"></lightning-icon>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">Actively Processing</div>
+                                    <div class="card-value text-orange">{usageData.currentlyProcessing}</div>
+                                    <div class="card-subtitle">Currently in progress</div>
+                                </div>
+                            </div>
+
+                            <!-- Waiting in Queue Card -->
+                            <div class="analytics-card neutral-card">
+                                <div class="card-icon icon-gray">
+                                    <lightning-icon icon-name="utility:clock" size="small"></lightning-icon>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">Waiting in Queue</div>
+                                    <div class="card-value text-gray">{usageData.currentlyQueued}</div>
+                                    <div class="card-subtitle">Pending parse</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open premium-backdrop" role="presentation"></div>
+    </template>
+
+    <!-- REVIEW CHANGES MODAL (Old candidate data vs New resume data) -->
+    <template if:true={isReviewModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium rv-modal" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="rv-header">
+                    <h2 class="rv-title">Review Changes</h2>
+                    <button class="rv-close" onclick={closeReviewModal} title="Close">
+                        <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"></lightning-icon>
+                    </button>
+                </header>
+                <div class="slds-modal__content rv-body">
+                    <div class="rv-info">
+                        <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        Compare the candidate's existing data (Old) with the data from the uploaded resume (New) before updating.
+                    </div>
+
+                    <template if:true={reviewLoading}>
+                        <div class="rv-loading">
+                            <lightning-spinner size="small" variant="brand" alternative-text="Loading"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <template if:false={reviewLoading}>
+                        <template if:true={singleReviewTarget}>
+                            <p class="rv-summary">
+                                <a href={singleReviewTarget.contactUrl} target="_blank">{singleReviewTarget.contactName}</a>
+                                — {singleReviewTarget.summary}
+                            </p>
+                            <template if:true={singleReviewTarget.hasFields}>
+                                <div class="rv-table">
+                                    <div class="rv-row rv-row-head">
+                                        <span class="rv-col-field">Field</span>
+                                        <span class="rv-col-val">Old (Candidate)</span>
+                                        <span class="rv-col-arrow"></span>
+                                        <span class="rv-col-val">New (Resume)</span>
+                                        <span class="rv-col-rule">Rule</span>
+                                    </div>
+                                    <template for:each={singleReviewTarget.fields} for:item="row">
+                                        <div key={row.key} class={row.rowClass}>
+                                            <span class="rv-col-field">
+                                                {row.fieldLabel}
+                                                <span class={row.outcomeClass}>{row.outcome}</span>
+                                                <template if:true={row.isLong}>
+                                                    <a href="#" class="rv-toggle" data-contact={singleReviewTarget.contactId} data-field={row.fieldApi}
+                                                        onclick={handleReviewRowToggle}>{row.toggleLabel}</a>
+                                                </template>
+                                            </span>
+                                            <span class={row.oldClass} title={row.oldDisplay}>{row.oldDisplay}</span>
+                                            <span class="rv-col-arrow">→</span>
+                                            <span class={row.newClass} title={row.newValue}>{row.newValue}</span>
+                                            <span class="rv-col-rule">
+                                                <lightning-combobox variant="label-hidden" options={reviewRuleOptions}
+                                                    value={row.rule} data-contact={singleReviewTarget.contactId}
+                                                    data-field={row.fieldApi} onchange={handleReviewRuleChange}></lightning-combobox>
+                                            </span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template if:false={singleReviewTarget.hasFields}>
+                                <p class="rv-empty">No mapped fields were extracted from the resume for this candidate.</p>
+                            </template>
+                            <template if:true={singleReviewTarget.hasHistory}>
+                                <template for:each={singleReviewTarget.history} for:item="h">
+                                    <div key={h.objectName} class={h.sectionClass}>
+                                        <div class="rv-hist-head">
+                                            <div class="rv-hist-title">
+                                                <span>{h.label}</span>
+                                                <span class={h.outcomeClass}>{h.outcome}</span>
+                                            </div>
+                                            <div class="rv-hist-rule">
+                                                <lightning-combobox variant="label-hidden" options={historyRuleOptions} value={h.rule}
+                                                    data-contact={singleReviewTarget.contactId} data-object={h.objectName} onchange={handleHistoryRuleChange}></lightning-combobox>
+                                            </div>
+                                        </div>
+                                        <div class="rv-hist-cols">
+                                            <div class="rv-hist-col">
+                                                <div class="rv-hist-col-head">{h.oldCountLabel}</div>
+                                                <template if:false={h.hasOld}><p class="rv-empty">No records</p></template>
+                                                <template for:each={h.oldRecords} for:item="r">
+                                                    <div key={r.key} class={r.cardClass}>
+                                                        <div class="rv-hist-summary">
+                                                            <span>{r.summary}</span>
+                                                            <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                        </div>
+                                                        <template if:true={r.hasDetails}>
+                                                            <a href="#" class="rv-toggle" data-contact={singleReviewTarget.contactId} data-key={r.key} onclick={handleHistoryRecordToggle}>{r.toggleLabel}</a>
+                                                        </template>
+                                                        <template if:true={r.expanded}>
+                                                            <dl class="rv-hist-details">
+                                                                <template for:each={r.details} for:item="d">
+                                                                    <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                </template>
+                                                            </dl>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                            <div class="rv-col-arrow rv-hist-arrow">→</div>
+                                            <div class="rv-hist-col">
+                                                <div class="rv-hist-col-head">{h.newCountLabel}</div>
+                                                <template if:false={h.hasNew}><p class="rv-empty">No records</p></template>
+                                                <template for:each={h.newRecords} for:item="r">
+                                                    <div key={r.key} class={r.cardClass}>
+                                                        <div class="rv-hist-summary">
+                                                            <span>{r.summary}</span>
+                                                            <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                        </div>
+                                                        <template if:true={r.hasDetails}>
+                                                            <a href="#" class="rv-toggle" data-contact={singleReviewTarget.contactId} data-key={r.key} onclick={handleHistoryRecordToggle}>{r.toggleLabel}</a>
+                                                        </template>
+                                                        <template if:true={r.expanded}>
+                                                            <dl class="rv-hist-details">
+                                                                <template for:each={r.details} for:item="d">
+                                                                    <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                </template>
+                                                            </dl>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+
+                        <template if:true={hasMultipleReviewTargets}>
+                            <lightning-tabset>
+                                <template for:each={reviewTargets} for:item="target">
+                                    <lightning-tab key={target.contactId} label={target.tabLabel}>
+                                        <p class="rv-summary">
+                                            <a href={target.contactUrl} target="_blank">{target.contactName}</a>
+                                            — {target.summary}
+                                        </p>
+                                        <template if:true={target.hasFields}>
+                                            <div class="rv-table">
+                                                <div class="rv-row rv-row-head">
+                                                    <span class="rv-col-field">Field</span>
+                                                    <span class="rv-col-val">Old (Candidate)</span>
+                                                    <span class="rv-col-arrow"></span>
+                                                    <span class="rv-col-val">New (Resume)</span>
+                                                    <span class="rv-col-rule">Rule</span>
+                                                </div>
+                                                <template for:each={target.fields} for:item="row">
+                                                    <div key={row.key} class={row.rowClass}>
+                                                        <span class="rv-col-field">
+                                                            {row.fieldLabel}
+                                                            <span class={row.outcomeClass}>{row.outcome}</span>
+                                                            <template if:true={row.isLong}>
+                                                                <a href="#" class="rv-toggle" data-contact={target.contactId} data-field={row.fieldApi}
+                                                                    onclick={handleReviewRowToggle}>{row.toggleLabel}</a>
+                                                            </template>
+                                                        </span>
+                                                        <span class={row.oldClass} title={row.oldDisplay}>{row.oldDisplay}</span>
+                                                        <span class="rv-col-arrow">→</span>
+                                                        <span class={row.newClass} title={row.newValue}>{row.newValue}</span>
+                                                        <span class="rv-col-rule">
+                                                            <lightning-combobox variant="label-hidden" options={reviewRuleOptions}
+                                                                value={row.rule} data-contact={target.contactId}
+                                                                data-field={row.fieldApi} onchange={handleReviewRuleChange}></lightning-combobox>
+                                                        </span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <template if:false={target.hasFields}>
+                                            <p class="rv-empty">No mapped fields were extracted from the resume for this candidate.</p>
+                                        </template>
+                                        <template if:true={target.hasHistory}>
+                                            <template for:each={target.history} for:item="h">
+                                                <div key={h.objectName} class={h.sectionClass}>
+                                                    <div class="rv-hist-head">
+                                                        <div class="rv-hist-title">
+                                                            <span>{h.label}</span>
+                                                            <span class={h.outcomeClass}>{h.outcome}</span>
+                                                        </div>
+                                                        <div class="rv-hist-rule">
+                                                            <lightning-combobox variant="label-hidden" options={historyRuleOptions} value={h.rule}
+                                                                data-contact={target.contactId} data-object={h.objectName} onchange={handleHistoryRuleChange}></lightning-combobox>
+                                                        </div>
+                                                    </div>
+                                                    <div class="rv-hist-cols">
+                                                        <div class="rv-hist-col">
+                                                            <div class="rv-hist-col-head">{h.oldCountLabel}</div>
+                                                            <template if:false={h.hasOld}><p class="rv-empty">No records</p></template>
+                                                            <template for:each={h.oldRecords} for:item="r">
+                                                                <div key={r.key} class={r.cardClass}>
+                                                                    <div class="rv-hist-summary">
+                                                                        <span>{r.summary}</span>
+                                                                        <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                                    </div>
+                                                                    <template if:true={r.hasDetails}>
+                                                                        <a href="#" class="rv-toggle" data-contact={target.contactId} data-key={r.key} onclick={handleHistoryRecordToggle}>{r.toggleLabel}</a>
+                                                                    </template>
+                                                                    <template if:true={r.expanded}>
+                                                                        <dl class="rv-hist-details">
+                                                                            <template for:each={r.details} for:item="d">
+                                                                                <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                            </template>
+                                                                        </dl>
+                                                                    </template>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                        <div class="rv-col-arrow rv-hist-arrow">→</div>
+                                                        <div class="rv-hist-col">
+                                                            <div class="rv-hist-col-head">{h.newCountLabel}</div>
+                                                            <template if:false={h.hasNew}><p class="rv-empty">No records</p></template>
+                                                            <template for:each={h.newRecords} for:item="r">
+                                                                <div key={r.key} class={r.cardClass}>
+                                                                    <div class="rv-hist-summary">
+                                                                        <span>{r.summary}</span>
+                                                                        <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                                    </div>
+                                                                    <template if:true={r.hasDetails}>
+                                                                        <a href="#" class="rv-toggle" data-contact={target.contactId} data-key={r.key} onclick={handleHistoryRecordToggle}>{r.toggleLabel}</a>
+                                                                    </template>
+                                                                    <template if:true={r.expanded}>
+                                                                        <dl class="rv-hist-details">
+                                                                            <template for:each={r.details} for:item="d">
+                                                                                <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                            </template>
+                                                                        </dl>
+                                                                    </template>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </lightning-tab>
+                                </template>
+                            </lightning-tabset>
+                        </template>
+                    </template>
+                </div>
+                <footer class="rv-footer">
+                    <lightning-button label="Cancel" onclick={closeReviewModal} class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Update All" variant="brand-outline" onclick={handleReviewUpdateAll}
+                        disabled={disableReviewConfirm} class="slds-m-right_small"
+                        title="Overwrite every field and replace all history with the resume data"></lightning-button>
+                    <lightning-button label="Update" variant="brand" onclick={handleReviewConfirm}
+                        disabled={disableReviewConfirm}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- VIEW CHANGES MODAL (saved old vs new change log) -->
+    <template if:true={isChangesModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium rv-modal" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="rv-header">
+                    <h2 class="rv-title">Updated Fields</h2>
+                    <button class="rv-close" onclick={closeFieldChangesModal} title="Close">
+                        <lightning-icon icon-name="utility:close" size="x-small" variant="inverse"></lightning-icon>
+                    </button>
+                </header>
+                <div class="slds-modal__content rv-body">
+                    <template if:true={changesLoading}>
+                        <div class="rv-loading">
+                            <lightning-spinner size="small" variant="brand" alternative-text="Loading"></lightning-spinner>
+                        </div>
+                    </template>
+                    <template if:false={changesLoading}>
+                        <template if:false={hasChangesEntries}>
+                            <p class="rv-empty">No field changes were recorded for this resume.</p>
+                        </template>
+                        <template for:each={changesEntries} for:item="ce">
+                            <div key={ce.key} class="slds-m-bottom_medium">
+                                <p class="rv-summary">
+                                    <a href={ce.contactUrl} target="_blank">{ce.contactName}</a>
+                                    <span class="rv-date"> — updated {ce.updatedOn}</span>
+                                </p>
+                                <template if:true={ce.hasChanges}>
+                                    <div class="rv-table">
+                                        <div class="rv-row rv-row-head rv-row-3">
+                                            <span class="rv-col-field">Field</span>
+                                            <span class="rv-col-val">Old (Before Update)</span>
+                                            <span class="rv-col-arrow"></span>
+                                            <span class="rv-col-val">New (From Resume)</span>
+                                        </div>
+                                        <template for:each={ce.changes} for:item="c">
+                                            <div key={c.key} class="rv-row rv-row-3">
+                                                <span class="rv-col-field">
+                                                    {c.fieldLabel}
+                                                    <template if:true={c.isLong}>
+                                                        <a href="#" class="rv-toggle" data-key={c.key} onclick={handleChangesRowToggle}>{c.toggleLabel}</a>
+                                                    </template>
+                                                </span>
+                                                <span class={c.oldClass} title={c.oldDisplay}>{c.oldDisplay}</span>
+                                                <span class="rv-col-arrow">→</span>
+                                                <span class={c.newClass} title={c.newValue}>{c.newValue}</span>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:true={ce.hasNothing}>
+                                    <p class="rv-empty">No field values changed — the candidate already had the same data.</p>
+                                </template>
+                                <template if:true={ce.hasHistory}>
+                                    <template for:each={ce.history} for:item="h">
+                                        <div key={h.key} class="rv-hist">
+                                            <div class="rv-hist-head">
+                                                <div class="rv-hist-title">
+                                                    <span>{h.label}</span>
+                                                    <span class="rv-tag rv-tag-update">{h.ruleLabel}</span>
+                                                </div>
+                                            </div>
+                                            <div class="rv-hist-cols">
+                                                <div class="rv-hist-col">
+                                                    <div class="rv-hist-col-head">{h.oldCountLabel}</div>
+                                                    <template if:false={h.hasOld}><p class="rv-empty">No records</p></template>
+                                                    <template for:each={h.oldRecords} for:item="r">
+                                                        <div key={r.key} class={r.cardClass}>
+                                                            <div class="rv-hist-summary">
+                                                                <span>{r.summary}</span>
+                                                                <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                            </div>
+                                                            <template if:true={r.hasDetails}>
+                                                                <a href="#" class="rv-toggle" data-key={r.key} onclick={handleChangesHistoryToggle}>{r.toggleLabel}</a>
+                                                            </template>
+                                                            <template if:true={r.expanded}>
+                                                                <dl class="rv-hist-details">
+                                                                    <template for:each={r.details} for:item="d">
+                                                                        <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                    </template>
+                                                                </dl>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                                <div class="rv-col-arrow rv-hist-arrow">→</div>
+                                                <div class="rv-hist-col">
+                                                    <div class="rv-hist-col-head">{h.newCountLabel}</div>
+                                                    <template if:false={h.hasNew}><p class="rv-empty">No records</p></template>
+                                                    <template for:each={h.newRecords} for:item="r">
+                                                        <div key={r.key} class={r.cardClass}>
+                                                            <div class="rv-hist-summary">
+                                                                <span>{r.summary}</span>
+                                                                <template if:true={r.showStatus}><span class={r.statusClass}>{r.shownLabel}</span></template>
+                                                            </div>
+                                                            <template if:true={r.hasDetails}>
+                                                                <a href="#" class="rv-toggle" data-key={r.key} onclick={handleChangesHistoryToggle}>{r.toggleLabel}</a>
+                                                            </template>
+                                                            <template if:true={r.expanded}>
+                                                                <dl class="rv-hist-details">
+                                                                    <template for:each={r.details} for:item="d">
+                                                                        <div key={d.key} class="rv-hist-detail"><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                                                                    </template>
+                                                                </dl>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+                <footer class="rv-footer">
+                    <lightning-button label="Close" onclick={closeFieldChangesModal}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- MULTIPLE DUPLICATES MODAL WIZARD -->
+    <template if:true={isMultipleDupeModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium custom-dupe-modal">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header"
+                    style="border-radius: 16px 16px 0 0; border-bottom: 1px solid #e4e6ea; padding: 1.5rem; background-color: #ffffff; position: relative;">
+                    <div style="position: absolute; right: 1rem; top: 1.25rem;">
+                        <lightning-button-icon icon-name="utility:close"
+                                               alternative-text="Close"
+                                               variant="bare"
+                                               size="large"
+                                               title="Close"
+                                               onclick={closeMultipleDupeModal}></lightning-button-icon>
+                    </div>
+                    <h2 class="slds-text-heading_medium slds-hyphenate"
+                        style="font-weight: 700; color: #032d60; font-size: 1.25rem; margin: 0;">Resolve Duplicates</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium"
+                    style="min-height: 200px; display: flex; flex-direction: column; background: #ffffff;">
+
+
+                    <div class="slds-m-bottom_small">
+                        <p style="color: #444444; font-size: 13px;">To merge duplicates, choose up to 3 people. Then
+                            click Next and choose the fields to keep.</p>
+                    </div>
+
+                    <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title" style="background: transparent;">
+                            <span class="slds-truncate slds-p-horizontal_small"
+                                style="font-size: 16px; color: #181818;">
+                                <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                    class="slds-m-right_x-small"></lightning-icon>
+                                People ({currentMultipleDupesData.length})
+                            </span>
+                        </h3>
+
+                        <div class="slds-section__content slds-p-top_none">
+                            <div class="dupe-table-container slds-border_top slds-border_bottom slds-border_left slds-border_right"
+                                style="border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-color: #e4e6ea;">
+                                <lightning-datatable key-field="Id" data={currentMultipleDupesData}
+                                    columns={multipleDupeColumns} onrowselection={handleDupeRowSelection}>
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer"
+                    style="border-radius: 0 0 16px 16px; border-top: 1px solid #e4e6ea; background: #fafafc; display: flex; justify-content: flex-end; padding: 1.25rem;">
+                    <lightning-button label="Cancel" onclick={closeMultipleDupeModal}
+                        class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Review &amp; Update" variant="brand" onclick={handleUpdateSelectedDupes}
+                        disabled={disableUpdateSelected}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- CUSTOM DUPLICATE FILE PROMPT MODAL -->
+    <template if:true={isDuplicateModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small custom-dupe-modal">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header" style="border-radius: 16px 16px 0 0; border-bottom: 1px solid #e4e6ea; padding: 1.5rem; background-color: #ffffff; position: relative;">
+                    <div style="position: absolute; right: 1rem; top: 1.25rem;">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" variant="bare" size="large" title="Close" onclick={handleDuplicateCancel}></lightning-button-icon>
+                    </div>
+                    <h2 class="slds-text-heading_medium slds-hyphenate" style="font-weight: 700; color: #032d60; font-size: 1.25rem; margin: 0;">
+                        <lightning-icon icon-name="utility:warning" size="small" style="--slds-c-icon-color-foreground-default: #E28705;" class="slds-m-right_x-small"></lightning-icon>
+                        Duplicate File Detected
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium" style="min-height: 120px; display: flex; flex-direction: column; justify-content: center; background: #ffffff;">
+                    <p style="font-size: 15px; color: #181818; margin-bottom: 12px; text-align: center;">
+                        The following files are already in your processing queue. Select any files you wish to add again:
+                    </p>
+                    <div class="slds-scrollable_y" style="max-height: 200px; border: 1px solid #e4e6ea; border-radius: 4px; padding: 12px; margin: 0 auto; min-width: 80%;">
+                        <div class="slds-p-bottom_small slds-border_bottom slds-m-bottom_small">
+                            <lightning-input type="checkbox" label="Select All" checked={isAllDuplicatesSelected} onchange={handleDuplicateSelectAllChange}></lightning-input>
+                        </div>
+                        <template for:each={duplicateFilesList} for:item="df">
+                            <div key={df.name} class="slds-p-vertical_xx-small">
+                                <lightning-input type="checkbox" label={df.name} data-name={df.name} checked={df.checked} onchange={handleDuplicateCheckboxChange}></lightning-input>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer" style="border-radius: 0 0 16px 16px; border-top: 1px solid #e4e6ea; background: #fafafc; display: flex; justify-content: flex-end; padding: 1.25rem;">
+                    <lightning-button label="Skip Duplicates" onclick={handleDuplicateCancel} class="slds-m-right_small"></lightning-button>
+                    <lightning-button label="Add Selected" variant="brand" onclick={handleDuplicateConfirm}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

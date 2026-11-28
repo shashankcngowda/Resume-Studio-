@@ -1,0 +1,112 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f8;padding:32px 0;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="620" cellpadding="0" cellspacing="0" border="0"
+             style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.10);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);padding:32px 36px;">
+            <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.80);text-transform:uppercase;font-family:Arial,sans-serif;">
+              Resume Studio Pro
+            </p>
+            <p style="margin:0;font-size:24px;font-weight:700;color:#ffffff;line-height:1.25;font-family:Arial,sans-serif;">
+              Submission Not Approved
+            </p>
+          </td>
+        </tr>
+
+        <!-- Status Banner -->
+        <tr>
+          <td style="background:#fef2f2;border-bottom:2px solid #fecaca;padding:12px 36px;">
+            <p style="margin:0;font-size:13px;color:#7f1d1d;font-weight:600;font-family:Arial,sans-serif;">
+              Status Update:&#160;
+              <span style="background:#fee2e2;color:#991b1b;padding:3px 12px;border-radius:20px;
+                           border:1px solid #f87171;font-size:12px;font-weight:700;letter-spacing:0.5px;
+                           font-family:Arial,sans-serif;">
+                REJECTED
+              </span>
+            </p>
+          </td>
+        </tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:32px 36px;">
+            <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.6;font-family:Arial,sans-serif;">
+              Hi <strong style="color:#111827;">{{{Contact.FirstName}}}</strong>,
+            </p>
+            <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.6;font-family:Arial,sans-serif;">
+              After careful consideration, we are unable to move forward with this candidate submission at this time.
+              We appreciate the effort put into preparing this package and thank you for your continued partnership.
+            </p>
+
+            <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#111827;font-family:Arial,sans-serif;">Reason for Rejection:</p>
+            <div style="background:#fef2f2;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;
+                        padding:16px 20px;margin-bottom:28px;">
+              <p style="margin:0;font-size:14px;color:#7f1d1d;line-height:1.7;font-style:italic;font-family:Arial,sans-serif;">
+                {{{Candidate_Submission__c.Reviewer_Comments__c}}}
+              </p>
+            </div>
+
+            <!-- Detail Table -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;margin-bottom:28px;">
+              <tr style="background:#f9fafb;">
+                <td style="padding:10px 16px;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;
+                            letter-spacing:0.8px;border-bottom:1px solid #e5e7eb;width:40%;font-family:Arial,sans-serif;">Field</td>
+                <td style="padding:10px 16px;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;
+                            letter-spacing:0.8px;border-bottom:1px solid #e5e7eb;font-family:Arial,sans-serif;">Detail</td>
+              </tr>
+              <tr>
+                <td style="padding:12px 16px;font-size:13px;color:#6b7280;font-weight:600;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">Candidate</td>
+                <td style="padding:12px 16px;font-size:13px;color:#111827;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">{{{Candidate_Submission__c.Candidate__r.Name}}}</td>
+              </tr>
+              <tr style="background:#fafafa;">
+                <td style="padding:12px 16px;font-size:13px;color:#6b7280;font-weight:600;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">Job Position</td>
+                <td style="padding:12px 16px;font-size:13px;color:#111827;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">{{{Candidate_Submission__c.Job__r.Name}}}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px 16px;font-size:13px;color:#6b7280;font-weight:600;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">Submission #</td>
+                <td style="padding:12px 16px;font-size:13px;color:#111827;border-bottom:1px solid #f3f4f6;font-family:Arial,sans-serif;">{{{Candidate_Submission__c.Name}}}</td>
+              </tr>
+              <tr style="background:#fafafa;">
+                <td style="padding:12px 16px;font-size:13px;color:#6b7280;font-weight:600;font-family:Arial,sans-serif;">Final Status</td>
+                <td style="padding:12px 16px;font-size:13px;color:#111827;font-family:Arial,sans-serif;">{{{Candidate_Submission__c.Approval_Status__c}}}</td>
+              </tr>
+            </table>
+
+            <p style="margin:0 0 24px;font-size:14px;color:#6b7280;line-height:1.6;font-family:Arial,sans-serif;">
+              We encourage you to review the notes above and consider other suitable opportunities for this candidate.
+              Your account manager is happy to discuss next steps.
+            </p>
+
+            <!-- CTA Button -->
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background:linear-gradient(135deg,#374151,#111827);border-radius:8px;">
+                  <a href="{{{Candidate_Submission__c.Id}}}"
+                     style="display:inline-block;padding:14px 28px;font-size:15px;font-weight:700;
+                            color:#ffffff;text-decoration:none;border-radius:8px;letter-spacing:0.3px;font-family:Arial,sans-serif;">
+                    View Submission Record
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:20px 36px;">
+            <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.6;font-family:Arial,sans-serif;">
+              This is an automated notification from <strong>Resume Studio Pro</strong>.
+              Please do not reply directly. Contact your account manager with any questions.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>

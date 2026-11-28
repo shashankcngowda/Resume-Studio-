@@ -1,0 +1,86 @@
+<template>
+    <lightning-card icon-name="custom:custom62">
+        <h3 slot="title">Submission Template</h3>
+        <lightning-button-icon 
+            slot="actions" 
+            icon-name="utility:refresh" 
+            variant="border-filled" 
+            alternative-text="Refresh" 
+            title="Refresh stages" 
+            onclick={handleRefresh}
+            disabled={isLoading}>
+        </lightning-button-icon>
+
+        <div class="slds-p-horizontal_medium">
+            <template if:true={isLoading}>
+                <div class="st-loading-container">
+                    <lightning-spinner size="small" alternative-text="Loading..."></lightning-spinner>
+                    <p class="slds-m-top_small slds-text-color_weak slds-text-align_center">Loading requirements...</p>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasError}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                        <span class="slds-assistive-text">error</span>
+                        <h2>Failed to load template stages.</h2>
+                    </div>
+                </template>
+
+                <template if:false={hasError}>
+                    <template if:true={isInherited}>
+                        <div class="st-inheritance-notice slds-m-bottom_small">
+                            <lightning-icon icon-name="utility:hierarchy" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                            <span>Inherited from <strong>{inheritedFromName}</strong></span>
+                        </div>
+                    </template>
+                    <template if:false={isInherited}>
+                        <div class="st-override-notice slds-m-bottom_small">
+                            <lightning-icon icon-name="utility:record" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                            <template if:true={templateName}>
+                                <span><strong>{templateName}</strong> (Job-specific)</span>
+                            </template>
+                            <template if:false={templateName}>
+                                <span>Job-specific override</span>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={stages.length}>
+                        <ul class="slds-has-dividers_bottom-space slds-m-top_small">
+                            <template for:each={stages} for:item="stage">
+                                <li class="slds-item st-stage-item" key={stage.key}>
+                                    <div class="slds-media slds-media_center">
+                                        <div class="slds-media__figure">
+                                            <span class="st-index-circle">{stage.displayIndex}</span>
+                                        </div>
+                                        <div class="slds-media__body st-stage-body">
+                                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                                <div class="slds-has-flexi-truncate st-stage-name">
+                                                    <lightning-icon icon-name={stage.iconName} size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                                    <span title={stage.label}>{stage.label}</span>
+                                                </div>
+                                                <div class="slds-no-flex">
+                                                    <template if:true={stage.hasCount}>
+                                                        <span class="slds-badge slds-m-right_x-small" style="background-color: #f3f3f3; color: #333; font-weight: 600;">{stage.documentCount} Docs</span>
+                                                    </template>
+                                                    <span class={stage.badgeClass}>{stage.badgeLabel}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+
+                    <template if:false={stages.length}>
+                        <div class="slds-text-align_center slds-text-color_weak slds-p-vertical_medium">
+                            No stages configured for this job.
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

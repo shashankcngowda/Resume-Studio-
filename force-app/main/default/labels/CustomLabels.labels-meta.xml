@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Company_HQ_Address</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Company HQ Address</shortDescription>
+        <value>123 Business Avenue, Suite 100, Boston, MA 02116</value>
+    </labels>
+    <labels>
+        <fullName>Company_Support_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Company Support Email</shortDescription>
+        <value>support@praxiomai.com</value>
+    </labels>
+    <labels>
+        <fullName>Company_Website_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Company Website URL</shortDescription>
+        <value>www.praxiomai.com</value>
+    </labels>
+</CustomLabels>

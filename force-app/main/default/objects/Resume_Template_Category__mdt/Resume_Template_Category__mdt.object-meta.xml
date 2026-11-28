@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Stores the sidebar template categories shown in Resume Studio Pro (e.g. Centra, Modern). Add/remove/rename categories here without code deployments.</description>
+    <label>Resume Template Category</label>
+    <pluralLabel>Resume Template Categories</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>
